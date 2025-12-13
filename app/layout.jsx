@@ -8,12 +8,12 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: 'GatiMitra — Fast Food, Parcel & Ride Delivery',
+  title: 'GatiMitra — Fast food , Parcel delivery and Safe riding service',
   description: 'Fast, Safe & Reliable Deliveries. Food • Parcel • Person — One platform for all local deliveries.',
   metadataBase: new URL('https://gatimitra.com'),
   robots: 'index, follow',
   openGraph: {
-    title: 'GatiMitra — Fast Food, Parcel & Ride Delivery',
+    title: 'GatiMitra — Fast food , Parcel delivery and Safe riding service',
     description: 'Fast, Safe & Reliable Deliveries. One platform for all.',
     type: 'website',
     url: 'https://gatimitra.com',
@@ -22,7 +22,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'GatiMitra',
-    description: 'Fast Food, Parcel & Ride Delivery',
+    description: 'Fast food , Parcel delivery and Safe riding service',
   },
 };
 
@@ -33,10 +33,23 @@ export default function RootLayout({ children }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#FF4D4D" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon-192.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/favicon-192.svg" />
+        <link rel="shortcut icon" href="/favicon-192.svg" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add('dark');localStorage.setItem('darkMode','true');`,
+            __html: `
+              (function() {
+                const darkMode = localStorage.getItem('darkMode');
+                if (darkMode === 'true' || (!darkMode && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                  localStorage.setItem('darkMode', 'true');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                  localStorage.setItem('darkMode', 'false');
+                }
+              })();
+            `,
           }}
         />
       </head>

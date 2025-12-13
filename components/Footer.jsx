@@ -62,7 +62,7 @@ export default function Footer() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20 pb-16 md:pt-28 md:pb-20">
+      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10 pt-20 pb-16 md:pt-28 md:pb-20">
         {/* Brand & Description Section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}

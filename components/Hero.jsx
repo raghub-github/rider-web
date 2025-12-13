@@ -23,7 +23,7 @@ export default function Hero({ onBookClick, onRiderClick }) {
     },
   };
 
-  const badges = ['24/7 Support', 'Live Tracking', 'Zero Hidden Fees'];
+  const badges = ['24/7 Support', 'Live Tracking', 'Comparatively less charging'];
 
   return (
     <motion.section
@@ -47,7 +47,7 @@ export default function Hero({ onBookClick, onRiderClick }) {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Content */}
           <motion.div

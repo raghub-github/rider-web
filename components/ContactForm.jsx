@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     question: 'What if my order is lost or damaged?',
-    answer: 'We offer a 100% guarantee. If your order is lost or damaged, we will provide a full refund or replacement within 24 hours.',
+    answer: 'After you report your concern, our support team will take care of it and provide a suitable resolution.',
   },
   {
     question: 'Is there any delivery charge?',
@@ -107,7 +107,7 @@ export default function ContactForm() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

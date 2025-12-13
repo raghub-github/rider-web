@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DC2626;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EA580C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="192" height="192" fill="url(#faviconGrad)" rx="45"/>
+  
+  <!-- Main Logo -->
+  <g transform="translate(96, 96)">
+    <!-- Delivery Box -->
+    <rect x="-28" y="-24" width="40" height="40" rx="6" fill="none" stroke="white" stroke-width="2.5"/>
+    
+    <!-- Box Flap -->
+    <path d="M -28 -24 L -16 -36 L 12 -36 L 24 -24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- Speed Arrow -->
+    <g transform="translate(32, -12)">
+      <path d="M 0 0 L 12 -8 L 10 0 L 12 8 Z" fill="white"/>
+    </g>
+    
+    <!-- G Letter -->
+    <text x="0" y="12" font-size="32" font-weight="900" fill="white" text-anchor="middle" font-family="Arial, sans-serif">G</text>
+  </g>
+</svg>

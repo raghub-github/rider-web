@@ -6,7 +6,7 @@ import { Zap, CheckCircle, MapPin, DollarSign, CreditCard, Clock } from 'lucide-
 const features = [
   {
     icon: Zap,
-    title: 'Super Fast Delivery',
+    title: 'Fast, Safe, and Reliable Delivery',
     description: 'Quick pickups and drop-offs in minutes, not hours.',
   },
   {
@@ -58,7 +58,7 @@ export default function Features() {
 
   return (
     <section id="key-features" className="py-16 md:py-32 bg-gradient-to-b from-black via-slate-950 to-slate-900 section-premium overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
