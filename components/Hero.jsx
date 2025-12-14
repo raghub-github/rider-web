@@ -1,176 +1,121 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 export default function Hero({ onBookClick, onRiderClick }) {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
+  const adsImages = ['/food.jpg', '/parcel.jpg', '/person.jpg'];
+  const [currentAd, setCurrentAd] = useState(0);
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
-  const badges = ['24/7 Support', 'Live Tracking', 'Comparatively less charging'];
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentAd((p) => (p + 1) % adsImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <motion.section
-      id="home"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      className="relative overflow-hidden pt-10 pb-16 md:pt-20 md:pb-32 bg-gradient-to-b from-slate-950 via-slate-900 to-black section-premium gradient-mesh"
+    <section
+      className="
+        relative overflow-hidden
+        bg-gradient-to-b from-slate-950 via-slate-900 to-black
+        min-h-[calc(100vh-80px)]
+        flex items-center
+      "
     >
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-red-600/20 to-orange-500/20 rounded-full blur-3xl opacity-30"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-          className="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-tr from-orange-500/20 to-yellow-500/20 rounded-full blur-3xl opacity-20"
-        />
-      </div>
+      <div className="relative z-10 w-full px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 items-center">
 
-      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left Content */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="space-y-6"
-          >
-            {/* Badge */}
-            <motion.div
-              variants={itemVariants}
-              className="badge-premium w-fit"
-            >
-              ⚡ Fast & Reliable Delivery
-            </motion.div>
+          {/* LEFT CONTENT */}
+          <div className="space-y-5 max-w-xl">
+            <span className="badge-premium">⚡ Fast & Reliable Delivery</span>
 
-            {/* Headline */}
-            <motion.div variants={itemVariants}>
-              <h1 className="text-gradient mb-4">
-                GatiMitra — Fast, Safe & Reliable Deliveries
-              </h1>
-            </motion.div>
+            <h1 className="text-gradient leading-tight">
+              GatiMitra — Fast, Safe & Reliable Deliveries
+            </h1>
 
-            {/* Subheadline */}
-            <motion.p
-              variants={itemVariants}
-              className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-lg"
-            >
+            <p className="text-base text-slate-300">
               Food • Parcel • Person — One platform for all your local delivery needs
-            </motion.p>
+            </p>
 
-            {/* Badges */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-3">
-              {badges.map((badge, idx) => (
+            <p className="text-base text-slate-400">
+              From food to parcels and personal rides — GatiMitra connects you
+              with trusted riders for quick, affordable deliveries near you.
+            </p>
+
+            <div className="flex gap-3 flex-wrap pt-2">
+              {['24/7 Support', 'Live Tracking', 'Comparatively less charging'].map(
+                (t, i) => (
+                  <span
+                    key={i}
+                    className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-orange-300"
+                  >
+                    ✓ {t}
+                  </span>
+                )
+              )}
+            </div>
+
+            <div className="flex gap-4 pt-4 flex-col sm:flex-row">
+              <button className="btn-primary flex gap-2" onClick={onBookClick}>
+                Book Your Delivery <ArrowRight size={18} />
+              </button>
+              <button className="btn-secondary flex gap-2" onClick={onRiderClick}>
+                Become a Rider <ArrowRight size={18} />
+              </button>
+            </div>
+          </div>
+
+          {/* RIGHT POSTER */}
+          <div className="relative flex justify-center items-center">
+            <div className="relative">
+
+              <AnimatePresence mode="wait">
                 <motion.div
-                  key={badge}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.3 + idx * 0.1 }}
-                  className="card-glass text-xs md:text-sm font-semibold text-orange-300 px-4 py-2"
+                  key={currentAd}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.7 }}
                 >
-                  ✓ {badge}
+                  <Image
+                    src={adsImages[currentAd]}
+                    alt="GatiMitra Poster"
+                    width={360}
+                    height={500}
+                    priority
+                    className="
+                      rounded-3xl
+                      object-cover
+                      shadow-[0_30px_80px_-20px_rgba(255,120,60,0.35)]
+                    "
+                  />
                 </motion.div>
-              ))}
-            </motion.div>
+              </AnimatePresence>
 
-            {/* CTAs */}
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 pt-4">
-              <motion.button
-                whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(255, 77, 77, 0.5)' }}
-                whileTap={{ scale: 0.95 }}
-                onClick={onBookClick}
-                className="btn-primary group"
-              >
-                Book Your Delivery
-                <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={onRiderClick}
-                className="btn-secondary group"
-              >
-                Become a Rider
-                <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-              </motion.button>
-            </motion.div>
-          </motion.div>
+              {/* 🍃 AVG TIME */}
+              <div className="absolute top-0 right-0 translate-x-[35%] -translate-y-[35%]">
+                <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white px-4 py-2 rounded-[999px_999px_999px_20px] shadow-xl">
+                  <div className="text-sm font-bold">18 min</div>
+                  <div className="text-[11px] opacity-90">Avg Delivery</div>
+                </div>
+              </div>
 
-          {/* Right - Hero Image Area */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative h-96 md:h-full min-h-96 lg:min-h-[500px]"
-          >
-            {/* Main card */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-              className="absolute inset-0 card-premium flex items-center justify-center text-center overflow-hidden group hover:shadow-2xl hover:shadow-red-500/30 cursor-pointer"
-            >
-              {/* Delivery bike SVG */}
-              <svg
-                width="200"
-                height="200"
-                viewBox="0 0 200 200"
-                className="text-gradient"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle cx="50" cy="150" r="25" fill="none" stroke="currentColor" strokeWidth="3" />
-                <circle cx="150" cy="150" r="25" fill="none" stroke="currentColor" strokeWidth="3" />
-                <rect x="75" y="100" width="50" height="50" fill="currentColor" opacity="0.3" rx="5" />
-                <path d="M 75 100 L 50 130" stroke="currentColor" strokeWidth="3" />
-                <path d="M 125 100 L 150 130" stroke="currentColor" strokeWidth="3" />
-                <circle cx="100" cy="80" r="8" fill="currentColor" />
-              </svg>
-            </motion.div>
+              {/* 🍃 RATING */}
+              <div className="absolute bottom-0 left-0 -translate-x-[35%] translate-y-[35%]">
+                <div className="bg-slate-900 border border-white/10 text-white px-4 py-2 rounded-[20px_999px_999px_999px] shadow-xl">
+                  <div className="text-sm font-bold text-orange-400">4.9 ★</div>
+                  <div className="text-[11px] opacity-70">10k+ Reviews</div>
+                </div>
+              </div>
 
-            {/* Floating stats cards */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8 }}
-              className="absolute top-4 right-4 card-premium text-xs md:text-sm p-4 max-w-[140px] glow"
-            >
-              <div className="text-2xl font-bold text-orange-400">18 min</div>
-              <div className="text-slate-400 text-xs">Avg. Delivery</div>
-            </motion.div>
+            </div>
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1 }}
-              className="absolute bottom-4 left-4 card-premium text-xs md:text-sm p-4 max-w-[140px] glow"
-            >
-              <div className="text-2xl font-bold text-orange-400">4.9★</div>
-              <div className="text-slate-400 text-xs">10k+ Reviews</div>
-            </motion.div>
-          </motion.div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

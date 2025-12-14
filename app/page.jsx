@@ -6,7 +6,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Features from '@/components/Features';
 import Services from '@/components/Services';
-import TestimonialSlider from '@/components/TestimonialSlider';
+import ReviewsSection from '@/components/ReviewsSection'; // ✅ Changed here
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -63,7 +63,7 @@ export default function Home() {
       <Services />
 
       {/* Testimonials Section */}
-      <TestimonialSlider />
+      <ReviewsSection /> {/* ✅ Changed here too */}
 
       {/* Contact Form with Rider Registration */}
       <ContactForm />
