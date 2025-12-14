@@ -2,270 +2,162 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, ChevronUp, Heart } from 'lucide-react';
+import { ChevronDown, ChevronUp, Send, Sparkles } from 'lucide-react';
 
 const faqs = [
   {
     question: 'How quickly will my delivery arrive?',
-    answer: 'Our average delivery time is 18-25 minutes for food, 30-45 minutes for parcels, and 5-10 minutes for rides. Times vary based on location and traffic.',
+    answer:
+      'Food arrives in 18–25 mins, parcels in 30–45 mins, and rides in 5–10 mins depending on traffic.',
   },
   {
     question: 'What if my order is lost or damaged?',
-    answer: 'After you report your concern, our support team will take care of it and provide a suitable resolution.',
+    answer:
+      'Our support team resolves issues quickly with refunds or replacements.',
   },
   {
     question: 'Is there any delivery charge?',
-    answer: 'Delivery charges are calculated based on distance and traffic. You can see exact charges before confirming your order.',
+    answer:
+      'Delivery charges depend on distance and traffic and are shown upfront.',
   },
   {
     question: 'How do I track my order?',
-    answer: 'You can track your order in real-time. Get live updates on your rider location and delivery status anytime.',
+    answer:
+      'Track your rider live with real-time updates inside the app.',
   },
 ];
 
-const workingHours = ['Morning (6am-12pm)', 'Afternoon (12pm-6pm)', 'Evening (6pm-12am)', 'Night (12am-6am)'];
-
-export default function ContactForm() {
-  const [riderFormData, setRiderFormData] = useState({
-    fullName: '',
+export default function ContactFAQSection() {
+  const [expanded, setExpanded] = useState(0);
+  const [form, setForm] = useState({
+    name: '',
     email: '',
     phone: '',
-    city: '',
-    vehicleType: 'bike',
-    workingHours: [],
-    agreeTerms: false,
+    message: '',
   });
 
-  const [expandedFAQ, setExpandedFAQ] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleRiderChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setRiderFormData((prev) => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value,
-    }));
-  };
-
-  const handleWorkingHours = (hour) => {
-    setRiderFormData((prev) => ({
-      ...prev,
-      workingHours: prev.workingHours.includes(hour)
-        ? prev.workingHours.filter((h) => h !== hour)
-        : [...prev.workingHours, hour],
-    }));
-  };
-
-  const handleRiderSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!riderFormData.fullName || !riderFormData.email || !riderFormData.phone || !riderFormData.city) {
-      alert('Please fill all required fields');
-      return;
-    }
-
-    if (!/^\d{10}$/.test(riderFormData.phone)) {
-      alert('Please enter a valid 10-digit phone number');
-      return;
-    }
-
-    if (!riderFormData.agreeTerms) {
-      alert('Please agree to the terms and conditions');
-      return;
-    }
-
-    console.log('Rider Form Submitted:', riderFormData);
-    setSubmitted(true);
-
-    setTimeout(() => {
-      setSubmitted(false);
-      setRiderFormData({
-        fullName: '',
-        email: '',
-        phone: '',
-        city: '',
-        vehicleType: 'bike',
-        workingHours: [],
-        agreeTerms: false,
-      });
-    }, 3000);
+    alert('Message sent successfully 🚀');
+    setForm({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
-    <section id="contact" className="py-16 md:py-32 bg-gradient-to-b from-slate-950 via-black to-slate-950 section-premium overflow-hidden relative">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-          className="absolute -right-48 top-20 w-96 h-96 bg-gradient-to-br from-orange-600 to-yellow-600 rounded-full blur-3xl opacity-10"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          className="absolute -left-48 bottom-0 w-96 h-96 bg-gradient-to-br from-red-600 to-orange-600 rounded-full blur-3xl opacity-10"
-        />
-      </div>
-
-      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
-        >
+    <section className="relative py-16 md:py-24 bg-gradient-to-b from-slate-950 via-black to-slate-950">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-12">
           <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ delay: 0.1 }}
-            className="badge-premium mb-6 mx-auto"
+            initial={{ scale: 0.9, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 text-orange-400 text-sm mb-4"
           >
-            🚀 Join Our Community & Get Answers
+            <Sparkles size={16} /> Support & Help Center
           </motion.div>
 
-          <h2 className="text-gradient mb-4">Become a Rider & FAQs</h2>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Register as a rider to earn flexible income, or find answers to your questions.
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+            Contact Us & FAQs
+          </h2>
+          <p className="text-slate-400 max-w-2xl mx-auto">
+            Get quick answers or talk to our team anytime.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Two Column Layout: Rider Form + FAQ */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-          {/* Left Column: Rider Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+        {/* Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          {/* Contact */}
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="card-premium p-6 md:p-8"
           >
-            <motion.form
-              onSubmit={handleRiderSubmit}
-              className="card-premium"
-            >
-              {!submitted ? (
-                <>
-                  <h3 className="text-2xl font-bold text-white mb-2">🚴 Become a GatiMitra Rider</h3>
-                  <p className="text-slate-300 text-sm mb-6">Earn flexible income on your schedule</p>
+            <h3 className="text-xl font-semibold text-white mb-6">
+              ✉️ Send us a message
+            </h3>
 
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Full Name *</label>
-                      <input
-                        type="text"
-                        name="fullName"
-                        value={riderFormData.fullName}
-                        onChange={handleRiderChange}
-                        placeholder="Your name"
-                        className="input-floating"
-                        required
-                      />
-                    </div>
+            <div className="space-y-4">
+              <input
+                name="name"
+                placeholder="Your Name"
+                value={form.name}
+                onChange={handleChange}
+                className="input-floating"
+                required
+              />
+              <input
+                name="email"
+                type="email"
+                placeholder="Email Address"
+                value={form.email}
+                onChange={handleChange}
+                className="input-floating"
+                required
+              />
+              <input
+                name="phone"
+                placeholder="Phone Number"
+                value={form.phone}
+                onChange={handleChange}
+                className="input-floating"
+                required
+              />
+              <textarea
+                name="message"
+                rows={4}
+                placeholder="Your Message"
+                value={form.message}
+                onChange={handleChange}
+                className="input-floating resize-none"
+                required
+              />
 
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Email *</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={riderFormData.email}
-                        onChange={handleRiderChange}
-                        placeholder="your@email.com"
-                        className="input-floating"
-                        required
-                      />
-                    </div>
+              <motion.button
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className="btn-primary w-full flex items-center justify-center gap-2"
+              >
+                Send Message <Send size={18} />
+              </motion.button>
+            </div>
+          </motion.form>
 
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Phone (10 digits) *</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={riderFormData.phone}
-                        onChange={handleRiderChange}
-                        placeholder="1234567890"
-                        className="input-floating"
-                        required
-                      />
-                    </div>
+          {/* FAQ */}
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}>
+            <h3 className="text-xl font-semibold text-white mb-6">❓ FAQs</h3>
 
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-sm font-semibold text-slate-300 mb-2">City *</label>
-                        <select name="city" value={riderFormData.city} onChange={handleRiderChange} className="input-floating" required>
-                          <option value="" className="bg-slate-900">Select</option>
-                          {['Delhi', 'Mumbai', 'Bangalore', 'Hyderabad', 'Pune'].map((city) => (
-                            <option key={city} value={city} className="bg-slate-900">{city}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-semibold text-slate-300 mb-2">Vehicle</label>
-                        <select name="vehicleType" value={riderFormData.vehicleType} onChange={handleRiderChange} className="input-floating">
-                          <option value="bike" className="bg-slate-900">Bike</option>
-                          <option value="cycle" className="bg-slate-900">Cycle</option>
-                          <option value="car" className="bg-slate-900">Car</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Preferred Hours</label>
-                      <div className="grid grid-cols-2 gap-2">
-                        {workingHours.map((hour) => (
-                          <motion.label key={hour} whileHover={{ scale: 1.02 }} className="flex items-center gap-2 p-2 rounded-lg border border-slate-700 hover:border-orange-400 cursor-pointer transition-all">
-                            <input type="checkbox" checked={riderFormData.workingHours.includes(hour)} onChange={() => handleWorkingHours(hour)} className="w-4 h-4 cursor-pointer accent-orange-500" />
-                            <span className="text-xs text-slate-300">{hour}</span>
-                          </motion.label>
-                        ))}
-                      </div>
-                    </div>
-
-                    <motion.label whileHover={{ scale: 1.01 }} className="flex items-start gap-2 p-3 rounded-lg bg-slate-800/50 border border-slate-700/50 cursor-pointer hover:border-orange-400/50 transition-all">
-                      <input type="checkbox" name="agreeTerms" checked={riderFormData.agreeTerms} onChange={handleRiderChange} className="w-4 h-4 mt-0.5 cursor-pointer accent-orange-500" required />
-                      <span className="text-xs text-slate-300">I agree to Terms & Conditions</span>
-                    </motion.label>
-
-                    <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className="w-full btn-primary mt-4">
-                      Complete Registration
-                    </motion.button>
-                  </div>
-                </>
-              ) : (
-                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-8">
-                  <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 1, repeat: 2 }} className="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center text-white mx-auto mb-4 shadow-lg shadow-orange-500/30">
-                    <Heart size={32} />
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-white mb-2">Thank You!</h3>
-                  <p className="text-slate-300">We'll contact you soon!</p>
-                </motion.div>
-              )}
-            </motion.form>
-          </motion.div>
-
-          {/* Right Column: FAQ */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-2xl font-bold text-white mb-6">❓ FAQs</h3>
             <div className="space-y-3">
-              {faqs.map((faq, idx) => (
-                <motion.div key={idx} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }} viewport={{ once: true }} className="card-premium">
-                  <motion.button onClick={() => setExpandedFAQ(expandedFAQ === idx ? -1 : idx)} className="w-full flex items-center justify-between text-left">
-                    <h4 className="font-semibold text-white text-sm md:text-base">{faq.question}</h4>
-                    <motion.div animate={{ rotate: expandedFAQ === idx ? 180 : 0 }} transition={{ duration: 0.3 }} className="text-orange-400 flex-shrink-0">
-                      {expandedFAQ === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-                    </motion.div>
-                  </motion.button>
+              {faqs.map((faq, i) => (
+                <div key={i} className="card-premium p-4 hover:border-orange-400/30 transition">
+                  <button
+                    onClick={() => setExpanded(expanded === i ? -1 : i)}
+                    className="w-full flex justify-between items-center text-left"
+                  >
+                    <span className="text-white font-medium">
+                      {faq.question}
+                    </span>
+                    {expanded === i ? (
+                      <ChevronUp className="text-orange-400" />
+                    ) : (
+                      <ChevronDown className="text-orange-400" />
+                    )}
+                  </button>
 
-                  <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: expandedFAQ === idx ? 1 : 0, height: expandedFAQ === idx ? 'auto' : 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                    <p className="text-slate-300 mt-3 pt-3 border-t border-slate-700/50 text-sm">{faq.answer}</p>
+                  <motion.div
+                    animate={{
+                      height: expanded === i ? 'auto' : 0,
+                      opacity: expanded === i ? 1 : 0,
+                    }}
+                    className="overflow-hidden"
+                  >
+                    <p className="text-slate-400 text-sm mt-3 pt-3 border-t border-slate-700/40">
+                      {faq.answer}
+                    </p>
                   </motion.div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </motion.div>

@@ -17,19 +17,12 @@ export default function Hero({ onBookClick, onRiderClick }) {
   }, []);
 
   return (
-    <section
-      className="
-        relative overflow-hidden
-        bg-gradient-to-b from-slate-950 via-slate-900 to-black
-        min-h-[calc(100vh-80px)]
-        flex items-center
-      "
-    >
-      <div className="relative z-10 w-full px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 items-center">
+    <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-black min-h-[calc(100vh-80px)] flex items-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16 items-center">
 
           {/* LEFT CONTENT */}
-          <div className="space-y-5 max-w-xl">
+          <div className="space-y-6 max-w-xl">
             <span className="badge-premium">⚡ Fast & Reliable Delivery</span>
 
             <h1 className="text-gradient leading-tight">
@@ -69,8 +62,8 @@ export default function Hero({ onBookClick, onRiderClick }) {
           </div>
 
           {/* RIGHT POSTER */}
-          <div className="relative flex justify-center items-center">
-            <div className="relative">
+          <div className="relative flex justify-center lg:justify-end">
+            <div className="relative max-w-[360px] w-full">
 
               <AnimatePresence mode="wait">
                 <motion.div
@@ -78,7 +71,7 @@ export default function Hero({ onBookClick, onRiderClick }) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.7 }}
+                  transition={{ duration: 0.6 }}
                 >
                   <Image
                     src={adsImages[currentAd]}
@@ -86,26 +79,22 @@ export default function Hero({ onBookClick, onRiderClick }) {
                     width={360}
                     height={500}
                     priority
-                    className="
-                      rounded-3xl
-                      object-cover
-                      shadow-[0_30px_80px_-20px_rgba(255,120,60,0.35)]
-                    "
+                    className="rounded-3xl object-cover w-full h-auto shadow-[0_30px_80px_-20px_rgba(255,120,60,0.35)]"
                   />
                 </motion.div>
               </AnimatePresence>
 
-              {/* 🍃 AVG TIME */}
-              <div className="absolute top-0 right-0 translate-x-[35%] -translate-y-[35%]">
-                <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white px-4 py-2 rounded-[999px_999px_999px_20px] shadow-xl">
+              {/* AVG TIME */}
+              <div className="absolute -top-6 -right-6 hidden sm:block">
+                <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white px-4 py-2 rounded-full shadow-xl">
                   <div className="text-sm font-bold">18 min</div>
                   <div className="text-[11px] opacity-90">Avg Delivery</div>
                 </div>
               </div>
 
-              {/* 🍃 RATING */}
-              <div className="absolute bottom-0 left-0 -translate-x-[35%] translate-y-[35%]">
-                <div className="bg-slate-900 border border-white/10 text-white px-4 py-2 rounded-[20px_999px_999px_999px] shadow-xl">
+              {/* RATING */}
+              <div className="absolute -bottom-6 -left-6 hidden sm:block">
+                <div className="bg-slate-900 border border-white/10 text-white px-4 py-2 rounded-full shadow-xl">
                   <div className="text-sm font-bold text-orange-400">4.9 ★</div>
                   <div className="text-[11px] opacity-70">10k+ Reviews</div>
                 </div>

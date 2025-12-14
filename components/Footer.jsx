@@ -1,318 +1,229 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube, Zap, Users, Award } from 'lucide-react';
+"use client";
+import React from "react";
+import { motion } from "framer-motion";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const containerVariants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.2 } },
+  };
 
-  const companyLinks = [
-    { text: 'About GatiMitra', href: '#', icon: '📖' },
-    { text: 'Careers', href: '#', icon: '💼' },
-    { text: 'Blog', href: '#', icon: '📝' },
-    { text: 'Press', href: '#', icon: '📰' },
-  ];
+  const fadeUpVariant = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  };
 
-  const serviceLinks = [
-    { text: 'Food Delivery', href: '#services', icon: '🍔' },
-    { text: 'Parcel Delivery', href: '#services', icon: '📦' },
-    { text: 'Person/Ride', href: '#services', icon: '🚗' },
-    { text: 'Corporate Bulk', href: '#', icon: '🏢' },
+  // Business solutions based on your image
+  const businessSolutions = [
+    { name: "Food Delivery", icon: "fa-utensils", desc: "Hot meals delivered fast" },
+    { name: "Parcel Delivery", icon: "fa-box", desc: "Secure package delivery" },
+    { name: "Cab Economy", icon: "fa-car", desc: "Affordable rides for everyone" },
+    { name: "Cab Premium", icon: "fa-car-side", desc: "Luxury rides with comfort" },
+    { name: "Bike Taxi", icon: "fa-motorcycle", desc: "Quick rides through traffic" },
+    { name: "Auto Rides", icon: "fa-rickshaw", desc: "Traditional auto rides" },
+    { name: "Share Auto", icon: "fa-van-shuttle", desc: "Shared rides, lower cost" },
+    { name: "Grocery Delivery", icon: "fa-shopping-basket", desc: "Daily essentials at doorstep" },
   ];
 
   const quickLinks = [
-    { text: 'Privacy Policy', href: '#', icon: '🔐' },
-    { text: 'Terms & Conditions', href: '#', icon: '⚖️' },
-    { text: 'Contact Us', href: '#contact', icon: '💬' },
-    { text: 'Support', href: '#contact', icon: '🆘' },
+    { name: "Home", href: "#home", icon: "fa-home" },
+    { name: "Features", href: "#features", icon: "fa-star" },
+    { name: "Delivery", href: "#delivery", icon: "fa-shipping-fast" },
+    { name: "Why Us", href: "#whyus", icon: "fa-thumbs-up" },
+    { name: "Contact", href: "#contact", icon: "fa-phone" },
+    { name: "Careers", href: "#careers", icon: "fa-briefcase" }
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook', color: 'from-blue-600 to-blue-400' },
-    { icon: Instagram, href: '#', label: 'Instagram', color: 'from-pink-600 to-orange-400' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn', color: 'from-blue-700 to-blue-500' },
-    { icon: Youtube, href: '#', label: 'YouTube', color: 'from-red-600 to-red-400' },
-  ];
-
-  const contactInfo = [
-    { icon: MapPin, text: '123 Business Hub, Delhi-110001, India', label: 'Office' },
-    { icon: Phone, text: '+91 9876 543 210', label: 'Phone' },
-    { icon: Mail, text: 'support@gatimitra.com', label: 'Email' },
-  ];
-
-  const stats = [
-    { label: 'Active Users', value: '10K+', icon: Users },
-    { label: 'Successful Deliveries', value: '50K+', icon: Zap },
-    { label: 'Partner Riders', value: '1K+', icon: Award },
+    { 
+      platform: "Facebook", 
+      icon: "fab fa-facebook-f", 
+      href: "https://www.facebook.com/pratapsons10",
+      color: "bg-gradient-to-br from-blue-500 to-blue-700 hover:shadow-blue-500/50"
+    },
+    { 
+      platform: "LinkedIn", 
+      icon: "fab fa-linkedin-in", 
+      href: "https://www.linkedin.com/in/pratapandsons/",
+      color: "bg-gradient-to-br from-cyan-500 to-blue-600 hover:shadow-cyan-400/50"
+    },
+    { 
+      platform: "Instagram", 
+      icon: "fab fa-instagram", 
+      href: "https://www.instagram.com/pratap_sons10/",
+      color: "bg-gradient-to-br from-pink-500 to-red-500 hover:shadow-pink-400/50"
+    },
+    { 
+      platform: "YouTube", 
+      icon: "fab fa-youtube", 
+      href: "https://www.youtube.com/@pratapandsonsgroup",
+      color: "bg-gradient-to-br from-red-500 to-red-700 hover:shadow-red-500/50"
+    },
+    { 
+      platform: "Twitter", 
+      icon: "fab fa-twitter", 
+      href: "#",
+      color: "bg-gradient-to-br from-sky-500 to-blue-500 hover:shadow-sky-400/50"
+    }
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-black via-slate-950 to-slate-900 text-white overflow-hidden relative border-t border-slate-800/30">
-      {/* Premium Animated Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-          className="absolute -bottom-96 -right-96 w-96 h-96 bg-gradient-to-br from-orange-600 to-red-600 rounded-full blur-3xl opacity-5"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
-          className="absolute -top-96 -left-96 w-96 h-96 bg-gradient-to-br from-red-600 to-orange-500 rounded-full blur-3xl opacity-5"
-        />
-      </div>
+    <footer className="relative bg-gradient-to-br from-gray-900 via-blue-900 to-indigo-950 text-white">
+      {/* Top Gradient Bar */}
+      <div className="h-1 w-full bg-gradient-to-r from-red-600 via-yellow-500 to-teal-500"></div>
+      
+      {/* Balanced margins on both sides */}
+      <div className="mx-8 lg:mx-16 px-6 sm:px-8 lg:px-10 py-8">
+        <div className="w-full">
+          {/* CHANGED: Fixed grid gap for equal spacing between all columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 mb-8">
+            
+            {/* Column 1: Company Info */}
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-yellow-500 flex items-center justify-center">
+                  <span className="text-lg font-bold text-white">GM</span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold">
+                    <span className="text-red-400">Gati</span>
+                    <span className="text-blue-300">Mitra</span>
+                  </h2>
+                  <p className="text-xs text-gray-300">Pratap and Sons Group</p>
+                </div>
+              </div>
+              
+              <p className="text-sm text-gray-300">
+                India's most partner-friendly delivery platform offering the lowest commissions and maximum earnings.
+              </p>
+              
+              <div className="space-y-1">
+                <div className="flex items-center space-x-2">
+                  <i className="fas fa-map-marker-alt text-red-400 text-sm"></i>
+                  <span className="text-sm">Kolkata, West Bengal, India</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <i className="fas fa-phone text-yellow-400 text-sm"></i>
+                  <span className="text-sm">+91 00009 11319</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <i className="fas fa-envelope text-teal-400 text-sm"></i>
+                  <span className="text-sm">pratapandsons10@gmail.com</span>
+                </div>
+              </div>
+            </div>
 
-      <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10 pt-20 pb-16 md:pt-28 md:pb-20">
-        {/* Brand & Description Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16 pb-16 border-b border-slate-700/30"
-        >
-          <div className="flex items-center gap-4 mb-6">
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center text-white font-bold text-xl shadow-2xl shadow-orange-600/40"
-            >
-              G
-            </motion.div>
+            {/* Column 2: Quick Links */}
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white">GatiMitra</h2>
-              <p className="text-slate-400 text-sm">Fast & Reliable Delivery Platform</p>
+              <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
+                Quick Links
+              </h3>
+              <ul className="space-y-1.5">
+                {quickLinks.map((link, index) => (
+                  <li key={index}>
+                    <a 
+                      href={link.href} 
+                      className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors text-sm"
+                    >
+                      <i className={`fas ${link.icon} text-red-400 w-4`}></i>
+                      <span>{link.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Our Services */}
+            <div>
+              <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
+                Our Services
+              </h3>
+              <div className="grid grid-cols-2 gap-1.5">
+                {businessSolutions.map((service, index) => (
+                  <div 
+                    key={index} 
+                    className="bg-gray-800/50 rounded p-1.5 hover:bg-gray-700/50 transition-colors"
+                  >
+                    <div className="flex items-start space-x-1">
+                      <i className={`fas ${service.icon} text-yellow-400 text-xs mt-0.5`}></i>
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-xs leading-tight">{service.name}</h4>
+                        <p className="text-[10px] text-gray-400 leading-tight mt-0.5">{service.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 4: Social Media */}
+            <div>
+              <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
+                Connect With Us
+              </h3>
+              
+              {/* Social Media Icons */}
+              <div className="mb-3">
+                <h4 className="font-semibold mb-2 text-sm">Follow Us</h4>
+                <div className="flex space-x-1.5">
+                  {socialLinks.map((social, index) => (
+                    <a
+                      key={index}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-7 h-7 rounded-full ${social.color} flex items-center justify-center hover:scale-110 transition-transform`}
+                      title={social.platform}
+                    >
+                      <i className={`${social.icon} text-white text-xs`}></i>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Newsletter */}
+              <div>
+                <h4 className="font-semibold mb-2 text-sm">Newsletter</h4>
+                <div className="space-y-1.5">
+                  <p className="text-xs text-gray-300">
+                    Subscribe for updates and offers
+                  </p>
+                  <div className="flex">
+                    <input
+                      type="email"
+                      placeholder="Your email"
+                      className="flex-1 bg-gray-800 text-white px-2.5 py-1.5 rounded-l-lg focus:outline-none text-sm min-w-0"
+                    />
+                    <button className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm">
+                      <i className="fas fa-paper-plane text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <p className="text-slate-300 max-w-2xl text-base leading-relaxed">
-            Connecting riders, customers, and businesses. We deliver happiness at lightning speed across Delhi, Mumbai, Bangalore, Hyderabad, and Pune.
-          </p>
-        </motion.div>
 
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16"
-        >
-          {stats.map((stat, idx) => {
-            const StatIcon = stat.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: idx * 0.1, duration: 0.6 }}
-                viewport={{ once: true }}
-                whileHover={{ translateY: -4 }}
-                className="p-6 rounded-xl bg-gradient-to-br from-slate-900/60 to-slate-800/40 border border-slate-700/50 backdrop-blur-sm hover:border-orange-500/30 transition-all duration-300 shadow-lg hover:shadow-orange-600/20"
-              >
-                <div className="flex items-center gap-4">
-                  <motion.div className="p-3 rounded-lg bg-gradient-to-br from-orange-600/20 to-red-600/20 border border-orange-500/20">
-                    <StatIcon size={24} className="text-orange-400" />
-                  </motion.div>
-                  <div>
-                    <p className="text-2xl md:text-3xl font-bold text-white">{stat.value}</p>
-                    <p className="text-slate-400 text-xs md:text-sm">{stat.label}</p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Contact Info Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16"
-        >
-          {contactInfo.map((info, idx) => {
-            const Icon = info.icon;
-            return (
-              <motion.a
-                key={idx}
-                href="#"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1, duration: 0.6 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02, translateY: -4 }}
-                className="p-6 rounded-xl bg-gradient-to-br from-slate-900/60 to-slate-800/40 border border-slate-700/50 backdrop-blur-sm hover:border-orange-500/30 transition-all duration-300 shadow-lg hover:shadow-orange-600/20"
-              >
-                <div className="flex items-start gap-4">
-                  <motion.div
-                    whileHover={{ scale: 1.15, rotate: 8 }}
-                    className="p-3 rounded-lg bg-gradient-to-br from-orange-600 to-red-600 flex-shrink-0 shadow-lg shadow-orange-600/30"
-                  >
-                    <Icon size={24} className="text-white" />
-                  </motion.div>
-                  <div className="flex-1">
-                    <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">{info.label}</p>
-                    <p className="text-white font-medium text-sm hover:text-orange-400 transition-colors">{info.text}</p>
-                  </div>
-                </div>
-              </motion.a>
-            );
-          })}
-        </motion.div>
-
-        {/* Links Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mb-16"
-        >
-          {/* Company Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="font-bold text-lg mb-6 text-white flex items-center gap-2">
-              <span className="text-xl">📋</span>
-              Company
-            </h4>
-            <ul className="space-y-3">
-              {companyLinks.map((link, idx) => (
-                <li key={idx}>
-                  <motion.a
-                    href={link.href}
-                    whileHover={{ x: 6 }}
-                    className="text-slate-300 hover:text-orange-400 transition-colors text-sm font-medium flex items-center gap-2 group"
-                  >
-                    <span className="text-lg group-hover:scale-125 transition-transform">{link.icon}</span>
-                    {link.text}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Services Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="font-bold text-lg mb-6 text-white flex items-center gap-2">
-              <span className="text-xl">🚀</span>
-              Services
-            </h4>
-            <ul className="space-y-3">
-              {serviceLinks.map((link, idx) => (
-                <li key={idx}>
-                  <motion.a
-                    href={link.href}
-                    whileHover={{ x: 6 }}
-                    className="text-slate-300 hover:text-orange-400 transition-colors text-sm font-medium flex items-center gap-2 group"
-                  >
-                    <span className="text-lg group-hover:scale-125 transition-transform">{link.icon}</span>
-                    {link.text}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="font-bold text-lg mb-6 text-white flex items-center gap-2">
-              <span className="text-xl">⚡</span>
-              Resources
-            </h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link, idx) => (
-                <li key={idx}>
-                  <motion.a
-                    href={link.href}
-                    whileHover={{ x: 6 }}
-                    className="text-slate-300 hover:text-orange-400 transition-colors text-sm font-medium flex items-center gap-2 group"
-                  >
-                    <span className="text-lg group-hover:scale-125 transition-transform">{link.icon}</span>
-                    {link.text}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </motion.div>
-
-        {/* Divider */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="h-px bg-gradient-to-r from-transparent via-orange-500/30 via-slate-600 to-transparent mb-12 origin-left"
-        />
-
-        {/* Bottom Section with Social Icons */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="flex flex-col gap-8 md:gap-12"
-        >
-          {/* Social Icons */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="flex justify-center items-center gap-4"
-          >
-            {socialLinks.map((social, idx) => {
-              const SocialIcon = social.icon;
-              return (
-                <motion.a
-                  key={idx}
-                  href={social.href}
-                  aria-label={social.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1, duration: 0.5 }}
-                  viewport={{ once: true }}
-                  whileHover={{ scale: 1.25, y: -4 }}
-                  whileTap={{ scale: 0.9 }}
-                  className={`w-12 h-12 rounded-full bg-gradient-to-br ${social.color} border border-white/20 flex items-center justify-center text-white hover:border-white/40 transition-all shadow-lg hover:shadow-2xl`}
-                  title={social.label}
-                >
-                  <SocialIcon size={22} />
-                </motion.a>
-              );
-            })}
-          </motion.div>
-
-          {/* Copyright & Bottom Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <p className="text-slate-300 text-sm font-medium mb-2">
-              © {currentYear} <span className="font-bold text-white">GatiMitra</span>. All rights reserved.
-            </p>
-            <p className="text-slate-400 text-xs">
-              Made with <span className="text-orange-500 text-sm">❤️</span> for fast, reliable deliveries
-            </p>
-          </motion.div>
-        </motion.div>
+          {/* Bottom Bar */}
+          <div className="border-t border-gray-700 pt-5">
+            <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+              <div className="text-center md:text-left">
+                <p className="text-sm text-gray-300">
+                  Copyright © 2025-26 <span className="font-bold text-yellow-300">GatiMitra</span> | 
+                  <span className="text-white"> Pratap and Sons Group</span> | All Rights Reserved
+                </p>
+                <p className="text-xs text-gray-400 mt-1">
+                  Lowest Commission • 24/7 Support • Flexible Delivery • Secure Platform
+                </p>
+              </div>
+              
+              <div className="flex space-x-3">
+                <a href="#" className="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                <a href="#" className="text-gray-400 hover:text-white text-sm">Terms</a>
+                <a href="#" className="text-gray-400 hover:text-white text-sm">Cookies</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );
