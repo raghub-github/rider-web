@@ -29,6 +29,7 @@ const faqs = [
 
 export default function ContactFAQSection() {
   const [expanded, setExpanded] = useState(0);
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -36,13 +37,45 @@ export default function ContactFAQSection() {
     message: '',
   });
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [loading, setLoading] = useState(false);
+  const [successMsg, setSuccessMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Message sent successfully 🚀');
-    setForm({ name: '', email: '', phone: '', message: '' });
+    setLoading(true);
+    setSuccessMsg('');
+    setErrorMsg('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form), // ✅ CORRECT DATA
+      });
+
+      const result = await res.json();
+
+      if (res.ok && result.success) {
+        setSuccessMsg('Message sent successfully 🚀');
+        setForm({
+          name: '',
+          email: '',
+          phone: '',
+          message: '',
+        });
+      } else {
+        setErrorMsg(result.error || 'Failed to submit form.');
+      }
+    } catch (error) {
+      setErrorMsg('Something went wrong. Please try again.');
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -66,9 +99,8 @@ export default function ContactFAQSection() {
           </p>
         </div>
 
-        {/* Content */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          {/* Contact */}
+          {/* CONTACT FORM */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 30 }}
@@ -88,6 +120,7 @@ export default function ContactFAQSection() {
                 className="input-floating"
                 required
               />
+
               <input
                 name="email"
                 type="email"
@@ -97,6 +130,7 @@ export default function ContactFAQSection() {
                 className="input-floating"
                 required
               />
+
               <input
                 name="phone"
                 placeholder="Phone Number"
@@ -105,6 +139,7 @@ export default function ContactFAQSection() {
                 className="input-floating"
                 required
               />
+
               <textarea
                 name="message"
                 rows={4}
@@ -115,24 +150,38 @@ export default function ContactFAQSection() {
                 required
               />
 
+              {successMsg && (
+                <p className="text-green-400 text-sm">{successMsg}</p>
+              )}
+              {errorMsg && (
+                <p className="text-red-400 text-sm">{errorMsg}</p>
+              )}
+
               <motion.button
+                type="submit"
+                disabled={loading}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="btn-primary w-full flex items-center justify-center gap-2"
+                className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60"
               >
-                Send Message <Send size={18} />
+                {loading ? 'Sending...' : 'Send Message'}
+                <Send size={18} />
               </motion.button>
             </div>
           </motion.form>
 
-          {/* FAQ */}
+          {/* FAQ SECTION */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}>
             <h3 className="text-xl font-semibold text-white mb-6">❓ FAQs</h3>
 
             <div className="space-y-3">
               {faqs.map((faq, i) => (
-                <div key={i} className="card-premium p-4 hover:border-orange-400/30 transition">
+                <div
+                  key={i}
+                  className="card-premium p-4 hover:border-orange-400/30 transition"
+                >
                   <button
+                    type="button"
                     onClick={() => setExpanded(expanded === i ? -1 : i)}
                     className="w-full flex justify-between items-center text-left"
                   >

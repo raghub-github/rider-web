@@ -1,25 +1,25 @@
 import nodemailer from "nodemailer";
-// import { db } from '../../../lib/db';
 import { db } from "@/lib/db";
 import { registrations } from "@/lib/drizzleSchema";
+
 export async function POST(req) {
   try {
     const data = await req.json();
+
     const {
-      restaurantName,
-      contactPerson,
+      name,       // 👈 frontend field
       phone,
       email,
-      location,
-      businessType,
-      deliveryOptions,
       message,
     } = data;
 
-    // Validation
-    if (!restaurantName || !contactPerson || !phone || !email || !location || !businessType || !deliveryOptions) {
+    // ✅ VALIDATION (MATCHING FRONTEND)
+    if (!name || !phone || !email) {
       return new Response(
-        JSON.stringify({ success: false, error: 'All required fields must be filled' }),
+        JSON.stringify({
+          success: false,
+          error: "Name, phone and email are required",
+        }),
         { status: 400 }
       );
     }
@@ -28,42 +28,42 @@ export async function POST(req) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return new Response(
-        JSON.stringify({ success: false, error: 'Invalid email format' }),
+        JSON.stringify({
+          success: false,
+          error: "Invalid email format",
+        }),
         { status: 400 }
       );
     }
 
-    // Convert deliveryOptions array to string if it's an array
-    const deliveryOptionsStr = Array.isArray(deliveryOptions) 
-      ? deliveryOptions.join(", ") 
-      : deliveryOptions;
-
-    // Save to database first
+    // ✅ SAVE TO DATABASE
     try {
       await db.insert(registrations).values({
-        restaurant_name: restaurantName.trim(),
-        contact_person: contactPerson.trim(),
+        rider_name: name.trim(),      // 👈 mapped correctly
         phone: phone.trim(),
         email: email.toLowerCase().trim(),
-        location: location.trim(),
-        business_type: businessType.trim(),
-        delivery_options: deliveryOptionsStr.trim(),
+        location: "Contact Form",     // 👈 default value
         message: message ? message.trim() : null,
-        status: 'pending',
+        status: "pending",
       });
     } catch (dbError) {
-      console.error('Database error:', dbError);
-      // Continue with email even if database save fails
+      console.error("Database error:", dbError);
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: "Database error",
+        }),
+        { status: 500 }
+      );
     }
 
-    // Send email
+    // ✅ EMAIL CONFIG
     try {
-      // Check if Gmail credentials are configured (support both variable names)
-      const gmailPassword = process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_APP_PASSWORD;
-      
-      if (!gmailPassword) {
-        console.warn('Gmail app password not configured (GMAIL_APP_PASSWORD or EMAIL_APP_PASSWORD). Email will not be sent, but registration is saved to database.');
-      } else {
+      const gmailPassword =
+        process.env.GMAIL_APP_PASSWORD ||
+        process.env.EMAIL_APP_PASSWORD;
+
+      if (gmailPassword) {
         const transporter = nodemailer.createTransport({
           service: "gmail",
           auth: {
@@ -72,38 +72,36 @@ export async function POST(req) {
           },
         });
 
-        const mailOptions = {
-          from: "pratapandsons10@gmail.com",
-          to: "pratapandsons10@gmail.com",
-          subject: "New Partner Application - Pratap's Bite",
+        await transporter.sendMail({
+          from: process.env.EMAIL_ID || "pratapandsons10@gmail.com",
+          to: process.env.EMAIL_ID || "pratapandsons10@gmail.com",
+          subject: "New Contact Message - GatiMitra",
           html: `
-            <h2>New Partner Application - Pratap's Bite</h2>
-            <p><strong>Business Name:</strong> ${restaurantName}</p>
-            <p><strong>Contact Person:</strong> ${contactPerson}</p>
+            <h2>New Contact Message</h2>
+            <p><strong>Name:</strong> ${name}</p>
             <p><strong>Phone:</strong> ${phone}</p>
             <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Business Address:</strong> ${location}</p>
-            <p><strong>Business Type:</strong> ${businessType}</p>
-            <p><strong>Delivery Options:</strong> ${deliveryOptionsStr}</p>
-            <p><strong>Additional Info:</strong> ${message || 'N/A'}</p>
+            <p><strong>Message:</strong> ${message || "N/A"}</p>
           `,
-        };
-
-        await transporter.sendMail(mailOptions);
-        console.log('Registration email sent successfully');
+        });
       }
     } catch (emailError) {
-      console.error('Email error:', emailError.message || emailError);
-      // Registration is still saved to database, so we continue
-      // Email failure doesn't prevent registration from being saved
+      console.error("Email error:", emailError);
+      // email fail hone par bhi form success mana jayega
     }
 
-    return new Response(JSON.stringify({ success: true }), { status: 200 });
+    return new Response(
+      JSON.stringify({ success: true }),
+      { status: 200 }
+    );
 
   } catch (error) {
-    console.error('Registration error:', error);
+    console.error("API error:", error);
     return new Response(
-      JSON.stringify({ success: false, error: error.message || 'Failed to process registration' }),
+      JSON.stringify({
+        success: false,
+        error: "Something went wrong",
+      }),
       { status: 500 }
     );
   }
