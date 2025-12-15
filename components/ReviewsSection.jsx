@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import { useState, useEffect, useCallback, memo } from 'react';
 import StarRating from './StarRating';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -14,8 +14,10 @@ import {
   FaCheckCircle,
   FaArrowLeft,
   FaExpandAlt,
-  FaTimesCircle
+  FaTimesCircle,
+  FaEye
 } from 'react-icons/fa';
+import Link from 'next/link';
 
 // Memoized Review Card for performance
 const ReviewCard = memo(({ review, formatDate, onViewMore }) => {
@@ -331,45 +333,88 @@ export default function ReviewsSection({ showAll = false }) {
   }
 
   return (
-    // ADDED ID HERE - This is the key fix
-    <section id="reviews-section" className="py-8 px-4 scroll-mt-20">
-      <div className="max-w-6xl mx-auto">
+    // FIXED: Changed from id="reviews-section" to id="reviews"
+    <section id="reviews" className="py-16 px-4 scroll-mt-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-500/20 to-orange-500/20 border border-red-500/30 mb-4">
+            <FaStar className="w-4 h-4 text-orange-400" />
+            <span className="text-sm font-medium text-orange-300">User Feedback</span>
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <span className="bg-gradient-to-r from-white to-gray-300 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+              What Our
+            </span>{' '}
+            <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
+              Users Say
+            </span>
+          </h2>
+          
+          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+            Join thousands of satisfied customers sharing their experiences with GatiMitra
+          </p>
+        </div>
+
         {/* Top-left Share Your Experience Button - Always Visible */}
-        <div className="mb-8">
-          <button
+        <div className="flex justify-between items-center mb-10">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={openFormModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-red-600 to-teal-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:from-red-700 hover:to-teal-700 transition-all duration-300 transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <FaPenAlt className="text-sm" />
             <span>Rate Us</span>
-          </button>
-        </div>
-
-        {/* Header */}
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
-            {showAll ? 'Customer\'s Reviews' : 'What Our Users Say'}
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 text-base max-w-2xl mx-auto">
-            {showAll 
-              ? 'Read honest feedback from our valued customers' 
-              : 'Join thousands of satisfied users sharing their experiences'}
-          </p>
+          </motion.button>
+          
+          {/* View All Reviews Button - Only show when not on the all reviews page */}
+          {!showAll && reviews.length > 3 && (
+            <Link 
+              href="/reviews"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white font-semibold rounded-lg shadow hover:shadow-lg transition-all duration-300"
+            >
+              <FaEye className="text-sm" />
+              <span>View All Reviews</span>
+            </Link>
+          )}
+          
+          {/* Back Button - Only show when on the all reviews page */}
+          {showAll && (
+            <Link 
+              href="/"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <FaArrowLeft className="text-sm" />
+              <span>Back to Home</span>
+            </Link>
+          )}
         </div>
 
         {/* Reviews Display */}
         {reviews.length === 0 ? (
           <div className="text-center py-12">
             <div className="max-w-md mx-auto">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-red-100 to-teal-100 dark:from-red-900/20 dark:to-teal-900/20 flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-red-100 to-orange-100 dark:from-red-900/20 dark:to-orange-900/20 flex items-center justify-center">
                 <FaPenAlt className="text-2xl text-gray-600 dark:text-gray-400" />
               </div>
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                 No Reviews Yet
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-sm mx-auto">
-                Be the pioneer! Share your experience and help others make informed decisions.
+                Be the first to share your experience and help others make informed decisions.
               </p>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={openFormModal}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+              >
+                <FaPenAlt className="text-sm" />
+                <span>Be the First to Review</span>
+              </motion.button>
             </div>
           </div>
         ) : (
@@ -397,13 +442,15 @@ export default function ReviewsSection({ showAll = false }) {
             {/* Carousel Controls for Home Page */}
             {!showAll && reviewsToShow.length > 3 && (
               <div className="flex justify-center items-center gap-6 mt-10">
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={prevSlide}
-                  className="p-3 rounded-full bg-gradient-to-r from-red-600 to-teal-600 text-white hover:shadow-lg transition-all duration-300 transform hover:-translate-x-1 shadow-md"
+                  className="p-3 rounded-full bg-gradient-to-r from-red-600 to-orange-500 text-white hover:shadow-lg transition-all duration-300 shadow-md"
                   aria-label="Previous reviews"
                 >
                   <FaChevronLeft className="text-base" />
-                </button>
+                </motion.button>
                 
                 <div className="flex items-center gap-2">
                   {Array.from({ length: Math.ceil(reviewsToShow.length / 3) }).map((_, i) => (
@@ -412,7 +459,7 @@ export default function ReviewsSection({ showAll = false }) {
                       onClick={() => setCurrentIndex(i * 3)}
                       className={`w-2 h-2 rounded-full transition-all duration-300 ${
                         Math.floor(currentIndex / 3) === i 
-                          ? 'w-8 bg-gradient-to-r from-red-600 to-teal-600 shadow-md' 
+                          ? 'w-8 bg-gradient-to-r from-red-600 to-orange-500 shadow-md' 
                           : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
                       }`}
                       aria-label={`Go to page ${i + 1}`}
@@ -420,15 +467,33 @@ export default function ReviewsSection({ showAll = false }) {
                   ))}
                 </div>
                 
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={nextSlide}
-                  className="p-3 rounded-full bg-gradient-to-r from-red-600 to-teal-600 text-white hover:shadow-lg transition-all duration-300 transform hover:translate-x-1 shadow-md"
+                  className="p-3 rounded-full bg-gradient-to-r from-red-600 to-orange-500 text-white hover:shadow-lg transition-all duration-300 shadow-md"
                   aria-label="Next reviews"
                 >
                   <FaChevronRight className="text-base" />
-                </button>
+                </motion.button>
               </div>
             )}
+          </div>
+        )}
+        
+        {/* View All Reviews Link at Bottom - Only for home page */}
+        {!showAll && reviews.length > 0 && (
+          <div className="text-center mt-12 pt-6 border-t border-gray-200 dark:border-gray-800">
+            <Link 
+              href="/reviews"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <FaEye className="text-base" />
+              <span>View All Reviews ({reviews.length})</span>
+            </Link>
+            <p className="text-gray-600 dark:text-gray-400 text-sm mt-3">
+              Explore all customer experiences and share your own
+            </p>
           </div>
         )}
       </div>
@@ -451,7 +516,7 @@ export default function ReviewsSection({ showAll = false }) {
               className="relative w-full max-w-2xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="sticky top-0 z-10 bg-gradient-to-r from-red-600 to-teal-600 text-white p-5">
+              <div className="sticky top-0 z-10 bg-gradient-to-r from-red-600 to-orange-500 text-white p-5">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-white/20 to-transparent p-1">
@@ -512,7 +577,7 @@ export default function ReviewsSection({ showAll = false }) {
                   <div className="absolute top-0 left-0 -translate-x-4 -translate-y-4 text-red-500/20 dark:text-red-500/10">
                     <FaQuoteLeft className="text-5xl" />
                   </div>
-                  <div className="absolute bottom-0 right-0 translate-x-4 translate-y-4 text-teal-500/20 dark:text-teal-500/10">
+                  <div className="absolute bottom-0 right-0 translate-x-4 translate-y-4 text-orange-500/20 dark:text-orange-500/10">
                     <FaQuoteRight className="text-5xl" />
                   </div>
                   
@@ -527,7 +592,7 @@ export default function ReviewsSection({ showAll = false }) {
                 <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
                   <div className="flex flex-wrap items-center justify-between text-sm text-gray-500 dark:text-gray-400">
                     <div className="flex items-center gap-2">
-                      <FaCheckCircle className="text-teal-500" />
+                      <FaCheckCircle className="text-orange-500" />
                       <span>Genuine User</span>
                     </div>
                     <div>
@@ -542,7 +607,7 @@ export default function ReviewsSection({ showAll = false }) {
                 <div className="flex justify-end">
                   <button
                     onClick={closeReviewModal}
-                    className="px-5 py-2 bg-gradient-to-r from-red-600 to-teal-600 text-white font-medium rounded-lg shadow hover:shadow-md transition-all duration-300 transform hover:scale-[1.02]"
+                    className="px-5 py-2 bg-gradient-to-r from-red-600 to-orange-500 text-white font-medium rounded-lg shadow hover:shadow-md transition-all duration-300 transform hover:scale-[1.02]"
                   >
                     Close Review
                   </button>
@@ -571,7 +636,7 @@ export default function ReviewsSection({ showAll = false }) {
               className="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="sticky top-0 z-10 bg-gradient-to-r from-red-600 to-teal-600 text-white p-4">
+              <div className="sticky top-0 z-10 bg-gradient-to-r from-red-600 to-orange-500 text-white p-4">
                 <div className="flex justify-between items-center">
                   <div>
                     <h3 className="text-lg font-bold">Rate Us</h3>
@@ -605,7 +670,7 @@ export default function ReviewsSection({ showAll = false }) {
                         required
                         minLength={2}
                         maxLength={100}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-1 focus:ring-red-500 focus:border-transparent transition-all"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
                       />
                     </div>
 
@@ -621,7 +686,7 @@ export default function ReviewsSection({ showAll = false }) {
                         onChange={handleChange}
                         placeholder="your@email.com"
                         required
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-1 focus:ring-red-500 focus:border-transparent transition-all"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
@@ -660,7 +725,7 @@ export default function ReviewsSection({ showAll = false }) {
                       minLength={10}
                       maxLength={1000}
                       rows={3}
-                      className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-1 focus:ring-red-500 focus:border-transparent transition-all resize-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all resize-none"
                     />
                     <div className="flex justify-between items-center mt-1">
                       <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -710,7 +775,7 @@ export default function ReviewsSection({ showAll = false }) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex-1 py-2.5 px-4 bg-gradient-to-r from-red-600 to-teal-600 text-white font-medium text-sm rounded-lg shadow hover:shadow-md transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                      className="flex-1 py-2.5 px-4 bg-gradient-to-r from-red-600 to-orange-500 text-white font-medium text-sm rounded-lg shadow hover:shadow-md transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                     >
                       {submitting ? (
                         <span className="flex items-center justify-center gap-2">

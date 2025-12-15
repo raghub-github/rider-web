@@ -526,7 +526,7 @@ function ServiceModal({ service, isOpen, onClose }) {
 
 /* -------------------- MAIN COMPONENT -------------------- */
 
-export default function Pricing() {
+export default function Services() { // Changed component name to Services
   const [query, setQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState(null);
   const [selectedService, setSelectedService] = useState(null);
@@ -566,7 +566,7 @@ export default function Pricing() {
 
   return (
     <section
-      id="pricing"
+      id="services" // Changed from "pricing" to "services"
       className="py-12 md:py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-black overflow-hidden relative"
     >
       <div className="max-w-7xl mx-auto px-4 relative z-10">
@@ -580,10 +580,10 @@ export default function Pricing() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              <span className="text-gradient">City-Smart Dynamic Pricing</span>
+              <span className="text-gradient">Our Services & Pricing</span>
             </h2>
             <p className="text-slate-300 max-w-2xl mx-auto text-base">
-              Prices vary by city based on demand, distance, and local economy. Search your city for accurate rates.
+              Explore all our delivery services and check city-specific pricing. Search your city for accurate rates.
             </p>
           </motion.div>
         </div>

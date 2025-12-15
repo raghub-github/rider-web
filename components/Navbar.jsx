@@ -1,51 +1,71 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Menu,
+  X,
+  Sun,
+  Moon,
+  Home,
+  Star,
+  Truck,
+  MessageCircle,
+  Phone,
+  ChevronRight
+} from 'lucide-react';
+import React from 'react';
 
-export default function Navbar({ onBookClick, onRiderClick }) {
+export default function Navbar({ onBookClick }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    // Check dark mode preference
     const isDarkMode = localStorage.getItem('darkMode') === 'true';
     setIsDark(isDarkMode);
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', isDarkMode);
 
-    // Handle scroll
     const handleScroll = () => {
       setHasScrolled(window.scrollY > 20);
+
+      const sections = ['home', 'features', 'services', 'reviews', 'contact'];
+      const current = sections.find((section) => {
+        const el = document.getElementById(section);
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.top <= 120 && rect.bottom >= 120;
+      });
+
+      if (current) setActiveSection(current);
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const toggleDarkMode = () => {
-    const newDarkMode = !isDark;
-    setIsDark(newDarkMode);
-    localStorage.setItem('darkMode', newDarkMode ? 'true' : 'false');
-    if (newDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    const next = !isDark;
+    setIsDark(next);
+    localStorage.setItem('darkMode', next ? 'true' : 'false');
+    document.documentElement.classList.toggle('dark', next);
   };
 
-  const navItems = ['Home', 'Services', 'Pricing', 'Testimonials', 'Become Rider', 'Contact'];
+  const navItems = [
+    { name: 'Home', icon: <Home size={22} />, id: 'home' },
+    { name: 'Why Us?', icon: <Star size={22} />, id: 'features' },
+    { name: 'Services', icon: <Truck size={22} />, id: 'services' },
+    { name: "User's Feedback", icon: <MessageCircle size={22} />, id: 'reviews' },
+    { name: 'Contact', icon: <Phone size={22} />, id: 'contact' }
+  ];
 
-  const handleNavClick = (item) => {
+  const scrollToSection = (id) => {
     setIsOpen(false);
-    const sectionId = item.toLowerCase().replace(/\s+/g, '-');
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveSection(id);
     }
   };
 
@@ -56,125 +76,111 @@ export default function Navbar({ onBookClick, onRiderClick }) {
       transition={{ duration: 0.5 }}
       className={`sticky top-0 z-50 transition-all duration-300 ${
         hasScrolled
-          ? 'bg-slate-950/80 dark:bg-slate-950/80 backdrop-blur-2xl shadow-2xl shadow-black/50 border-b border-slate-800/30'
-          : 'bg-gradient-to-b from-slate-950 to-slate-950/0'
+          ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg shadow-lg'
+          : 'bg-white dark:bg-gray-900'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-2 cursor-pointer group"
+
+          {/* LOGO */}
+          <div
+            onClick={() => scrollToSection('home')}
+            className="flex items-center gap-3 cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center font-bold text-white shadow-lg group-hover:shadow-red-500/50 transition-all">
-              G
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center">
+              <span className="text-xl font-bold text-white">G</span>
             </div>
-            <span className="text-lg md:text-2xl font-900 text-gradient hidden sm:inline">
+            <span className="text-xl font-bold text-gray-900 dark:text-white">
               GatiMitra
             </span>
-          </motion.div>
+          </div>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item, idx) => (
-              <motion.button
-                key={item}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.05 }}
-                onClick={() => handleNavClick(item)}
-                className="text-sm font-semibold text-slate-300 hover:text-orange-400 transition-colors duration-300 relative group"
+          {/* DESKTOP NAV */}
+          <div className="hidden md:flex items-center gap-2">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all ${
+                  activeSection === item.id
+                    ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                }`}
               >
-                {item}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileHover={{ scaleX: 1 }}
-                  transition={{ duration: 0.3 }}
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-red-600 to-orange-500 origin-left"
-                />
-              </motion.button>
+                {item.icon}
+                {item.name}
+              </button>
             ))}
           </div>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2 md:gap-4">
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+          {/* DESKTOP ACTION BUTTONS */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg hover:bg-slate-800/50 transition-colors"
-              aria-label="Toggle dark mode"
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
             >
-              {isDark ? (
-                <Sun size={20} className="text-yellow-400" />
-              ) : (
-                <Moon size={20} className="text-slate-300" />
-              )}
-            </motion.button>
+              {isDark ? <Sun size={20} className="text-yellow-500" /> : <Moon size={20} />}
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
               onClick={onBookClick}
-              className="hidden md:block btn-primary text-xs md:text-sm px-4 md:px-6 py-2 md:py-3"
+              className="px-5 py-2.5 bg-gradient-to-r from-red-600 to-orange-500 text-white font-bold rounded-lg shadow-lg"
             >
               Book Delivery
-            </motion.button>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={onRiderClick}
-              className="hidden md:block btn-secondary text-xs md:text-sm px-4 md:px-6 py-2 md:py-3"
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="px-5 py-2.5 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white font-bold rounded-lg"
             >
               Become Rider
-            </motion.button>
-
-            {/* Mobile Menu Button */}
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </motion.button>
+            </button>
           </div>
+
+          {/* MOBILE TOGGLE */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
-        {/* Mobile Menu */}
-        <motion.div
-          initial={false}
-          animate={isOpen ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden overflow-hidden"
-        >
-          <div className="px-4 py-6 space-y-3 border-t border-slate-800/30 backdrop-blur-lg bg-slate-950/50">
-            {navItems.map((item) => (
-              <motion.button
-                key={item}
-                onClick={() => handleNavClick(item)}
-                className="block w-full text-left px-4 py-3 rounded-xl hover:bg-slate-800/50 transition-colors font-semibold text-slate-300 hover:text-orange-400"
-              >
-                {item}
-              </motion.button>
-            ))}
-            <motion.button
-              onClick={onBookClick}
-              className="w-full btn-primary mt-4 text-sm py-3"
+        {/* MOBILE MENU (NO BOOK / RIDER BUTTONS) */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="md:hidden absolute left-0 right-0 top-full mt-2 mx-4 bg-white dark:bg-gray-900 shadow-2xl rounded-2xl overflow-hidden"
             >
-              Book Delivery
-            </motion.button>
-            <motion.button
-              onClick={onRiderClick}
-              className="w-full btn-secondary mt-2 text-sm py-3"
-            >
-              Become a Rider
-            </motion.button>
-          </div>
-        </motion.div>
+              <div className="p-4 space-y-2">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+                        {React.cloneElement(item.icon, {
+                          className:
+                            activeSection === item.id
+                              ? 'text-red-600 dark:text-orange-400'
+                              : 'text-gray-600 dark:text-gray-400'
+                        })}
+                      </div>
+                      <span className="font-medium">{item.name}</span>
+                    </div>
+                    <ChevronRight className="text-gray-400" />
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.nav>
   );

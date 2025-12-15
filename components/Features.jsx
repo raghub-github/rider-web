@@ -61,9 +61,21 @@ const stats = [
   { value: '4.8★', label: 'Rider Rating', icon: Star }
 ];
 
-export default function RiderBenefits() {
+export default function Features() { // Changed from RiderBenefits to Features
+  const handleBecomeRider = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleLearnMore = () => {
+    // You can add scroll to another section or open modal
+    console.log('Learn more clicked');
+  };
+
   return (
-    <section id="benefits" className="min-h-screen bg-gradient-to-b from-gray-950 to-black py-12 px-4 md:px-8 overflow-hidden">
+    <section id="features" className="min-h-screen bg-gradient-to-b from-gray-950 to-black py-12 px-4 md:px-8 overflow-hidden"> {/* Changed id to "features" */}
       <div className="max-w-7xl mx-auto h-full">
         {/* Compact Header */}
         <motion.div
@@ -74,7 +86,7 @@ export default function RiderBenefits() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-500/20 to-orange-500/20 border border-red-500/30 mb-4">
             <Sparkles className="w-4 h-4 text-orange-400" />
-            <span className="text-sm font-medium text-orange-300">Launch Special</span>
+            <span className="text-sm font-medium text-orange-300">Why Choose Us</span>
           </div>
           
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
@@ -197,6 +209,7 @@ export default function RiderBenefits() {
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
+                  onClick={handleBecomeRider}
                   className="px-8 py-3 rounded-full bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold shadow-lg shadow-orange-500/25"
                 >
                   <span className="flex items-center justify-center gap-2">
@@ -205,9 +218,14 @@ export default function RiderBenefits() {
                   </span>
                 </motion.button>
                 
-                <button className="px-8 py-3 rounded-full bg-gray-900 border border-gray-700 text-gray-300 font-semibold hover:bg-gray-800 transition-colors">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleLearnMore}
+                  className="px-8 py-3 rounded-full bg-gray-900 border border-gray-700 text-gray-300 font-semibold hover:bg-gray-800 transition-colors"
+                >
                   Learn More
-                </button>
+                </motion.button>
               </div>
               
               <p className="text-xs text-gray-500 mt-6">

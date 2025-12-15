@@ -6,14 +6,9 @@ export async function POST(req) {
   try {
     const data = await req.json();
 
-    const {
-      name,       // 👈 frontend field
-      phone,
-      email,
-      message,
-    } = data;
+    const { name, phone, email, message } = data;
 
-    // ✅ VALIDATION (MATCHING FRONTEND)
+    // ✅ BASIC VALIDATION
     if (!name || !phone || !email) {
       return new Response(
         JSON.stringify({
@@ -24,7 +19,7 @@ export async function POST(req) {
       );
     }
 
-    // Email validation
+    // ✅ EMAIL FORMAT VALIDATION
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return new Response(
@@ -36,28 +31,17 @@ export async function POST(req) {
       );
     }
 
-    // ✅ SAVE TO DATABASE
-    try {
-      await db.insert(registrations).values({
-        rider_name: name.trim(),      // 👈 mapped correctly
-        phone: phone.trim(),
-        email: email.toLowerCase().trim(),
-        location: "Contact Form",     // 👈 default value
-        message: message ? message.trim() : null,
-        status: "pending",
-      });
-    } catch (dbError) {
-      console.error("Database error:", dbError);
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: "Database error",
-        }),
-        { status: 500 }
-      );
-    }
+    // ✅ SAVE SAME DATA TO DATABASE
+    await db.insert(registrations).values({
+      rider_name: name.trim(),
+      phone: phone.trim(),
+      email: email.toLowerCase().trim(),
+      location: "Contact Form",
+      message: message ? message.trim() : null,
+      status: "pending",
+    });
 
-    // ✅ EMAIL CONFIG
+    // ✅ SEND SAME DATA TO YOUR EMAIL
     try {
       const gmailPassword =
         process.env.GMAIL_APP_PASSWORD ||
@@ -72,22 +56,38 @@ export async function POST(req) {
           },
         });
 
+        const emailHTML = `
+          <h2>📩 New Contact Message - GatiMitra</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message || "N/A"}</p>
+          <hr />
+          <p style="font-size:12px;color:#777">
+            Source: Website Contact Form
+          </p>
+        `;
+
         await transporter.sendMail({
-          from: process.env.EMAIL_ID || "pratapandsons10@gmail.com",
+          from: `"GatiMitra Contact" <${process.env.EMAIL_ID || "pratapandsons10@gmail.com"}>`,
           to: process.env.EMAIL_ID || "pratapandsons10@gmail.com",
-          subject: "New Contact Message - GatiMitra",
-          html: `
-            <h2>New Contact Message</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Phone:</strong> ${phone}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Message:</strong> ${message || "N/A"}</p>
+          replyTo: email, // ✅ direct reply to user
+          subject: `New Contact Message | ${name}`,
+          text: `
+New Contact Message - GatiMitra
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Message: ${message || "N/A"}
           `,
+          html: emailHTML,
         });
       }
     } catch (emailError) {
       console.error("Email error:", emailError);
-      // email fail hone par bhi form success mana jayega
+      // ❗ Email fail hone par bhi DB save ho chuka hai
     }
 
     return new Response(
