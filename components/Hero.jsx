@@ -57,7 +57,7 @@ export default function Hero({ onBookClick }) {
 
             <p className="text-base text-slate-400">
               From food to parcels and personal rides — GatiMitra connects you
-              with trusted riders for quick, affordable deliveries near you.
+              with trusted riders for quick, affordable deliveries near you .
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
