@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
@@ -17,6 +18,8 @@ import {
 import React from 'react';
 
 export default function Navbar({ onBookClick }) {
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+  const router = typeof window !== 'undefined' ? require('next/navigation').useRouter() : null;
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
@@ -62,12 +65,37 @@ export default function Navbar({ onBookClick }) {
 
   const scrollToSection = (id) => {
     setIsOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveSection(id);
+    // If not on homepage, navigate to home and scroll after navigation
+    if (window.location.pathname !== '/') {
+      // Save target section in sessionStorage
+      sessionStorage.setItem('scrollToSection', id);
+      // Use shallow routing to avoid full page reload/spinner
+      router && router.push('/', undefined, { shallow: true });
+    } else {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveSection(id);
+      }
     }
   };
+
+  // On homepage, check if scrollToSection is set in sessionStorage
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+      const section = sessionStorage.getItem('scrollToSection');
+      if (section) {
+        setTimeout(() => {
+          const el = document.getElementById(section);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveSection(section);
+          }
+          sessionStorage.removeItem('scrollToSection');
+        }, 400); // Wait for page transition
+      }
+    }
+  }, []);
 
   return (
     <motion.nav
@@ -88,11 +116,8 @@ export default function Navbar({ onBookClick }) {
             onClick={() => scrollToSection('home')}
             className="flex items-center gap-3 cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center">
-              <span className="text-xl font-bold text-white">G</span>
-            </div>
+            <img src="/logo.png" alt="GatiMitra Logo" className="h-52 w-44 object-contain" style={{minWidth:'48px',minHeight:'48px'}} />
             <span className="text-xl font-bold text-gray-900 dark:text-white">
-              GatiMitra
             </span>
           </div>
 

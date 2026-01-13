@@ -27,7 +27,7 @@ export default function Footer() {
 
   const quickLinks = [
     { name: "Home", href: "#home", icon: "fa-home" },
-    { name: "Features", href: "#features", icon: "fa-star" },
+    { name: "Benifits", href: "#features", icon: "fa-star" },
     { name: "Delivery", href: "#delivery", icon: "fa-shipping-fast" },
     { name: "Why Us", href: "#whyus", icon: "fa-thumbs-up" },
     { name: "Contact", href: "#contact", icon: "fa-phone" },
@@ -56,7 +56,7 @@ export default function Footer() {
     { 
       platform: "YouTube", 
       icon: "fab fa-youtube", 
-      href: "https://www.youtube.com/@pratapandsonsgroup",
+      href: "https://youtube.com/@gatimitrano1?si=RpBFq5tmSjVnOHH3",
       color: "bg-gradient-to-br from-red-500 to-red-700 hover:shadow-red-500/50"
     },
     { 
@@ -81,15 +81,13 @@ export default function Footer() {
             {/* Column 1: Company Info */}
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-yellow-500 flex items-center justify-center">
-                  <span className="text-lg font-bold text-white">GM</span>
-                </div>
+                <img src="/onlylogo.png" alt="GatiMitra Logo" className="h-26 w-16" />
                 <div>
-                  <h2 className="text-xl font-bold">
-                    <span className="text-red-400">Gati</span>
-                    <span className="text-blue-300">Mitra</span>
+                  <h2 className="text-2xl font-extrabold flex items-center">
+                    <span style={{color:'#F9B233'}}>Gati</span>
+                    <span style={{color:'#5FE6B9', marginLeft:'4px'}}>Mitra</span>
                   </h2>
-                  <p className="text-xs text-gray-300">Pratap and Sons Group</p>
+                  <p className="text-xs text-gray-300">GatiMitra Technologies Private Limited .</p>
                 </div>
               </div>
               
@@ -208,17 +206,28 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
               <div className="text-center md:text-left">
                 <p className="text-sm text-gray-300">
-                  Copyright © 2025-26 <span className="font-bold text-yellow-300">GatiMitra</span> | 
-                  <span className="text-white"> Pratap and Sons Group</span> | All Rights Reserved
+                  Copyright © 2025-26 
+                  <span className="font-bold" style={{color:'#F9B233'}}>Gati</span>
+                  <span className="font-bold" style={{color:'#5FE6B9', marginLeft:'2px'}}>Mitra</span>
+                  <span className="text-white"> | Pratap and Sons Group</span> | All Rights Reserved
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
                   Lowest Commission • 24/7 Support • Flexible Delivery • Secure Platform
                 </p>
+                <p className="text-xs text-gray-400 mt-1">
+                  Last-Updated • 13-01-2026 • Tue 
+                </p>
               </div>
               
               <div className="flex space-x-3">
-                <a href="#" className="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
-                <a href="#" className="text-gray-400 hover:text-white text-sm">Terms</a>
+                <a
+                  href="/terms"
+                  className="text-gray-400 hover:text-white text-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Terms
+                </a>
                 <a href="#" className="text-gray-400 hover:text-white text-sm">Cookies</a>
               </div>
             </div>

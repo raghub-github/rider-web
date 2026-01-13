@@ -15,34 +15,30 @@ import {
   FaArrowLeft,
   FaExpandAlt,
   FaTimesCircle,
-  FaEye
+  FaEye,
+  FaUserCheck,
+  FaCommentAlt
 } from 'react-icons/fa';
 import Link from 'next/link';
 
 // Memoized Review Card for performance
-const ReviewCard = memo(({ review, formatDate, onViewMore }) => {
-  const isLongReview = review.review.length > 120; // Adjust character limit as needed
-  
+const ReviewCard = memo(({ review, formatDate, onViewMore, onShowResponse }) => {
+  const isLongReview = review.review.length > 120;
+
   return (
     <div className="relative group">
-      {/* Premium Stylish Review Card */}
       <div className="relative overflow-hidden bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-xl border border-gray-200/80 dark:border-gray-800/80 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1">
-        {/* Background Decorative Pattern */}
         <div className="absolute inset-0 bg-gradient-to-br from-white via-red-50/20 to-teal-50/20 dark:from-gray-900 dark:via-red-900/5 dark:to-teal-900/5"></div>
         
-        {/* Corner Accents */}
         <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-red-500/30 rounded-tl-2xl"></div>
         <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-teal-500/30 rounded-br-2xl"></div>
         
-        {/* Quote Icon Badge */}
         <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-teal-500 flex items-center justify-center shadow-lg ring-3 ring-white/20 dark:ring-gray-800/20">
           <FaQuoteLeft className="text-white text-sm" />
         </div>
         
-        {/* User Info Section */}
         <div className="relative z-10 flex items-start gap-4 mb-4 pb-4 border-b border-gray-100/80 dark:border-gray-800/80">
           <div className="relative flex-shrink-0">
-            {/* Avatar with gradient ring */}
             <div className="w-14 h-14 rounded-full bg-gradient-to-br from-red-500 via-purple-500 to-teal-500 p-1 shadow-lg">
               <div className="w-full h-full rounded-full bg-gradient-to-br from-white to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center text-white font-bold text-lg shadow-inner">
@@ -51,7 +47,6 @@ const ReviewCard = memo(({ review, formatDate, onViewMore }) => {
               </div>
             </div>
             
-            {/* Premium Rating Badge */}
             <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-yellow-400 to-orange-400 flex items-center justify-center shadow-lg ring-3 ring-white dark:ring-gray-900">
               <div className="flex flex-col items-center justify-center">
                 <span className="text-xs font-black text-gray-900 leading-none">{review.stars}.0</span>
@@ -82,7 +77,6 @@ const ReviewCard = memo(({ review, formatDate, onViewMore }) => {
           </div>
         </div>
         
-        {/* Star Rating Display */}
         <div className="relative z-10 mb-4">
           <div className="flex items-center gap-2 mb-3">
             <div className="flex items-center gap-1">
@@ -102,34 +96,41 @@ const ReviewCard = memo(({ review, formatDate, onViewMore }) => {
             </span>
           </div>
           
-          {/* Review Content */}
           <div className="relative">
-            <div className="relative">
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base mb-4 line-clamp-2">
-                "{review.review}"
-              </p>
-              <div className="absolute bottom-0 right-0 text-gray-100 dark:text-gray-800">
-                <FaQuoteRight className="text-2xl" />
-              </div>
+            <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base mb-4 line-clamp-2">
+              "{review.review}"
+            </p>
+            <div className="absolute bottom-0 right-0 text-gray-100 dark:text-gray-800">
+              <FaQuoteRight className="text-2xl" />
             </div>
-            
-            {/* View More Button for Long Reviews */}
-            {isLongReview && (
-              <div className="mt-3">
-                <button
-                  onClick={() => onViewMore(review)}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-gradient bg-gradient-to-r from-red-600 to-teal-600 bg-clip-text text-transparent hover:from-red-700 hover:to-teal-700 transition-all duration-300 group"
-                >
-                  <FaExpandAlt className="text-xs" />
-                  <span>View Full Review</span>
-                  <div className="w-0 group-hover:w-4 h-0.5 bg-gradient-to-r from-red-600 to-teal-600 transition-all duration-300"></div>
-                </button>
-              </div>
-            )}
           </div>
+
+          {review.hasResponse && (
+            <div className="mt-4 flex justify-end">
+              <button
+                onClick={() => onShowResponse(review)}
+                className="inline-flex items-center gap-1.5 text-sm font-medium bg-gradient-to-r from-teal-600 to-blue-600 text-transparent bg-clip-text hover:from-teal-700 hover:to-blue-700 transition-all duration-300 group"
+              >
+                <FaCommentAlt className="text-xs" />
+                <span>View Our Response</span>
+              </button>
+            </div>
+          )}
+
+          {isLongReview && (
+            <div className="mt-3">
+              <button
+                onClick={() => onViewMore(review)}
+                className="inline-flex items-center gap-1.5 text-sm font-medium bg-gradient-to-r from-red-600 to-teal-600 text-transparent bg-clip-text hover:from-red-700 hover:to-teal-700 transition-all duration-300 group"
+              >
+                <FaExpandAlt className="text-xs" />
+                <span>View Full Review</span>
+                <div className="w-0 group-hover:w-4 h-0.5 bg-gradient-to-r from-red-600 to-teal-600 transition-all duration-300"></div>
+              </button>
+            </div>
+          )}
         </div>
         
-        {/* Decorative Bottom Gradient */}
         <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-32 h-0.5 bg-gradient-to-r from-red-500 via-purple-500 to-teal-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
       </div>
     </div>
@@ -147,26 +148,30 @@ export default function ReviewsSection({ showAll = false }) {
   const [submitting, setSubmitting] = useState(false);
   const [showFormModal, setShowFormModal] = useState(false);
   const [selectedReview, setSelectedReview] = useState(null);
+  const [showResponse, setShowResponse] = useState(false);
   
-  // Carousel state for home page
   const [currentIndex, setCurrentIndex] = useState(0);
   const reviewsToShow = showAll ? reviews : reviews.slice(0, 5);
   const displayedReviews = showAll 
-    ? reviews 
-    : reviewsToShow.slice(currentIndex, Math.min(currentIndex + 3, reviewsToShow.length));
+    ? reviews.map(review => ({ 
+        ...review, 
+        hasResponse: review.response_by && review.response_message 
+      })) 
+    : reviewsToShow.slice(currentIndex, Math.min(currentIndex + 3, reviewsToShow.length)).map(review => ({ 
+        ...review, 
+        hasResponse: review.response_by && review.response_message 
+      }));
 
-  // Optimized fetch with caching
   const fetchReviews = useCallback(async () => {
     try {
       setLoading(true);
       const limit = showAll ? null : 5;
       const url = limit ? `/api/reviews?limit=${limit}&t=${Date.now()}` : `/api/reviews?t=${Date.now()}`;
       
-      // Try cache first
       const cache = sessionStorage.getItem('reviews_cache');
       if (cache) {
         const cachedData = JSON.parse(cache);
-        if (Date.now() - cachedData.timestamp < 30000) { // 30 second cache
+        if (Date.now() - cachedData.timestamp < 30000) {
           setReviews(cachedData.data);
           setLoading(false);
         }
@@ -182,9 +187,11 @@ export default function ReviewsSection({ showAll = false }) {
       const data = await res.json();
       
       if (data.success) {
-        const reviewsData = data.data || [];
+        const reviewsData = data.data.map(review => ({
+          ...review,
+          hasResponse: review.response_by && review.response_message ? true : false
+        }));
         setReviews(reviewsData);
-        // Cache for 30 seconds
         sessionStorage.setItem('reviews_cache', JSON.stringify({
           data: reviewsData,
           timestamp: Date.now()
@@ -241,7 +248,6 @@ export default function ReviewsSection({ showAll = false }) {
       } else {
         setSuccess(true);
         setForm({ name: '', email: '', stars: 5, review: '' });
-        // Clear cache and refresh
         sessionStorage.removeItem('reviews_cache');
         setTimeout(() => {
           fetchReviews();
@@ -293,13 +299,19 @@ export default function ReviewsSection({ showAll = false }) {
 
   const openReviewModal = useCallback((review) => {
     setSelectedReview(review);
+    setShowResponse(false);
+  }, []);
+
+  const openResponseModal = useCallback((review) => {
+    setSelectedReview(review);
+    setShowResponse(true);
   }, []);
 
   const closeReviewModal = useCallback(() => {
     setSelectedReview(null);
+    setShowResponse(false);
   }, []);
 
-  // Close modal when clicking outside
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === 'Escape') {
@@ -333,11 +345,9 @@ export default function ReviewsSection({ showAll = false }) {
   }
 
   return (
-    // FIXED: Changed from id="reviews-section" to id="reviews"
     <section id="reviews" className="py-16 px-4 scroll-mt-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black">
       <div className="max-w-7xl mx-auto">
         
-        {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-500/20 to-orange-500/20 border border-red-500/30 mb-4">
             <FaStar className="w-4 h-4 text-orange-400" />
@@ -358,7 +368,6 @@ export default function ReviewsSection({ showAll = false }) {
           </p>
         </div>
 
-        {/* Top-left Share Your Experience Button - Always Visible */}
         <div className="flex justify-between items-center mb-10">
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -370,18 +379,6 @@ export default function ReviewsSection({ showAll = false }) {
             <span>Rate Us</span>
           </motion.button>
           
-          {/* View All Reviews Button - Only show when not on the all reviews page */}
-          {!showAll && reviews.length > 3 && (
-            <Link 
-              href="/reviews"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white font-semibold rounded-lg shadow hover:shadow-lg transition-all duration-300"
-            >
-              <FaEye className="text-sm" />
-              <span>View All Reviews</span>
-            </Link>
-          )}
-          
-          {/* Back Button - Only show when on the all reviews page */}
           {showAll && (
             <Link 
               href="/"
@@ -393,7 +390,6 @@ export default function ReviewsSection({ showAll = false }) {
           )}
         </div>
 
-        {/* Reviews Display */}
         {reviews.length === 0 ? (
           <div className="text-center py-12">
             <div className="max-w-md mx-auto">
@@ -433,13 +429,13 @@ export default function ReviewsSection({ showAll = false }) {
                       review={review} 
                       formatDate={formatDate} 
                       onViewMore={openReviewModal}
+                      onShowResponse={openResponseModal}
                     />
                   </motion.div>
                 ))}
               </AnimatePresence>
             </div>
 
-            {/* Carousel Controls for Home Page */}
             {!showAll && reviewsToShow.length > 3 && (
               <div className="flex justify-center items-center gap-6 mt-10">
                 <motion.button
@@ -481,7 +477,6 @@ export default function ReviewsSection({ showAll = false }) {
           </div>
         )}
         
-        {/* View All Reviews Link at Bottom - Only for home page */}
         {!showAll && reviews.length > 0 && (
           <div className="text-center mt-12 pt-6 border-t border-gray-200 dark:border-gray-800">
             <Link 
@@ -498,7 +493,7 @@ export default function ReviewsSection({ showAll = false }) {
         )}
       </div>
 
-      {/* Full Review Modal */}
+      {/* Unified Modal for Both Full Review and Response */}
       <AnimatePresence>
         {selectedReview && (
           <motion.div
@@ -527,7 +522,9 @@ export default function ReviewsSection({ showAll = false }) {
                       </div>
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold">{selectedReview.name}'s Review</h3>
+                      <h3 className="text-xl font-bold">
+                        {showResponse ? "Our Response" : `${selectedReview.name}'s Review`}
+                      </h3>
                       <div className="flex items-center gap-2 text-red-100/90 text-sm mt-1">
                         <span>{formatDate(selectedReview.created_at)}</span>
                         <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/20">
@@ -544,73 +541,168 @@ export default function ReviewsSection({ showAll = false }) {
                     <FaTimesCircle className="text-lg" />
                   </button>
                 </div>
+
+                {/* Toggle between Review and Response */}
+                {selectedReview.hasResponse && (
+                  <div className="flex mt-4">
+                    <button
+                      onClick={() => setShowResponse(false)}
+                      className={`flex-1 py-2 text-sm font-medium rounded-l-lg transition-all duration-300 ${
+                        !showResponse 
+                          ? 'bg-white/30 text-white' 
+                          : 'bg-white/10 text-white/80 hover:bg-white/20'
+                      }`}
+                    >
+                      Review
+                    </button>
+                    <button
+                      onClick={() => setShowResponse(true)}
+                      className={`flex-1 py-2 text-sm font-medium rounded-r-lg transition-all duration-300 ${
+                        showResponse 
+                          ? 'bg-white/30 text-white' 
+                          : 'bg-white/10 text-white/80 hover:bg-white/20'
+                      }`}
+                    >
+                      Our Response
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Modal Content */}
               <div className="p-6 max-h-[60vh] overflow-y-auto">
-                {/* Rating Display */}
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100 dark:border-gray-800">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <FaStar
-                          key={i}
-                          className={`text-xl ${
-                            i < selectedReview.stars
-                              ? 'text-yellow-400 fill-yellow-400 drop-shadow-[0_2px_4px_rgba(250,204,21,0.3)]'
-                              : 'text-gray-200 dark:text-gray-700 fill-gray-200 dark:fill-gray-700'
-                          }`}
-                        />
-                      ))}
+                {showResponse ? (
+                  // Response View
+                  <div className="space-y-6">
+                    <div className="bg-gradient-to-r from-teal-50 to-blue-50 dark:from-teal-900/20 dark:to-blue-900/20 rounded-xl p-5 border border-teal-100 dark:border-teal-800/50">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-blue-500 flex items-center justify-center">
+                          <FaUserCheck className="text-white text-lg" />
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-gray-900 dark:text-white">
+                            Response from {selectedReview.response_by || 'GatiMitra Team'}
+                          </h4>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">
+                            Official Response
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <div className="relative pl-4 border-l-2 border-teal-500">
+                        <div className="absolute top-0 left-0 -translate-x-2 -translate-y-2 text-teal-500/20">
+                          <FaQuoteLeft className="text-3xl" />
+                        </div>
+                        <p className="text-gray-800 dark:text-gray-200 text-lg leading-relaxed whitespace-pre-line">
+                          {selectedReview.response_message}
+                        </p>
+                        <div className="flex justify-end mt-2">
+                          <div className="text-teal-500/20">
+                            <FaQuoteRight className="text-3xl" />
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <span className="text-xl font-bold text-gray-900 dark:text-white">
-                      {selectedReview.stars.toFixed(1)} out of 5
-                    </span>
-                  </div>
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Full Review
-                  </div>
-                </div>
 
-                {/* Full Review Content */}
-                <div className="relative">
-                  <div className="absolute top-0 left-0 -translate-x-4 -translate-y-4 text-red-500/20 dark:text-red-500/10">
-                    <FaQuoteLeft className="text-5xl" />
+                    {/* Original Review Summary */}
+                    <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4">
+                      <h5 className="font-semibold text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-2">
+                        <FaStar className="text-amber-500" />
+                        Original Review Summary
+                      </h5>
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <FaStar
+                              key={i}
+                              className={`text-sm ${
+                                i < selectedReview.stars
+                                  ? 'text-yellow-400 fill-yellow-400'
+                                  : 'text-gray-300 dark:text-gray-700 fill-gray-300 dark:fill-gray-700'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          {selectedReview.stars.toFixed(1)}/5
+                        </span>
+                      </div>
+                      <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">
+                        "{selectedReview.review}"
+                      </p>
+                    </div>
                   </div>
-                  <div className="absolute bottom-0 right-0 translate-x-4 translate-y-4 text-orange-500/20 dark:text-orange-500/10">
-                    <FaQuoteRight className="text-5xl" />
-                  </div>
-                  
-                  <div className="relative z-10">
-                    <p className="text-gray-800 dark:text-gray-200 text-lg leading-relaxed whitespace-pre-line">
-                      {selectedReview.review}
-                    </p>
-                  </div>
-                </div>
+                ) : (
+                  // Full Review View
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100 dark:border-gray-800">
+                      <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <FaStar
+                              key={i}
+                              className={`text-xl ${
+                                i < selectedReview.stars
+                                  ? 'text-yellow-400 fill-yellow-400 drop-shadow-[0_2px_4px_rgba(250,204,21,0.3)]'
+                                  : 'text-gray-200 dark:text-gray-700 fill-gray-200 dark:fill-gray-700'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xl font-bold text-gray-900 dark:text-white">
+                          {selectedReview.stars.toFixed(1)} out of 5
+                        </span>
+                      </div>
+                      <div className="text-sm text-gray-500 dark:text-gray-400">
+                        Full Review
+                      </div>
+                    </div>
 
-                {/* Review Metadata */}
-                <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
-                  <div className="flex flex-wrap items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-                    <div className="flex items-center gap-2">
-                      <FaCheckCircle className="text-orange-500" />
-                      <span>Genuine User</span>
+                    <div className="relative">
+                      <div className="absolute top-0 left-0 -translate-x-4 -translate-y-4 text-red-500/20 dark:text-red-500/10">
+                        <FaQuoteLeft className="text-5xl" />
+                      </div>
+                      <div className="absolute bottom-0 right-0 translate-x-4 translate-y-4 text-orange-500/20 dark:text-orange-500/10">
+                        <FaQuoteRight className="text-5xl" />
+                      </div>
+                      
+                      <div className="relative z-10">
+                        <p className="text-gray-800 dark:text-gray-200 text-lg leading-relaxed whitespace-pre-line">
+                          {selectedReview.review}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      {selectedReview.review.length} characters
-                    </div>
+
+                    {/* Show Response Button in Full Review */}
+                    {selectedReview.hasResponse && (
+                      <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
+                        <button
+                          onClick={() => setShowResponse(true)}
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-teal-500 to-blue-500 text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
+                        >
+                          <FaCommentAlt />
+                          <span>View Our Response</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Modal Footer */}
               <div className="sticky bottom-0 bg-gradient-to-r from-white/90 to-white/80 dark:from-gray-900/90 dark:to-gray-900/80 backdrop-blur-sm border-t border-gray-200/50 dark:border-gray-700/50 p-4">
-                <div className="flex justify-end">
-                  <button
-                    onClick={closeReviewModal}
-                    className="px-5 py-2 bg-gradient-to-r from-red-600 to-orange-500 text-white font-medium rounded-lg shadow hover:shadow-md transition-all duration-300 transform hover:scale-[1.02]"
-                  >
-                    Close Review
-                  </button>
+                <div className="flex justify-between items-center">
+                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                    {selectedReview.review.length} characters
+                  </div>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={closeReviewModal}
+                      className="px-5 py-2 bg-gradient-to-r from-red-600 to-orange-500 text-white font-medium rounded-lg shadow hover:shadow-md transition-all duration-300 transform hover:scale-[1.02]"
+                    >
+                      Close
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -618,7 +710,7 @@ export default function ReviewsSection({ showAll = false }) {
         )}
       </AnimatePresence>
 
-      {/* Compact Review Form Modal - No Scrollbar */}
+      {/* Review Form Modal */}
       <AnimatePresence>
         {showFormModal && (
           <motion.div
@@ -635,7 +727,6 @@ export default function ReviewsSection({ showAll = false }) {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
             >
-              {/* Modal Header */}
               <div className="sticky top-0 z-10 bg-gradient-to-r from-red-600 to-orange-500 text-white p-4">
                 <div className="flex justify-between items-center">
                   <div>
@@ -652,7 +743,6 @@ export default function ReviewsSection({ showAll = false }) {
                 </div>
               </div>
 
-              {/* Compact Modal Content - No Scrollbar */}
               <div className="p-4 max-h-[65vh] overflow-y-auto">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">

@@ -619,7 +619,6 @@ export default function Services() { // Changed component name to Services
           {/* Loop Information */}
           <div className="text-center mt-6">
             <p className="text-xs text-slate-400">
-              🔄 Each card alternates between image and icon every 4 seconds
             </p>
           </div>
         </motion.div>
@@ -635,7 +634,7 @@ export default function Services() { // Changed component name to Services
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-xl blur-xl"></div>
             <div className="relative">
-              <input
+              {/* <input
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -643,7 +642,7 @@ export default function Services() { // Changed component name to Services
                 }}
                 placeholder="🔍 Search your city..."
                 className="w-full px-5 py-3 pr-12 rounded-xl bg-slate-900/80 backdrop-blur-md border-2 border-slate-700/50 text-white placeholder-slate-400 focus:outline-none focus:border-orange-400 focus:bg-slate-900 transition-all duration-300 text-base font-medium shadow-xl hover:border-slate-600"
-              />
+              /> */}
 
               {query && (
                 <motion.button

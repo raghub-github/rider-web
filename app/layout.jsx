@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#FF4D4D" />
-        <link rel="icon" href="/favicon-192.svg" type="image/svg+xml" />
+        <link rel="icon" href="/fav.png" type="image/png" />
         <link rel="apple-touch-icon" href="/favicon-192.svg" />
         <link rel="shortcut icon" href="/favicon-192.svg" />
         {/* Font Awesome CDN */}

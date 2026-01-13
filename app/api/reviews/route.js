@@ -14,7 +14,7 @@ export async function GET(req) {
     const offset = offsetParam ? parseInt(offsetParam) : 0;
 
     let allReviews;
-    
+
     if (limit) {
       allReviews = await db
         .select()
@@ -29,15 +29,21 @@ export async function GET(req) {
         .orderBy(desc(reviews.created_at));
     }
 
+    // Ensure response fields are included
+    allReviews = allReviews.map(review => ({
+      ...review,
+      hasResponse: review.response_by && review.response_message ? true : false
+    }));
+
     return NextResponse.json({ success: true, data: allReviews });
   } catch (error) {
     console.error('Error fetching reviews:', error);
-    
+
     // Handle DNS/connection errors
     if (error.cause?.code === 'ENOTFOUND' || error.message?.includes('ENOTFOUND') || error.cause?.hostname) {
       return NextResponse.json(
-        { 
-          success: false, 
+        {
+          success: false,
           error: 'Database connection failed. The hostname cannot be resolved. Your DATABASE_URL format may be outdated.',
           hostname: error.cause?.hostname,
           currentFormat: process.env.DATABASE_URL?.replace(/:[^:@]+@/, ':****@'),
@@ -61,19 +67,19 @@ export async function GET(req) {
         { status: 500 }
       );
     }
-    
+
     // Handle table doesn't exist error
     if (error.code === '42P01' || error.message?.includes('does not exist') || error.cause?.message?.includes('does not exist')) {
       return NextResponse.json(
-        { 
-          success: false, 
+        {
+          success: false,
           error: 'Database table not found. Please run the migration SQL to create the reviews table. See migrations/create_reviews_table.sql or check REVIEWS_SETUP.md for instructions.',
           data: []
         },
         { status: 500 }
       );
     }
-    
+
     return NextResponse.json(
       { success: false, error: error.message || 'Failed to fetch reviews' },
       { status: 500 }
@@ -147,12 +153,12 @@ export async function POST(req) {
     return NextResponse.json({ success: true, message: 'Review submitted successfully!' });
   } catch (error) {
     console.error('Error submitting review:', error);
-    
+
     // Handle DNS/connection errors
     if (error.cause?.code === 'ENOTFOUND' || error.message?.includes('ENOTFOUND') || error.cause?.hostname) {
       return NextResponse.json(
-        { 
-          success: false, 
+        {
+          success: false,
           error: 'Database connection failed. The hostname cannot be resolved. Your DATABASE_URL format may be outdated.',
           hostname: error.cause?.hostname,
           solution: 'Get the EXACT connection string from Supabase Dashboard:',
@@ -170,18 +176,18 @@ export async function POST(req) {
         { status: 500 }
       );
     }
-    
+
     // Handle table doesn't exist error
     if (error.code === '42P01' || error.message?.includes('does not exist') || error.cause?.message?.includes('does not exist')) {
       return NextResponse.json(
-        { 
-          success: false, 
-          error: 'Database table not found. Please run the migration SQL to create the reviews table. See migrations/create_reviews_table.sql or check REVIEWS_SETUP.md for instructions.' 
+        {
+          success: false,
+          error: 'Database table not found. Please run the migration SQL to create the reviews table. See migrations/create_reviews_table.sql or check REVIEWS_SETUP.md for instructions.'
         },
         { status: 500 }
       );
     }
-    
+
     // Handle unique constraint violation
     if (error.code === '23505' || error.message?.includes('unique')) {
       return NextResponse.json(

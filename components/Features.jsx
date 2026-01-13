@@ -15,7 +15,7 @@ const benefits = [
   {
     icon: Wallet,
     title: 'Higher Earnings',
-    highlight: '₹299 Welcome Bonus',
+    highlight: '₹99 Welcome Bonus',
     subItems: ['NO Hidden charges', 'Instant Payouts', 'Surge Pricing', 'Daily Incentives'],
     color: 'from-green-500 to-emerald-500',
     gradient: 'bg-gradient-to-br from-green-500/20 to-emerald-500/20'
@@ -55,7 +55,7 @@ const benefits = [
 ];
 
 const stats = [
-  { value: '₹299', label: 'Instant Signup Bonus', icon: Star },
+  { value: '₹99', label: 'Instant Signup Bonus', icon: Star },
   { value: 'Zero', label: 'Hidden Charges', icon: TrendingUp },
   { value: '24/7', label: 'Support Available', icon: Shield },
   { value: '4.8★', label: 'Rider Rating', icon: Star }
@@ -202,7 +202,7 @@ export default function Features() { // Changed from RiderBenefits to Features
               </h2>
               
               <p className="text-gray-400 mb-6">
-                Complete your first 5 deliveries and earn ₹299 bonus instantly
+                Complete your first 5 deliveries and earn ₹99 bonus instantly
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -214,7 +214,7 @@ export default function Features() { // Changed from RiderBenefits to Features
                 >
                   <span className="flex items-center justify-center gap-2">
                     <Zap className="w-4 h-4" />
-                    Join Now & Get ₹299
+                    Join Now & Get ₹99
                   </span>
                 </motion.button>
                 

@@ -44,6 +44,7 @@ export default function ContactFAQSection() {
     name: '',
     email: '',
     phone: '',
+    city: '',
     message: '',
   });
   const [loading, setLoading] = useState(false);
@@ -71,7 +72,7 @@ export default function ContactFAQSection() {
 
       if (res.ok && result.success) {
         setSuccessMsg('Message sent successfully 🚀');
-        setForm({ name: '', email: '', phone: '', message: '' });
+        setForm({ name: '', email: '', phone: '', city: '', message: '' });
 
         // ✅ Auto-hide success message after 3 seconds
         setTimeout(() => setSuccessMsg(''), 3000);
@@ -146,6 +147,22 @@ export default function ContactFAQSection() {
                 required
                 className="input"
               />
+
+              <div className="form-group">
+                <label htmlFor="city" className="text-white">
+                  
+                </label>
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  placeholder="Enter your city"
+                  value={form.city}
+                  onChange={handleChange}
+                  required
+                  className="input"
+                />
+              </div>
 
               <textarea
                 name="message"

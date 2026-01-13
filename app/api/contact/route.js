@@ -6,14 +6,16 @@ export async function POST(req) {
   try {
     const data = await req.json();
 
-    const { name, phone, email, message } = data;
+    console.log("Incoming request data:", data); // Debug log to check incoming data
+
+    const { name, phone, email, message, city } = data;
 
     // ✅ BASIC VALIDATION
-    if (!name || !phone || !email) {
+    if (!name || !phone || !email || !city) {
       return new Response(
         JSON.stringify({
           success: false,
-          error: "Name, phone and email are required",
+          error: "Name, phone, email, and city are required",
         }),
         { status: 400 }
       );
@@ -32,14 +34,30 @@ export async function POST(req) {
     }
 
     // ✅ SAVE SAME DATA TO DATABASE
-    await db.insert(registrations).values({
+    console.log("Data being inserted into database:", {
       rider_name: name.trim(),
       phone: phone.trim(),
       email: email.toLowerCase().trim(),
       location: "Contact Form",
       message: message ? message.trim() : null,
+      city: city.trim(),
       status: "pending",
     });
+
+    try {
+      const insertedData = await db.insert(registrations).values({
+        rider_name: name.trim(),
+        phone: phone.trim(),
+        email: email.toLowerCase().trim(),
+        location: "Contact Form",
+        message: message ? message.trim() : null,
+        city: city.trim(),
+        status: "pending",
+      });
+      console.log("Inserted data:", insertedData);
+    } catch (dbError) {
+      console.error("Database insertion error:", dbError);
+    }
 
     // ✅ SEND SAME DATA TO YOUR EMAIL
     try {
@@ -63,6 +81,7 @@ export async function POST(req) {
           <p><strong>Email:</strong> ${email}</p>
           <p><strong>Message:</strong></p>
           <p>${message || "N/A"}</p>
+          <p><strong>City:</strong> ${city}</p>
           <hr />
           <p style="font-size:12px;color:#777">
             Source: Website Contact Form
@@ -81,6 +100,7 @@ Name: ${name}
 Phone: ${phone}
 Email: ${email}
 Message: ${message || "N/A"}
+City: ${city}
           `,
           html: emailHTML,
         });

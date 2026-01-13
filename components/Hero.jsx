@@ -43,10 +43,10 @@ export default function Hero({ onBookClick }) {
             </span>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-              <span className="bg-gradient-to-r from-white via-white to-slate-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#5FE6B9] to-[#F9B233] bg-clip-text text-transparent">
                 GatiMitra —
               </span>{' '}
-              <span className="bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#F9B233] to-[#5FE6B9] bg-clip-text text-transparent">
                 Fast, Safe & Reliable Deliveries
               </span>
             </h1>
@@ -136,8 +136,8 @@ export default function Hero({ onBookClick }) {
                 className="absolute -top-4 -right-4 hidden sm:block"
               >
                 <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white px-5 py-2.5 rounded-full shadow-xl">
-                  <div className="text-base font-bold">18 min</div>
-                  <div className="text-xs opacity-90">Avg Delivery</div>
+                  <div className="text-base font-bold">Secure</div>
+                  <div className="text-xs opacity-90">Relible Delivery</div>
                 </div>
               </motion.div>
 
@@ -149,8 +149,8 @@ export default function Hero({ onBookClick }) {
                 className="absolute -bottom-4 -left-4 hidden sm:block"
               >
                 <div className="bg-slate-900/90 backdrop-blur-sm border border-white/10 text-white px-5 py-2.5 rounded-full shadow-xl">
-                  <div className="text-base font-bold text-orange-400">4.9 ★</div>
-                  <div className="text-xs opacity-70">10k+ Reviews</div>
+                  <div className="text-base font-bold text-orange-400">4.8 ★</div>
+                  <div className="text-xs opacity-70">1.5k+ Reviews</div>
                 </div>
               </motion.div>
 

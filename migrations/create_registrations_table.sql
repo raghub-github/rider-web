@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS gatimitra_registrations (
   phone VARCHAR(50) NOT NULL,
   email VARCHAR(255) NOT NULL,
   location VARCHAR(500) NOT NULL,
+  city VARCHAR(255) NOT NULL,
   message TEXT,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL,
   status VARCHAR(50) DEFAULT 'pending' NOT NULL
