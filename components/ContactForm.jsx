@@ -4,37 +4,53 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronDown,
-  Send,
   Sparkles,
   Mail,
   MessageSquare,
   HelpCircle,
   Zap,
-  User,
-  Phone,
-  MailIcon
+  Clock,
+  DollarSign,
+  Shield,
+  CreditCard,
+  Headphones,
+  Star,
+  Car,
+  TrendingUp,
+  MapPin,
+  BookOpen
 } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'How quickly will my delivery arrive?',
-    answer: 'Food arrives in 18–25 mins, parcels in 30–45 mins, and rides in 5–10 mins depending on traffic.',
-    icon: <Zap className="w-4 h-4" />
+    question: 'How are delivery charges calculated for riders?',
+    answer: 'Charges are based on distance, traffic conditions, and service type. The fare is calculated upfront and shown before accepting the delivery.',
+    icon: <DollarSign className="w-4 h-4" />
   },
   {
-    question: 'What if my order is lost or damaged?',
-    answer: 'Our support team resolves issues quickly with refunds or replacements.',
-    icon: <HelpCircle className="w-4 h-4" />
+    question: 'What happens if a delivery is damaged or disputed?',
+    answer: 'Contact support immediately. We provide insurance coverage and handle customer disputes. Document the delivery condition with photos for protection.',
+    icon: <Shield className="w-4 h-4" />
   },
   {
-    question: 'Is there any delivery charge?',
-    answer: 'Delivery charges depend on distance and traffic and are shown upfront.',
-    icon: <MessageSquare className="w-4 h-4" />
+    question: 'How do I handle customer payments and tips?',
+    answer: 'All payments are processed digitally through the app. Tips are added directly to your earnings and paid out weekly.',
+    icon: <CreditCard className="w-4 h-4" />
   },
   {
-    question: 'How do I track my order?',
-    answer: 'Track your rider live with real-time updates inside the app.',
-    icon: <Sparkles className="w-4 h-4" />
+    question: 'What support is available for riders during deliveries?',
+    answer: '24/7 rider support through chat and call. Emergency assistance and route optimization help are always available.',
+    icon: <Headphones className="w-4 h-4" />
+  },
+  {
+    question: 'How often are rider payments processed?',
+    answer: 'Earnings are processed weekly. Instant cash-out options are available for verified riders with a small processing fee.',
+    icon: <TrendingUp className="w-4 h-4" />
+  },
+  {
+    question: 'Can I choose my delivery areas and timings?',
+    answer: 'Yes, riders can set preferred zones and working hours. You can also toggle availability on/off as per your schedule.',
+    icon: <MapPin className="w-4 h-4" />
   },
 ];
 
@@ -211,11 +227,16 @@ export default function ContactFAQSection() {
                 className="cursor-pointer bg-slate-900/70 border border-slate-800 rounded-xl p-4"
               >
                 <div className="flex justify-between items-start gap-3">
-                  <div>
-                    <h4 className="text-white font-semibold">{faq.question}</h4>
-                    {expanded === i && (
-                      <p className="text-slate-400 mt-2 text-sm">{faq.answer}</p>
-                    )}
+                  <div className="flex items-start gap-3">
+                    <div className="text-orange-400 mt-0.5">
+                      {faq.icon}
+                    </div>
+                    <div>
+                      <h4 className="text-white font-semibold">{faq.question}</h4>
+                      {expanded === i && (
+                        <p className="text-slate-400 mt-2 text-sm">{faq.answer}</p>
+                      )}
+                    </div>
                   </div>
                   <ChevronDown
                     className={`w-5 h-5 text-orange-400 transition ${
