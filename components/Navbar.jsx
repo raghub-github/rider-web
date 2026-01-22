@@ -13,19 +13,32 @@ import {
   Truck,
   MessageCircle,
   Phone,
+  Briefcase,
   ChevronRight
 } from 'lucide-react';
 import React from 'react';
 
 export default function Navbar({ onBookClick }) {
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
-  const router = typeof window !== 'undefined' ? require('next/navigation').useRouter() : null;
+  const pathname = usePathname();
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+    
+    // Set active section based on current pathname
+    if (pathname === '/careers') {
+      setActiveSection('careers');
+    } else if (pathname === '/reviews') {
+      setActiveSection('reviews');
+    } else if (pathname === '/') {
+      setActiveSection('home');
+    }
+
     const isDarkMode = localStorage.getItem('darkMode') === 'true';
     setIsDark(isDarkMode);
     document.documentElement.classList.toggle('dark', isDarkMode);
@@ -33,20 +46,23 @@ export default function Navbar({ onBookClick }) {
     const handleScroll = () => {
       setHasScrolled(window.scrollY > 20);
 
-      const sections = ['home', 'features', 'services', 'reviews', 'contact'];
-      const current = sections.find((section) => {
-        const el = document.getElementById(section);
-        if (!el) return false;
-        const rect = el.getBoundingClientRect();
-        return rect.top <= 120 && rect.bottom >= 120;
-      });
+      // Only update active section on home page based on scroll
+      if (pathname === '/') {
+        const sections = ['home', 'features', 'services', 'reviews', 'contact'];
+        const current = sections.find((section) => {
+          const el = document.getElementById(section);
+          if (!el) return false;
+          const rect = el.getBoundingClientRect();
+          return rect.top <= 120 && rect.bottom >= 120;
+        });
 
-      if (current) setActiveSection(current);
+        if (current) setActiveSection(current);
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
 
   const toggleDarkMode = () => {
     const next = !isDark;
@@ -56,21 +72,29 @@ export default function Navbar({ onBookClick }) {
   };
 
   const navItems = [
-    { name: 'Home', icon: <Home size={22} />, id: 'home' },
-    { name: 'Why Us?', icon: <Star size={22} />, id: 'features' },
-    { name: 'Services', icon: <Truck size={22} />, id: 'services' },
-    { name: "User's Feedback", icon: <MessageCircle size={22} />, id: 'reviews' },
-    { name: 'Contact', icon: <Phone size={22} />, id: 'contact' }
+    { name: 'Home', icon: <Home size={22} />, id: 'home', href: '/' },
+    { name: 'Why Us?', icon: <Star size={22} />, id: 'features', href: null },
+    { name: 'Services', icon: <Truck size={22} />, id: 'services', href: null },
+    { name: "User's Feedback", icon: <MessageCircle size={22} />, id: 'reviews', href: null },
+    { name: 'Contact', icon: <Phone size={22} />, id: 'contact', href: null },
+    { name: 'Careers', icon: <Briefcase size={22} />, id: 'careers', href: '/careers' }
   ];
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id, href) => {
     setIsOpen(false);
+    
+    // If there's a href (like for Home or Careers), navigate to it
+    if (href) {
+      router && router.push(href);
+      return;
+    }
+    
     // If not on homepage, navigate to home and scroll after navigation
-    if (window.location.pathname !== '/') {
+    if (pathname !== '/') {
       // Save target section in sessionStorage
       sessionStorage.setItem('scrollToSection', id);
-      // Use shallow routing to avoid full page reload/spinner
-      router && router.push('/', undefined, { shallow: true });
+      // Navigate to home page
+      router && router.push('/');
     } else {
       const el = document.getElementById(id);
       if (el) {
@@ -82,7 +106,7 @@ export default function Navbar({ onBookClick }) {
 
   // On homepage, check if scrollToSection is set in sessionStorage
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+    if (pathname === '/') {
       const section = sessionStorage.getItem('scrollToSection');
       if (section) {
         setTimeout(() => {
@@ -92,10 +116,10 @@ export default function Navbar({ onBookClick }) {
             setActiveSection(section);
           }
           sessionStorage.removeItem('scrollToSection');
-        }, 400); // Wait for page transition
+        }, 300); // Wait for page transition
       }
     }
-  }, []);
+  }, [pathname]);
 
   return (
     <motion.nav
@@ -113,7 +137,7 @@ export default function Navbar({ onBookClick }) {
 
           {/* LOGO */}
           <div
-            onClick={() => scrollToSection('home')}
+            onClick={() => scrollToSection('home', '/')}
             className="flex items-center gap-3 cursor-pointer"
           >
             <img src="/logo.png" alt="GatiMitra Logo" className="h-52 w-44 object-contain" style={{minWidth:'48px',minHeight:'48px'}} />
@@ -123,20 +147,26 @@ export default function Navbar({ onBookClick }) {
 
           {/* DESKTOP NAV */}
           <div className="hidden md:flex items-center gap-2">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all ${
-                  activeSection === item.id
-                    ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                }`}
-              >
-                {item.icon}
-                {item.name}
-              </button>
-            ))}
+            {navItems.map((item) => {
+              // Only hide Careers button on home page if mounted
+              if (isMounted && item.id === 'careers' && pathname !== '/careers') {
+                return null;
+              }
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id, item.href)}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all ${
+                    activeSection === item.id
+                      ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  }`}
+                >
+                  {item.icon}
+                  {item.name}
+                </button>
+              );
+            })}
           </div>
 
           {/* DESKTOP ACTION BUTTONS */}
@@ -182,26 +212,32 @@ export default function Navbar({ onBookClick }) {
               className="md:hidden absolute left-0 right-0 top-full mt-2 mx-4 bg-white dark:bg-gray-900 shadow-2xl rounded-2xl overflow-hidden"
             >
               <div className="p-4 space-y-2">
-                {navItems.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
-                        {React.cloneElement(item.icon, {
-                          className:
-                            activeSection === item.id
-                              ? 'text-red-600 dark:text-orange-400'
-                              : 'text-gray-600 dark:text-gray-400'
-                        })}
+                {navItems.map((item) => {
+                  // Only hide Careers button on home page if mounted
+                  if (isMounted && item.id === 'careers' && pathname !== '/careers') {
+                    return null;
+                  }
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => scrollToSection(item.id, item.href)}
+                      className="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+                          {React.cloneElement(item.icon, {
+                            className:
+                              activeSection === item.id
+                                ? 'text-red-600 dark:text-orange-400'
+                                : 'text-gray-600 dark:text-gray-400'
+                          })}
+                        </div>
+                        <span className="font-medium">{item.name}</span>
                       </div>
-                      <span className="font-medium">{item.name}</span>
-                    </div>
-                    <ChevronRight className="text-gray-400" />
-                  </button>
-                ))}
+                      <ChevronRight className="text-gray-400" />
+                    </button>
+                  );
+                })}
               </div>
             </motion.div>
           )}

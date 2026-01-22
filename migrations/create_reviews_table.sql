@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS gatimitra_reviews (
   email VARCHAR(255) NOT NULL,
   stars INTEGER NOT NULL CHECK (stars >= 1 AND stars <= 5),
   review VARCHAR(2000) NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL,
+  is_read BOOLEAN DEFAULT FALSE -- Added is_read field with default value false
 );
 
 -- Create unique index on email to enforce one review per email

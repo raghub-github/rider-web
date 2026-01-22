@@ -148,6 +148,10 @@ export async function POST(req) {
       email: email.toLowerCase().trim(),
       stars: parseInt(stars),
       review: review.trim(),
+      created_at: new Date(), // Set the current timestamp
+      response_by: null, // Default value for response_by
+      response_message: null, // Default value for response_message
+      is_read: false // Default value for is_read
     });
 
     return NextResponse.json({ success: true, message: 'Review submitted successfully!' });

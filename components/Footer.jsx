@@ -1,8 +1,37 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Footer() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const handleQuickLinkClick = (href, id) => {
+    if (href.startsWith('/')) {
+      // External page like /careers
+      router.push(href);
+    } else {
+      // Section link like #home
+      if (pathname !== '/') {
+        // If not on home page, save the section and navigate to home
+        sessionStorage.setItem('scrollToSection', id);
+        router.push('/');
+      } else {
+        // Already on home page, scroll to section
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  };
+
   const containerVariants = {
     hidden: {},
     visible: { transition: { staggerChildren: 0.2 } },
@@ -26,12 +55,11 @@ export default function Footer() {
   ];
 
   const quickLinks = [
-    { name: "Home", href: "#home", icon: "fa-home" },
-    { name: "Benifits", href: "#features", icon: "fa-star" },
-    { name: "Delivery", href: "#delivery", icon: "fa-shipping-fast" },
-    { name: "Why Us", href: "#whyus", icon: "fa-thumbs-up" },
-    { name: "Contact", href: "#contact", icon: "fa-phone" },
-    { name: "Careers", href: "#careers", icon: "fa-briefcase" }
+    { name: "Home", href: "#home", id: "home", icon: "fa-home" },
+    { name: "Benefits", href: "#features", id: "features", icon: "fa-star" },
+    { name: "Services", href: "#services", id: "services", icon: "fa-shipping-fast" },
+    { name: "Contact", href: "#contact", id: "contact", icon: "fa-phone" },
+    { name: "Careers", href: "/careers", id: "careers", icon: "fa-briefcase" }
   ];
 
   const socialLinks = [
@@ -75,11 +103,11 @@ export default function Footer() {
       {/* Balanced margins on both sides */}
       <div className="mx-8 lg:mx-16 px-6 sm:px-8 lg:px-10 py-8">
         <div className="w-full">
-          {/* CHANGED: Fixed grid gap for equal spacing between all columns */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 mb-8">
+          {/* Grid layout: 1-2-1-1-1 for responsive design */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 mb-8">
             
             {/* Column 1: Company Info */}
-            <div className="space-y-3">
+            <div className="space-y-3 lg:col-span-1">
               <div className="flex items-center space-x-3">
                 <img src="/onlylogo.png" alt="GatiMitra Logo" className="h-26 w-16" />
                 <div>
@@ -112,35 +140,41 @@ export default function Footer() {
             </div>
 
             {/* Column 2: Quick Links */}
-            <div>
+            <div className="ml-20">
               <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
                 Quick Links
               </h3>
               <ul className="space-y-1.5">
-                {quickLinks.map((link, index) => (
-                  <li key={index}>
-                    <a 
-                      href={link.href} 
-                      className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors text-sm"
-                    >
-                      <i className={`fas ${link.icon} text-red-400 w-4`}></i>
-                      <span>{link.name}</span>
-                    </a>
-                  </li>
-                ))}
+                {quickLinks.map((link, index) => {
+                  // Hide Careers link when on careers page if mounted
+                  if (isMounted && link.id === 'careers' && pathname === '/careers') {
+                    return null;
+                  }
+                  return (
+                    <li key={index}>
+                      <button 
+                        onClick={() => handleQuickLinkClick(link.href, link.id)}
+                        className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors text-sm w-full text-left cursor-pointer"
+                      >
+                        <i className={`fas ${link.icon} text-red-400 w-4`}></i>
+                        <span>{link.name}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
             {/* Column 3: Our Services */}
-            <div>
+            <div className="lg:col-span-2 ml-6.5">
               <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
                 Our Services
               </h3>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5 max-w-md">
                 {businessSolutions.map((service, index) => (
                   <div 
                     key={index} 
-                    className="bg-gray-800/50 rounded p-1.5 hover:bg-gray-700/50 transition-colors"
+                    className="bg-gray-800/50 rounded p-1.5 hover:bg-gray-700/50 transition-colors cursor-pointer"
                   >
                     <div className="flex items-start space-x-1">
                       <i className={`fas ${service.icon} text-yellow-400 text-xs mt-0.5`}></i>
@@ -155,7 +189,7 @@ export default function Footer() {
             </div>
 
             {/* Column 4: Social Media */}
-            <div>
+            <div className="lg:col-span-1 ml-4">
               <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
                 Connect With Us
               </h3>
@@ -192,7 +226,7 @@ export default function Footer() {
                       placeholder="Your email"
                       className="flex-1 bg-gray-800 text-white px-2.5 py-1.5 rounded-l-lg focus:outline-none text-sm min-w-0"
                     />
-                    <button className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm">
+                    <button className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm cursor-pointer">
                       <i className="fas fa-paper-plane text-xs"></i>
                     </button>
                   </div>
@@ -215,11 +249,11 @@ export default function Footer() {
                   Lowest Commission • 24/7 Support • Flexible Delivery • Secure Platform
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
-                  Last-Updated • 13-01-2026 • Tue 
+                  Last-Updated • 23-01-2026 • Tue 
                 </p>
               </div>
               
-              <div className="flex space-x-3">
+              <div className="flex space-x-3 ml-16">
                 <a
                   href="/terms"
                   className="text-gray-400 hover:text-white text-sm"

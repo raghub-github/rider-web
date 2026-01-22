@@ -1,13 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['localhost'],
-  },
-  head: {
-    link: [
+    remotePatterns: [
       {
-        rel: 'icon',
-        href: '/fav.png',
+        protocol: 'http',
+        hostname: 'localhost',
       },
     ],
   },

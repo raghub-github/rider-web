@@ -38,7 +38,8 @@ export default function Hero({ onBookClick }) {
             transition={{ duration: 0.6 }}
             className="space-y-6 max-w-xl"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 text-orange-400 text-sm font-medium">
+            {/* Updated badge with mobile margin-top */}
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 text-orange-400 text-sm font-medium mt-5 sm:mt-0">
               ⚡ Fast & Reliable Delivery
             </span>
 
@@ -128,29 +129,29 @@ export default function Hero({ onBookClick }) {
                 </motion.div>
               </AnimatePresence>
 
-              {/* AVG TIME BADGE */}
+              {/* SECURE BADGE - Improved styling for all screens */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="absolute -top-4 -right-4 hidden sm:block"
+                className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 md:-top-4 md:-right-4"
               >
-                <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white px-5 py-2.5 rounded-full shadow-xl">
-                  <div className="text-base font-bold">Secure</div>
-                  <div className="text-xs opacity-90">Relible Delivery</div>
+                <div className="bg-gradient-to-br from-orange-500 to-red-500 text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-5 md:py-2.5 rounded-full shadow-xl backdrop-blur-sm border border-white/20 min-w-[80px] sm:min-w-[90px] md:min-w-[100px]">
+                  <div className="text-xs sm:text-sm md:text-base font-bold text-center leading-tight">Secure</div>
+                  <div className="text-[10px] sm:text-xs opacity-90 text-center leading-tight mt-0.5">Reliable Delivery</div>
                 </div>
               </motion.div>
 
-              {/* RATING BADGE */}
+              {/* RATING BADGE - Improved styling for all screens */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="absolute -bottom-4 -left-4 hidden sm:block"
+                className="absolute -bottom-2 -left-2 sm:-bottom-3 sm:-left-3 md:-bottom-4 md:-left-4"
               >
-                <div className="bg-slate-900/90 backdrop-blur-sm border border-white/10 text-white px-5 py-2.5 rounded-full shadow-xl">
-                  <div className="text-base font-bold text-orange-400">4.8 ★</div>
-                  <div className="text-xs opacity-70">1.5k+ Reviews</div>
+                <div className="bg-slate-900/95 backdrop-blur-sm border border-white/20 text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-5 md:py-2.5 rounded-full shadow-xl min-w-[80px] sm:min-w-[90px] md:min-w-[100px]">
+                  <div className="text-xs sm:text-sm md:text-base font-bold text-orange-400 text-center leading-tight">4.8 ★</div>
+                  <div className="text-[10px] sm:text-xs opacity-80 text-center leading-tight mt-0.5">1.5k+ Reviews</div>
                 </div>
               </motion.div>
 

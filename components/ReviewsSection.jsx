@@ -17,7 +17,8 @@ import {
   FaTimesCircle,
   FaEye,
   FaUserCheck,
-  FaCommentAlt
+  FaCommentAlt,
+  FaExclamationTriangle
 } from 'react-icons/fa';
 import Link from 'next/link';
 
@@ -142,7 +143,12 @@ ReviewCard.displayName = 'ReviewCard';
 export default function ReviewsSection({ showAll = false }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [form, setForm] = useState({ name: '', email: '', stars: 5, review: '' });
+  const [form, setForm] = useState({ 
+    name: '', 
+    email: '', 
+    stars: 5, 
+    review: '' 
+  });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -165,8 +171,7 @@ export default function ReviewsSection({ showAll = false }) {
   const fetchReviews = useCallback(async () => {
     try {
       setLoading(true);
-      const limit = showAll ? null : 5;
-      const url = limit ? `/api/reviews?limit=${limit}&t=${Date.now()}` : `/api/reviews?t=${Date.now()}`;
+      const url = `/api/reviews?t=${Date.now()}`;
       
       const cache = sessionStorage.getItem('reviews_cache');
       if (cache) {
@@ -184,6 +189,10 @@ export default function ReviewsSection({ showAll = false }) {
         }
       });
       
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
+      
       const data = await res.json();
       
       if (data.success) {
@@ -196,9 +205,12 @@ export default function ReviewsSection({ showAll = false }) {
           data: reviewsData,
           timestamp: Date.now()
         }));
+      } else {
+        throw new Error(data.error || 'Failed to fetch reviews');
       }
     } catch (err) {
       console.error('Error fetching reviews:', err);
+      setError('Failed to load reviews. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -228,27 +240,67 @@ export default function ReviewsSection({ showAll = false }) {
     setError('');
   }, []);
 
+  const validateForm = useCallback(() => {
+    if (!form.name.trim()) {
+      return 'Name is required';
+    }
+    if (!form.email.trim()) {
+      return 'Email is required';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      return 'Please enter a valid email address';
+    }
+    if (!form.review.trim() || form.review.length < 10) {
+      return 'Review must be at least 10 characters long';
+    }
+    if (form.review.length > 1000) {
+      return 'Review must be less than 1000 characters';
+    }
+    if (form.stars < 1 || form.stars > 5) {
+      return 'Please select a valid rating';
+    }
+    return null;
+  }, [form]);
+
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     setError('');
     setSuccess(false);
+
+    // Client-side validation
+    const validationError = validateForm();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          stars: Number(form.stars),
+          review: form.review.trim()
+        }),
       });
       
       const data = await res.json();
       
       if (!res.ok || !data.success) {
-        setError(data.error || 'Error submitting review');
+        setError(data.error || 'Error submitting review. Please try again.');
       } else {
         setSuccess(true);
         setForm({ name: '', email: '', stars: 5, review: '' });
         sessionStorage.removeItem('reviews_cache');
+        
+        // Clear form after submission
         setTimeout(() => {
           fetchReviews();
           setSuccess(false);
@@ -256,11 +308,12 @@ export default function ReviewsSection({ showAll = false }) {
         }, 1500);
       }
     } catch (err) {
-      setError('Network error. Please try again later.');
+      console.error('Submission error:', err);
+      setError('Network error. Please check your connection and try again.');
     } finally {
       setSubmitting(false);
     }
-  }, [form, fetchReviews]);
+  }, [form, fetchReviews, validateForm]);
 
   const nextSlide = useCallback(() => {
     if (showAll || reviewsToShow.length <= 3) return;
@@ -276,12 +329,16 @@ export default function ReviewsSection({ showAll = false }) {
 
   const formatDate = useCallback((dateString) => {
     if (!dateString) return '';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
-    });
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric' 
+      });
+    } catch {
+      return dateString;
+    }
   }, []);
 
   const openFormModal = useCallback(() => {
@@ -776,6 +833,7 @@ export default function ReviewsSection({ showAll = false }) {
                         onChange={handleChange}
                         placeholder="your@email.com"
                         required
+                        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
                         className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
                       />
                     </div>
@@ -837,7 +895,10 @@ export default function ReviewsSection({ showAll = false }) {
                       animate={{ opacity: 1, y: 0 }}
                       className="p-2.5 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
                     >
-                      <p className="text-red-600 dark:text-red-400 text-xs font-medium">{error}</p>
+                      <p className="text-red-600 dark:text-red-400 text-xs font-medium flex items-center gap-1.5">
+                        <FaExclamationTriangle className="text-xs" />
+                        {error}
+                      </p>
                     </motion.div>
                   )}
 

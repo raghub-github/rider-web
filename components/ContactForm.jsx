@@ -142,6 +142,7 @@ export default function ContactFAQSection() {
                   value={form.name}
                   onChange={handleChange}
                   required
+                  suppressHydrationWarning
                   className="input"
                 />
                 <input
@@ -151,6 +152,7 @@ export default function ContactFAQSection() {
                   value={form.email}
                   onChange={handleChange}
                   required
+                  suppressHydrationWarning
                   className="input"
                 />
               </div>
@@ -161,6 +163,7 @@ export default function ContactFAQSection() {
                 value={form.phone}
                 onChange={handleChange}
                 required
+                suppressHydrationWarning
                 className="input"
               />
 
@@ -176,6 +179,7 @@ export default function ContactFAQSection() {
                   value={form.city}
                   onChange={handleChange}
                   required
+                  suppressHydrationWarning
                   className="input"
                 />
               </div>
@@ -187,6 +191,7 @@ export default function ContactFAQSection() {
                 value={form.message}
                 onChange={handleChange}
                 required
+                suppressHydrationWarning
                 className="input resize-none"
               />
 
