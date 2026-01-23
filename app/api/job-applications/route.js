@@ -45,6 +45,15 @@ export async function POST(req) {
     );
   } catch (error) {
     console.error('Error submitting application:', error);
+    
+    // Handle duplicate key constraint error
+    if (error.code === '23505' && error.constraint_name === 'unique_job_application') {
+      return new Response(
+        JSON.stringify({ error: 'You have already applied to this job position. Please check your email for updates.' }),
+        { status: 409, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+    
     return new Response(
       JSON.stringify({ error: 'Failed to submit application', details: error.message }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }

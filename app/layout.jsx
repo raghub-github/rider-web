@@ -10,14 +10,15 @@ const poppins = Poppins({
 export const metadata = {
   title: 'GatiMitra — Fast food , Parcel delivery and Safe riding service',
   description: 'Fast, Safe & Reliable Deliveries. Food • Parcel • Person — One platform for all local deliveries.',
-  viewport: {
-    themeColor: '#FF4D4D',
-  },
   icons: {
     icon: '/fav.png',
     apple: '/favicon-192.svg',
     shortcut: '/favicon-192.svg',
   },
+};
+
+export const viewport = {
+  themeColor: '#FF4D4D',
 };
 
 export default function RootLayout({ children }) {

@@ -362,7 +362,8 @@ const Careers = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to submit application');
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to submit application');
       }
 
       const result = await response.json();
@@ -387,6 +388,8 @@ const Careers = () => {
       });
       setResumeFile(null);
       setResumeFileName('');
+      setCurrentStep(1);
+      setShowApplicationModal(false);
     } catch (err) {
       console.error('Error submitting application:', err);
       error(err.message || 'Failed to submit application. Please try again.');
@@ -648,7 +651,6 @@ const Careers = () => {
                           
                           <div className="mb-3">
                             <div className="flex items-center text-green-700 font-semibold mb-1.5">
-                              <IndianRupee className="w-4 h-4 mr-1" />
                               {job.salary || 'Salary not specified'}
                             </div>
                             <p className="text-gray-600 text-sm line-clamp-3">{job.description || 'No description available'}</p>
@@ -972,7 +974,6 @@ const Careers = () => {
 
                   <div>
                     <label className="block text-gray-700 font-medium mb-2">
-                      <IndianRupee className="inline w-4 h-4 mr-1" />
                       Expected Salary (per year) *
                     </label>
                     <div className="relative">

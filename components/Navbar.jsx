@@ -33,6 +33,8 @@ export default function Navbar({ onBookClick }) {
     // Set active section based on current pathname
     if (pathname === '/careers') {
       setActiveSection('careers');
+    } else if (pathname === '/about') {
+      setActiveSection('about');
     } else if (pathname === '/reviews') {
       setActiveSection('reviews');
     } else if (pathname === '/') {
@@ -76,6 +78,7 @@ export default function Navbar({ onBookClick }) {
     { name: 'Why Us?', icon: <Star size={22} />, id: 'features', href: null },
     { name: 'Services', icon: <Truck size={22} />, id: 'services', href: null },
     { name: "User's Feedback", icon: <MessageCircle size={22} />, id: 'reviews', href: null },
+    { name: 'About', icon: <Briefcase size={22} />, id: 'about', href: '/about' },
     { name: 'Contact', icon: <Phone size={22} />, id: 'contact', href: null },
     { name: 'Careers', icon: <Briefcase size={22} />, id: 'careers', href: '/careers' }
   ];

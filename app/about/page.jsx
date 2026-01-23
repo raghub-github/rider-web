@@ -1,0 +1,456 @@
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import {
+  Award,
+  Users,
+  Target,
+  Heart,
+  Zap,
+  Globe,
+  TrendingUp,
+  CheckCircle,
+  ArrowRight,
+  Star,
+  Briefcase,
+  MapPin,
+  Mail,
+  Phone,
+  Linkedin,
+  Twitter,
+  Instagram,
+} from 'lucide-react';
+
+const About = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const stats = [
+    { value: '50+', label: 'Team Members' },
+    { value: '10K+', label: 'Deliveries Daily' },
+    { value: '15+', label: 'Cities Served' },
+    { value: '95%', label: 'Customer Satisfaction' },
+  ];
+
+  const values = [
+    {
+      icon: <Zap className="w-8 h-8" />,
+      title: 'Speed & Efficiency',
+      description: 'We deliver fast without compromising on safety. Technology drives every decision.'
+    },
+    {
+      icon: <Heart className="w-8 h-8" />,
+      title: 'Customer First',
+      description: 'Every interaction is designed around customer needs. We listen, learn, and improve.'
+    },
+    {
+      icon: <Globe className="w-8 h-8" />,
+      title: 'Community Impact',
+      description: 'We create opportunities for riders and deliver value to communities across India.'
+    },
+    {
+      icon: <Award className="w-8 h-8" />,
+      title: 'Excellence',
+      description: 'We set high standards and continuously push ourselves to be better every day.'
+    },
+    {
+      icon: <TrendingUp className="w-8 h-8" />,
+      title: 'Innovation',
+      description: 'We embrace technology to solve real-world delivery challenges creatively.'
+    },
+    {
+      icon: <Users className="w-8 h-8" />,
+      title: 'Team Spirit',
+      description: 'Success is built together. We celebrate wins and learn from challenges as one team.'
+    },
+  ];
+
+  const teamMembers = [
+    {
+      name: 'Bhim Pratap',
+      title: 'CEO & Founder',
+      bio: 'Visionary leader with 5+ years of overall experience. Passionate about revolutionizing local delivery and logistics in India.',
+      image: '/bhim.png',
+      social: {
+        linkedin: '#',
+        twitter: '#',
+        email: 'bhim@gatimitra.com'
+      }
+    },
+    {
+      name: 'Bhishm Pratap',
+      title: 'Co-Founder',
+      bio: 'Strategic leader focused on business growth and market expansion. Drives partnerships and operational excellence across platforms.',
+      image: '/bhishm.jpeg',
+      social: {
+        linkedin: '#',
+        twitter: '#',
+        email: 'bhishm@gatimitra.com'
+      }
+    },
+    {
+      name: 'Raghu Bhunia',
+      title: 'Tech Lead / Lead Engineer',
+      bio: 'Technology innovator building scalable systems for food delivery, ride booking, and parcel services. Ensures platform reliability and performance.',
+      image: '/raghu.png',
+      social: {
+        linkedin: '#',
+        twitter: '#',
+        email: 'raghu@gatimitra.com'
+      }
+    },
+  ];
+
+  const milestones = [
+    { year: '2025', event: 'GatiMitra Founded', description: 'Started with a vision to revolutionize local services - food delivery, ride booking, and parcel courier delivery' },
+    { year: '2025', event: 'Platform Launch', description: 'Multi-service unified platform goes live with food delivery, ride booking, and parcel services' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Page Loader */}
+      {isLoading && (
+        <motion.div
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          className="fixed inset-0 bg-gradient-to-br from-slate-950 to-black flex items-center justify-center z-50"
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+            className="w-20 h-20 rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-red-600 p-1"
+          >
+            <div className="w-full h-full rounded-full bg-slate-950" />
+          </motion.div>
+        </motion.div>
+      )}
+
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 to-white py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6"
+            >
+              <Star className="w-4 h-4 mr-2" />
+              <span>About GatiMitra</span>
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
+            >
+              Delivering Excellence,
+              <span className="text-blue-600"> Across All Services</span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto"
+            >
+              GatiMitra is revolutionizing local services in India through technology, innovation, and a commitment to excellence. We provide fast, reliable services for Food Delivery, Ride Booking, and Parcel/Courier Delivery — all in one unified platform.
+            </motion.p>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <div className="bg-gray-50 border-y py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="text-center"
+              >
+                <div className="text-2xl md:text-3xl font-bold text-gray-900">{stat.value}</div>
+                <div className="text-gray-600 text-sm md:text-base">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Mission & Vision */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="mb-8">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Mission</h2>
+                <p className="text-gray-600 text-lg leading-relaxed">
+                  To provide fast, reliable, and affordable services for food delivery, ride booking, and parcel courier delivery that connect businesses, riders, and consumers across India. We empower delivery partners with technology and opportunities while ensuring customer satisfaction at every step.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Vision</h2>
+                <p className="text-gray-600 text-lg leading-relaxed">
+                  To become India's most trusted multi-service platform for food delivery, ride booking, and parcel courier services. We envision a future where every user gets fast, reliable service across all their local delivery and mobility needs.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company Values */}
+      <section className="py-16 md:py-24 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <motion.h2
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+            >
+              Our Core Values
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-gray-600 max-w-2xl mx-auto"
+            >
+              These values guide every decision we make and shape our company culture
+            </motion.p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {values.map((value, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="bg-white rounded-xl p-6 border border-gray-200 hover:border-blue-600 hover:shadow-lg transition-all duration-300"
+              >
+                <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                  {value.icon}
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{value.title}</h3>
+                <p className="text-gray-600">{value.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CEO Section */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Images on Left */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="flex justify-center items-center"
+            >
+              <div className="grid grid-cols-3 gap-6 w-full max-w-md">
+                {teamMembers.map((member, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                    className="flex flex-col items-center"
+                  >
+                    <div className="relative w-32 h-32 mb-4 ring-4 ring-blue-600 rounded-full overflow-hidden bg-gradient-to-br from-blue-400 to-blue-600">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <h3 className="text-base font-bold text-gray-900 text-center mb-1">{member.name}</h3>
+                    <p className="text-blue-600 font-semibold text-xs text-center">{member.title}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Text on Right */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                  The Faces Behind Our Growth
+                </h2>
+                <div className="w-16 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mb-6"></div>
+                <p className="text-gray-600 text-lg leading-relaxed mb-6">
+                  GatiMitra's success story is built on the vision and dedication of our founding team. With a combined experience and unwavering commitment to excellence, our leaders drive innovation and set new standards in the multi-service delivery industry.
+                </p>
+                <p className="text-gray-600 text-lg leading-relaxed mb-6">
+                  Each founder brings unique expertise and perspective, creating a balanced team focused on revolutionizing how India accesses food delivery, ride booking, and parcel services. Their constant endeavor to redefine themselves and push boundaries has made GatiMitra a beacon of excellence.
+                </p>
+                <div className="space-y-4">
+                  {[
+                    'Innovative thinking and customer-centric approach',
+                    'Years of combined industry experience',
+                    'Commitment to building India\'s best service platform',
+                    'Dedicated to empowering riders and users'
+                  ].map((point, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-1" />
+                      <span className="text-gray-700">{point}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Milestones */}
+      <section className="py-16 md:py-24 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <motion.h2
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+            >
+              Our Journey
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-gray-600 max-w-2xl mx-auto"
+            >
+              From a small startup to a leading delivery platform across India
+            </motion.p>
+          </div>
+
+          <div className="max-w-3xl mx-auto">
+            {milestones.map((milestone, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="mb-8 flex gap-6 items-center"
+              >
+                <div className="flex-shrink-0 w-24 font-bold text-2xl text-blue-600">
+                  {milestone.year}
+                </div>
+                <div className="flex-1 bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">{milestone.event}</h3>
+                  <p className="text-gray-600">{milestone.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <motion.h2
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+            >
+              Why Choose GatiMitra?
+            </motion.h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              'State-of-the-art technology and tracking',
+              'Fast and reliable delivery network',
+              'Competitive pricing with transparent costs',
+              'Professional and courteous delivery partners',
+              '24/7 customer support and assistance',
+              'Secure payment options and guarantees',
+            ].map((point, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="flex items-start gap-4"
+              >
+                <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
+                <span className="text-lg text-gray-700">{point}</span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-700">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto text-center text-white"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Join Our Growing Community</h2>
+            <p className="text-lg mb-8 text-blue-100">
+              Become part of India's fastest-growing delivery network
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="/careers"
+                className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+              >
+                View Careers
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </a>
+              <a
+                href="/"
+                className="inline-flex items-center justify-center border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white/10 transition-colors"
+              >
+                Get Started
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default About;

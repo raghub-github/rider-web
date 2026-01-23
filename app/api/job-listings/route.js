@@ -3,6 +3,8 @@ import { db } from '@/lib/db';
 import { eq } from 'drizzle-orm';
 import { jobListings } from '@/lib/drizzleSchema';
 
+export const revalidate = 0; // Disable caching to always fetch fresh data
+
 export async function GET(req) {
   try {
     const rows = await db.select()
@@ -13,14 +15,16 @@ export async function GET(req) {
     // Format salary to ensure it's in INR format
     const formattedRows = rows.map(row => ({
       ...row,
-      salary: row.salary?.includes('₹') ? row.salary : `₹${row.salary || ''}`
+      salary: row.salary?.includes('₹') ? row.salary : `₹ ${row.salary || ''}`
     }));
 
     return new Response(JSON.stringify(formattedRows), {
       status: 200,
       headers: { 
         'Content-Type': 'application/json',
-        'Cache-Control': 'no-store, max-age=0'
+        'Cache-Control': 'no-store, max-age=0, must-revalidate, proxy-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
       },
     });
   } catch (error) {

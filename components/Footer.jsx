@@ -134,7 +134,7 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <i className="fas fa-envelope text-teal-400 text-sm"></i>
-                  <span className="text-sm">pratapandsons10@gmail.com</span>
+                  <span className="text-sm">partnerhelp@gatimitra.com</span>
                 </div>
               </div>
             </div>
@@ -243,7 +243,9 @@ export default function Footer() {
                   Copyright © 2025-26 
                   <span className="font-bold" style={{color:'#F9B233'}}>Gati</span>
                   <span className="font-bold" style={{color:'#5FE6B9', marginLeft:'2px'}}>Mitra</span>
-                  <span className="text-white"> | Pratap and Sons Group</span> | All Rights Reserved
+                  <span className="text-white"> Technologies Private Limited .
+
+</span> | All Rights Reserved
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
                   Lowest Commission • 24/7 Support • Flexible Delivery • Secure Platform
