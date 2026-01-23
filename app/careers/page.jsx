@@ -74,11 +74,18 @@ const Careers = () => {
   const [loadingError, setLoadingError] = useState(null);
   const [applicationCounts, setApplicationCounts] = useState({});
 
-  // Fetch application counts
+  // Fetch application counts with cache busting
   useEffect(() => {
     const fetchApplicationCounts = async () => {
       try {
-        const response = await fetch('/api/job-applications/count');
+        const timestamp = new Date().getTime();
+        const response = await fetch(`/api/job-applications/count?t=${timestamp}`, {
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache',
+          }
+        });
         if (response.ok) {
           const counts = await response.json();
           setApplicationCounts(counts);
@@ -88,7 +95,13 @@ const Careers = () => {
       }
     };
 
+    // Fetch on mount
     fetchApplicationCounts();
+
+    // Refresh every 30 seconds to get latest counts
+    const interval = setInterval(fetchApplicationCounts, 30000);
+
+    return () => clearInterval(interval);
   }, []);
 
   // Fetch job listings from API
