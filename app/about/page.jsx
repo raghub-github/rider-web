@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Script from 'next/script';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
@@ -275,7 +276,7 @@ const About = () => {
               transition={{ duration: 0.6 }}
               className="flex justify-center items-center"
             >
-              <div className="grid grid-cols-3 gap-6 w-full max-w-md">
+              <div className="grid grid-cols-3 gap-4 md:gap-6 w-full max-w-md">
                 {teamMembers.map((member, index) => (
                   <motion.div
                     key={index}
@@ -284,15 +285,15 @@ const About = () => {
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     className="flex flex-col items-center"
                   >
-                    <div className="relative w-32 h-32 mb-4 ring-4 ring-blue-600 rounded-full overflow-hidden bg-gradient-to-br from-blue-400 to-blue-600">
+                    <div className="relative w-20 h-20 md:w-32 md:h-32 mb-2 md:mb-4 ring-4 ring-blue-600 rounded-full overflow-hidden bg-gradient-to-br from-blue-400 to-blue-600">
                       <img
                         src={member.image}
                         alt={member.name}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <h3 className="text-base font-bold text-gray-900 text-center mb-1">{member.name}</h3>
-                    <p className="text-blue-600 font-semibold text-xs text-center">{member.title}</p>
+                    <h3 className="text-xs md:text-base font-bold text-gray-900 text-center mb-1">{member.name}</h3>
+                    <p className="text-blue-600 font-semibold text-xs md:text-xs text-center">{member.title}</p>
                   </motion.div>
                 ))}
               </div>
@@ -447,6 +448,37 @@ const About = () => {
           </motion.div>
         </div>
       </section>
+
+      <Script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "GatiMitra",
+            "url": "https://gatimitra.com",
+            "logo": "https://gatimitra.com/logo.png",
+            "founder": {
+              "@type": "Person",
+              "name": "Bhim Pratap",
+              "jobTitle": "CEO & Founder",
+              "image": "https://gatimitra.com/bhim.png"
+            },
+            "employee": [
+              {
+                "@type": "Person",
+                "name": "Bhishm Pratap",
+                "jobTitle": "Co-Founder"
+              },
+              {
+                "@type": "Person",
+                "name": "Raghu Bhunia",
+                "jobTitle": "Tech Lead / Lead Engineer"
+              }
+            ]
+          })
+        }}
+      />
 
       <Footer />
     </div>
