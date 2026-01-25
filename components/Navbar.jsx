@@ -78,7 +78,7 @@ export default function Navbar({ onBookClick }) {
     { name: 'Why Us?', icon: <Star size={22} />, id: 'features', href: null },
     { name: 'Services', icon: <Truck size={22} />, id: 'services', href: null },
     { name: "User's Feedback", icon: <MessageCircle size={22} />, id: 'reviews', href: null },
-    { name: 'About', icon: <Briefcase size={22} />, id: 'about', href: '/about' },
+    { name: 'About', icon: <Briefcase size={22} />, id: 'about', href: '/about', description: 'Learn about GatiMitra and its CEO & Founder Bhim Pratap' },
     { name: 'Contact', icon: <Phone size={22} />, id: 'contact', href: null },
     { name: 'Careers', icon: <Briefcase size={22} />, id: 'careers', href: '/careers' }
   ];

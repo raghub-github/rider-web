@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Script from 'next/script';
+import Head from 'next/head';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
@@ -116,6 +117,11 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-white">
+      <Head>
+        <title>About GatiMitra | CEO & Founder Bhim Pratap</title>
+        <meta name="description" content="GatiMitra is a multi-service delivery platform founded in 2025. CEO & Founder: Bhim Pratap." />
+      </Head>
+
       {/* Page Loader */}
       {isLoading && (
         <motion.div

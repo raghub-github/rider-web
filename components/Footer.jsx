@@ -7,6 +7,9 @@ export default function Footer() {
   const pathname = usePathname();
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setIsMounted(true);
@@ -30,6 +33,18 @@ export default function Footer() {
         }
       }
     }
+  };
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    setError("");
+    if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    // Here you would send the email to your backend or a service like Mailchimp
+    setSubscribed(true);
+    setEmail("");
   };
 
   const containerVariants = {
@@ -220,16 +235,23 @@ export default function Footer() {
                   <p className="text-xs text-gray-300">
                     Subscribe for updates and offers
                   </p>
-                  <div className="flex">
-                    <input
-                      type="email"
-                      placeholder="Your email"
-                      className="flex-1 bg-gray-800 text-white px-2.5 py-1.5 rounded-l-lg focus:outline-none text-sm min-w-0"
-                    />
-                    <button className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm cursor-pointer">
-                      <i className="fas fa-paper-plane text-xs"></i>
-                    </button>
-                  </div>
+                  {subscribed ? (
+                    <div className="text-green-400 text-xs">Thank you for subscribing!</div>
+                  ) : (
+                    <form className="flex" onSubmit={handleSubscribe}>
+                      <input
+                        type="email"
+                        placeholder="Your email"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        className="flex-1 bg-gray-800 text-white px-2.5 py-1.5 rounded-l-lg focus:outline-none text-sm min-w-0"
+                      />
+                      <button type="submit" className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm cursor-pointer">
+                        <i className="fas fa-paper-plane text-xs"></i>
+                      </button>
+                    </form>
+                  )}
+                  {error && <div className="text-red-400 text-xs mt-1">{error}</div>}
                 </div>
               </div>
             </div>
