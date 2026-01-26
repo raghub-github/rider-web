@@ -9,12 +9,10 @@ import Services from '@/components/Services';
 import ReviewsSection from '@/components/ReviewsSection'; 
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
-import BookingModal from '@/components/BookingModal';
 import TrackingModal from '@/components/TrackingModal';
 import FloatingActions from '@/components/FloatingActions';
 
 export default function Home() {
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isTrackingOpen, setIsTrackingOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -46,13 +44,11 @@ export default function Home() {
 
       {/* Navbar */}
       <Navbar 
-        onBookClick={() => setIsBookingOpen(true)}
         onRiderClick={() => document.getElementById('become-rider')?.scrollIntoView({ behavior: 'smooth' })}
       />
 
       {/* Hero Section */}
       <Hero 
-        onBookClick={() => setIsBookingOpen(true)}
         onRiderClick={() => document.getElementById('become-rider')?.scrollIntoView({ behavior: 'smooth' })}
       />
 
@@ -73,15 +69,9 @@ export default function Home() {
 
       {/* Floating Action Buttons */}
       <FloatingActions 
-        onBookClick={() => setIsBookingOpen(true)}
         onTrackClick={() => setIsTrackingOpen(true)}
       />
 
-      {/* Booking Modal */}
-      <BookingModal 
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-      />
 
       {/* Tracking Modal */}
       <TrackingModal 

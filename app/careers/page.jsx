@@ -34,7 +34,11 @@ import {
   AlertCircle,
   IndianRupee,
   Search,
-  UserCheck
+  UserCheck,
+  Sparkles,
+  Target,
+  Shield,
+  Zap
 } from 'lucide-react';
 
 const Careers = () => {
@@ -95,12 +99,8 @@ const Careers = () => {
       }
     };
 
-    // Fetch on mount
     fetchApplicationCounts();
-
-    // Refresh every 30 seconds to get latest counts
     const interval = setInterval(fetchApplicationCounts, 30000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -116,7 +116,6 @@ const Careers = () => {
         }
         
         const data = await response.json();
-
         setJobListings(data);
 
         if (data.length > 0) {
@@ -142,20 +141,27 @@ const Careers = () => {
   }, []);
 
   const benefits = [
-    { icon: <Briefcase className="w-6 h-6" />, title: 'Flexible Work', description: 'Remote & hybrid options available' },
-    { icon: <TrendingUp className="w-6 h-6" />, title: 'Career Growth', description: 'Clear promotion paths' },
-    { icon: <IndianRupee className="w-6 h-6" />, title: 'Competitive Pay', description: 'Above industry standards' },
-    { icon: <GraduationCap className="w-6 h-6" />, title: 'Learning Budget', description: 'Annual training budget' },
-    { icon: <Users className="w-6 h-6" />, title: 'Team Culture', description: 'Collaborative environment' },
-    { icon: <Heart className="w-6 h-6" />, title: 'Health Benefits', description: 'Comprehensive medical plans' },
+    { icon: <Briefcase className="w-5 h-5" />, title: 'Flexible Work', description: 'Remote & hybrid options available', color: 'from-blue-500 to-blue-600' },
+    { icon: <TrendingUp className="w-5 h-5" />, title: 'Career Growth', description: 'Clear promotion paths', color: 'from-emerald-500 to-emerald-600' },
+    { icon: <IndianRupee className="w-5 h-5" />, title: 'Competitive Pay', description: 'Above industry standards', color: 'from-amber-500 to-amber-600' },
+    { icon: <GraduationCap className="w-5 h-5" />, title: 'Learning Budget', description: 'Annual training budget', color: 'from-violet-500 to-violet-600' },
+    { icon: <Users className="w-5 h-5" />, title: 'Team Culture', description: 'Collaborative environment', color: 'from-rose-500 to-rose-600' },
+    { icon: <Heart className="w-5 h-5" />, title: 'Health Benefits', description: 'Comprehensive medical plans', color: 'from-cyan-500 to-cyan-600' },
+  ];
+
+  const values = [
+    { icon: <Target className="w-5 h-5" />, title: 'Mission Driven', description: 'We solve real-world delivery challenges' },
+    { icon: <Zap className="w-5 h-5" />, title: 'Fast Paced', description: 'Rapid growth and innovation' },
+    { icon: <Users className="w-5 h-5" />, title: 'Inclusive', description: 'Diverse perspectives welcome' },
+    { icon: <Shield className="w-5 h-5" />, title: 'Reliable', description: 'Consistent and trustworthy service' },
   ];
 
   const processSteps = [
-    { step: 1, title: 'Application Review', description: 'Resume screening within 48 hours' },
-    { step: 2, title: 'Initial Call', description: '30-minute cultural fit discussion' },
-    { step: 3, title: 'Technical Interview', description: 'Skills assessment (role-specific)' },
-    { step: 4, title: 'Team Interview', description: 'Meet your potential colleagues' },
-    { step: 5, title: 'Offer & Onboarding', description: 'Welcome to the team!' },
+    { step: 1, title: 'Application Review', description: 'Resume screening within 48 hours', duration: '1-2 days' },
+    { step: 2, title: 'Initial Call', description: '30-minute cultural fit discussion', duration: '30 mins' },
+    { step: 3, title: 'Technical Interview', description: 'Skills assessment (role-specific)', duration: '1-2 hours' },
+    { step: 4, title: 'Team Interview', description: 'Meet your potential colleagues', duration: '1 hour' },
+    { step: 5, title: 'Offer & Onboarding', description: 'Welcome to the team!', duration: '1 week' },
   ];
 
   const faqs = [
@@ -222,14 +228,11 @@ const Careers = () => {
 
   const handleSalaryChange = (e) => {
     let value = e.target.value;
-    // Remove all non-numeric characters except commas
     value = value.replace(/[^\d,]/g, '');
     
-    // Format with Indian numbering system
     const parts = value.split(',');
     if (parts.length > 1) {
       const lastPart = parts[parts.length - 1];
-      // Ensure last part has at most 2 digits
       if (lastPart.length > 2) {
         value = parts.slice(0, -1).join(',') + ',' + lastPart.slice(0, 2);
       }
@@ -243,7 +246,6 @@ const Careers = () => {
 
   const formatSalary = (salary) => {
     if (!salary) return '';
-    // Remove existing ₹ sign and text
     const numericValue = salary.replace('₹', '').replace(' per year', '').trim();
     return `₹${numericValue} per year`;
   };
@@ -256,7 +258,6 @@ const Careers = () => {
       return;
     }
 
-    // Validate resume file on submit
     if (!resumeFile) {
       error('Please upload your resume before submitting');
       return;
@@ -265,7 +266,6 @@ const Careers = () => {
     try {
       setIsSubmitting(true);
 
-      // Upload resume to R2
       const formDataToUpload = new FormData();
       formDataToUpload.append('file', resumeFile);
 
@@ -282,7 +282,6 @@ const Careers = () => {
       const uploadData = await uploadResponse.json();
       const signedUrl = uploadData.signedUrl;
 
-      // Submit application with signed URL
       const submissionData = {
         ...formData,
         expected_salary: formatSalary(formData.expected_salary),
@@ -303,7 +302,6 @@ const Careers = () => {
 
       const result = await response.json();
 
-      // Reset form after successful submission
       setFormData({
         job_id: selectedJob?.id || '',
         full_name: '',
@@ -328,81 +326,6 @@ const Careers = () => {
       
       success(result.message);
       
-    } catch (err) {
-      console.error('Error submitting application:', err);
-      error(err.message || 'Failed to submit application. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleSubmitApplication = async (e) => {
-    e.preventDefault();
-    try {
-      if (!resumeFile) {
-        error('Please upload your resume before submitting');
-        return;
-      }
-
-      setIsSubmitting(true);
-
-      // Upload resume to R2
-      const formDataToUpload = new FormData();
-      formDataToUpload.append('file', resumeFile);
-
-      const uploadResponse = await fetch('/api/upload-resume', {
-        method: 'POST',
-        body: formDataToUpload,
-      });
-
-      if (!uploadResponse.ok) {
-        const uploadError = await uploadResponse.json();
-        throw new Error(uploadError.error || 'Failed to upload resume');
-      }
-
-      const uploadData = await uploadResponse.json();
-      const signedUrl = uploadData.signedUrl;
-
-      const response = await fetch('/api/job-applications', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...formData,
-          resume_url: signedUrl
-        }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to submit application');
-      }
-
-      const result = await response.json();
-      success(result.message);
-      
-      setFormData({
-        job_id: '',
-        full_name: '',
-        email: '',
-        phone: '',
-        city: '',
-        state: '',
-        experience_years: '',
-        current_company: '',
-        expected_salary: '',
-        notice_period: '',
-        portfolio_url: '',
-        linkedin_url: '',
-        github_url: '',
-        resume_url: '',
-        cover_letter: '',
-      });
-      setResumeFile(null);
-      setResumeFileName('');
-      setCurrentStep(1);
-      setShowApplicationModal(false);
     } catch (err) {
       console.error('Error submitting application:', err);
       error(err.message || 'Failed to submit application. Please try again.');
@@ -462,9 +385,19 @@ const Careers = () => {
     return (
       <div className="min-h-screen bg-white flex flex-col">
         <Navbar />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="text-red-500 text-center">
-            <p className="text-xl font-semibold">{loadingError}</p>
+        <div className="flex-1 flex items-center justify-center px-4">
+          <div className="text-center max-w-md">
+            <div className="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center mb-4">
+              <AlertCircle className="w-8 h-8 text-red-500" />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">Unable to Load Jobs</h3>
+            <p className="text-gray-600 mb-4">{loadingError}</p>
+            <button 
+              onClick={() => window.location.reload()}
+              className="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+            >
+              Retry
+            </button>
           </div>
         </div>
         <Footer />
@@ -485,56 +418,70 @@ const Careers = () => {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
-            className="w-20 h-20 rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-red-600 p-1"
+            className="w-20 h-20 rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 p-1"
           >
             <div className="w-full h-full rounded-full bg-slate-950" />
           </motion.div>
         </motion.div>
       )}
 
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <Navbar />
+      </div>
       <ToastContainer toasts={toasts} removeToast={removeToast} />
+
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 to-white py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6">
-              <Star className="w-4 h-4 mr-2" />
-              <span>We're Hiring</span>
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 py-16 md:py-24">
+        <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
+        <div className="container mx-auto w-[90%] relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6">
+              <Sparkles className="w-4 h-4" />
+              <span>We're Hiring Exciting Roles</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
               Build the Future of
-              <span className="text-blue-600"> Local Deliveries</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600"> Local Deliveries</span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Join our mission to revolutionize last-mile delivery. Fast, reliable, and powered by technology.
+            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+              Join our mission to revolutionize last-mile delivery with cutting-edge technology 
+              and a team that values innovation, reliability, and community impact.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="#positions" className="inline-flex items-center justify-center bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-                View Open Roles
+              <a 
+                href="#positions" 
+                className="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-3.5 rounded-lg font-semibold hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl"
+              >
+                View Open Positions
                 <ArrowRight className="w-5 h-5 ml-2" />
               </a>
-              <button className="inline-flex items-center justify-center border-2 border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:border-blue-600 hover:text-blue-600 transition-colors">
-                Learn More
-              </button>
+              <a 
+                href="#why-join" 
+                className="inline-flex items-center justify-center border-2 border-gray-300 text-gray-700 px-8 py-3.5 rounded-lg font-semibold hover:border-blue-600 hover:text-blue-600 transition-all duration-300"
+              >
+                Learn About Us
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* Stats */}
-      <div className="bg-gray-50 border-y py-8">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="bg-white border-y border-gray-100 py-8">
+        <div className="container mx-auto w-[90%]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {[
-              { value: '50+', label: 'Team Members' },
-              { value: '10K+', label: 'Deliveries Daily' },
-              { value: '95%', label: 'Customer Satisfaction' },
-              { value: '15+', label: 'Cities Served' },
+              { value: '50+', label: 'Team Members', icon: <Users className="w-5 h-5" /> },
+              { value: '10K+', label: 'Daily Deliveries', icon: <Zap className="w-5 h-5" /> },
+              { value: '95%', label: 'Customer Satisfaction', icon: <Heart className="w-5 h-5" /> },
+              { value: '15+', label: 'Cities Served', icon: <MapPin className="w-5 h-5" /> },
             ].map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-gray-900">{stat.value}</div>
-                <div className="text-gray-600 text-sm md:text-base">{stat.label}</div>
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-blue-50 to-cyan-50 text-blue-600 mb-3">
+                  {stat.icon}
+                </div>
+                <div className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
+                <div className="text-gray-600 text-sm">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -542,137 +489,151 @@ const Careers = () => {
       </div>
 
       {/* Why Join Us */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+      <section id="why-join" className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50">
+        <div className="container mx-auto w-[90%]">
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Join GatiMitra?</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              We're building more than a delivery platform - we're creating opportunities and transforming communities.
+            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+              We're building more than a delivery platform—we're creating opportunities and 
+              transforming communities through innovation and collaboration.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {benefits.map((benefit, index) => (
-              <div 
+              <motion.div 
                 key={index}
-                className="group bg-white border border-gray-200 rounded-xl p-6 hover:border-blue-600 hover:shadow-lg transition-all duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.1 }}
+                className="group bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-300 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${benefit.color} text-white mb-4 group-hover:scale-110 transition-transform duration-300`}>
                   {benefit.icon}
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{benefit.title}</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{benefit.title}</h3>
                 <p className="text-gray-600">{benefit.description}</p>
-              </div>
+              </motion.div>
             ))}
+          </div>
+
+          {/* Company Values */}
+          <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-8 md:p-12">
+            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Our Values</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {values.map((value, index) => (
+                <div key={index} className="text-center">
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-blue-600 mb-4 shadow-sm">
+                    {value.icon}
+                  </div>
+                  <h4 className="font-semibold text-gray-900 mb-2">{value.title}</h4>
+                  <p className="text-gray-600 text-sm">{value.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Open Positions */}
-      <section id="positions" className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
+      <section id="positions" className="py-16 md:py-24 bg-white">
+        <div className="container mx-auto w-[90%]">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Open Positions</h2>
-            <p className="text-gray-600">Find your perfect role and join our growing team</p>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Find your perfect role and join our growing team of innovators and problem-solvers
+            </p>
           </div>
 
           {/* Filters and Search */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-            {/* Filters - Left Side */}
-            <div className="flex flex-wrap gap-2 items-center">
-              <div className="flex items-center space-x-2">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="flex items-center gap-2">
                 <Filter className="w-5 h-5 text-gray-500" />
                 <span className="text-gray-700 font-medium">Filter by:</span>
               </div>
-              {categories.map(category => (
-                <button
-                  key={category}
-                  className={`px-5 py-2.5 rounded-full font-medium transition-all ${
-                    filter === category 
-                      ? 'bg-blue-600 text-white shadow-md' 
-                      : 'bg-white text-gray-700 border hover:border-blue-600 hover:text-blue-600'
-                  }`}
-                  onClick={() => setFilter(category)}
-                >
-                  {category}
-                </button>
-              ))}
+              <div className="flex flex-wrap gap-2">
+                {categories.map(category => (
+                  <button
+                    key={category}
+                    className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                      filter === category 
+                        ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md' 
+                        : 'bg-white text-gray-700 border border-gray-300 hover:border-blue-600 hover:text-blue-600'
+                    }`}
+                    onClick={() => setFilter(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Search Bar - Right Side */}
-            <div className="flex items-center bg-white border border-gray-300 rounded-lg px-4 py-2.5 w-full md:w-64 hover:border-blue-600 transition-colors">
-              <Search className="w-5 h-5 text-gray-500 mr-2" />
-              <input
-                type="text"
-                placeholder="Search by job title or keyword..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent text-gray-700 placeholder-gray-500 focus:outline-none"
-              />
+            <div className="relative w-full lg:w-auto">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search jobs by title, keyword, or category..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full lg:w-80 pl-12 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 text-gray-900"
+                />
+              </div>
             </div>
           </div>
 
           {/* Job Listings */}
           {loading ? (
-            <div className="text-center py-12">
-              <div className="animate-spin w-12 h-12 mx-auto border-4 border-blue-600 border-t-transparent rounded-full mb-4"></div>
-              <p className="text-gray-600">Loading job listings...</p>
-            </div>
-          ) : loadingError ? (
-            <div className="text-center py-12">
-              <div className="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center mb-4">
-                <AlertCircle className="w-8 h-8 text-red-500" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Error loading jobs</h3>
-              <p className="text-gray-600">{loadingError}</p>
-              <button 
-                onClick={() => window.location.reload()}
-                className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                Retry
-              </button>
+            <div className="text-center py-16">
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mb-4"></div>
+              <p className="text-gray-600">Loading available positions...</p>
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {filteredJobs.length > 0 ? (
                   filteredJobs.map(job => (
                     <div 
                       key={job.id}
-                      className="bg-white border border-gray-200 rounded-xl p-4 hover:border-blue-600 hover:shadow-lg transition-all duration-300"
+                      className="group bg-white border border-gray-200 rounded-lg p-3 hover:border-blue-300 hover:shadow transition-all duration-200 max-w-sm mx-auto"
                     >
                       <div className="flex flex-col h-full">
                         <div className="flex-1">
-                          <div className="flex items-start justify-between mb-3">
+                          <div className="flex items-start justify-between mb-2">
                             <div className="flex-1">
-                              <h3 className="text-lg font-bold text-gray-900 mb-1.5">{job.role || 'Position'}</h3>
-                              <div className="flex flex-wrap gap-2 mb-2">
-                                <span className="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
-                                  <MapPin className="w-3 h-3 mr-1" />
+                              <h3 className="text-base font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
+                                {job.role || 'Position'}
+                              </h3>
+                              <div className="flex flex-wrap gap-1 mb-2">
+                                <span className="inline-flex items-center px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full text-xs">
+                                  <MapPin className="w-4 h-4 mr-1" />
                                   {job.location || 'Remote'}
                                 </span>
-                                <span className="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
-                                  <Clock className="w-3 h-3 mr-1" />
-                                  {job.experience || 'Experience not specified'}
+                                <span className="inline-flex items-center px-2 py-0.5 bg-gray-100 text-gray-700 rounded-full text-xs">
+                                  <Clock className="w-4 h-4 mr-1" />
+                                  {job.experience || 'Exp n/a'}
                                 </span>
                               </div>
                             </div>
-                            <span className="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">
+                            <span className="inline-flex items-center px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs font-medium">
                               {job.category || 'General'}
                             </span>
                           </div>
                           
-                          <div className="mb-3">
-                            <div className="flex items-center text-green-700 font-semibold mb-1.5">
-                              {job.salary || 'Salary not specified'}
+                          <div className="mb-2">
+                            <div className="flex items-center text-green-700 font-semibold mb-1">
+                              <IndianRupee className="w-4 h-4 mr-1" />
+                              {job.salary || 'Salary n/a'}
                             </div>
-                            <p className="text-gray-600 text-sm line-clamp-3">{job.description || 'No description available'}</p>
+                            <p className="text-gray-600 line-clamp-3 mb-2 text-xs">
+                              {job.description || 'No description available'}
+                            </p>
                           </div>
 
-                          {/* Application Count - Only show if > 0 */}
                           {(applicationCounts[job.id] || 0) > 0 && (
-                            <div className="mt-2 p-2 bg-blue-50 rounded-lg flex items-center">
-                              <UserCheck className="w-3 h-3 text-blue-600 mr-2" />
+                            <div className="mt-auto p-1 bg-blue-50 rounded flex items-center">
+                              <UserCheck className="w-4 h-4 text-blue-600 mr-1" />
                               <span className="text-xs font-medium text-blue-700">
                                 {applicationCounts[job.id]} {applicationCounts[job.id] === 1 ? 'application' : 'applications'}
                               </span>
@@ -680,19 +641,19 @@ const Careers = () => {
                           )}
                         </div>
                         
-                        <div className="flex gap-3 pt-2 mt-3 border-t border-gray-100">
+                        <div className="flex gap-2 pt-2 mt-2 border-t border-gray-100">
                           <button 
                             onClick={() => handleApplyClick(job)}
-                            className="flex-1 bg-blue-600 text-white py-2.5 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center text-sm"
+                            className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-2 px-2 rounded font-semibold hover:from-blue-700 hover:to-cyan-700 transition-all flex items-center justify-center group text-xs"
                           >
-                            Apply Now
-                            <ArrowRight className="w-4 h-4 ml-2" />
+                            Apply
+                            <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                           </button>
                           <button 
                             onClick={() => handleViewDetailsClick(job)}
-                            className="flex-1 border border-gray-300 text-gray-700 py-2.5 px-4 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors text-sm flex items-center justify-center"
+                            className="flex-1 border border-gray-300 text-gray-700 py-2 px-2 rounded font-semibold hover:border-blue-600 hover:text-blue-600 transition-all flex items-center justify-center text-xs"
                           >
-                            <Eye className="w-4 h-4 mr-2" />
+                            <Eye className="w-4 h-4 mr-1" />
                             Details
                           </button>
                         </div>
@@ -700,20 +661,32 @@ const Careers = () => {
                     </div>
                   ))
                 ) : (
-                  <div className="col-span-full text-center py-12">
-                    <div className="w-16 h-16 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                      <Briefcase className="w-8 h-8 text-gray-400" />
+                  <div className="col-span-full text-center py-16">
+                    <div className="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-6">
+                      <Briefcase className="w-10 h-10 text-gray-400" />
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">No open positions at the moment</h3>
-                    <p className="text-gray-600">Check back later for new opportunities</p>
+                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">No positions matching your criteria</h3>
+                    <p className="text-gray-600 max-w-md mx-auto mb-6">
+                      Try adjusting your filters or search terms, or check back soon for new opportunities.
+                    </p>
+                    <button 
+                      onClick={() => {
+                        setFilter('All');
+                        setSearchQuery('');
+                      }}
+                      className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                    >
+                      Reset Filters
+                    </button>
                   </div>
                 )}
               </div>
               
               {filteredJobs.length > 0 && (
-                <div className="text-center mt-8">
+                <div className="text-center mt-12 pt-8 border-t border-gray-200">
                   <p className="text-gray-600">
-                    Showing {filteredJobs.length} of {jobListings.length} positions
+                    Showing <span className="font-semibold text-gray-900">{filteredJobs.length}</span> of{' '}
+                    <span className="font-semibold text-gray-900">{jobListings.length}</span> positions
                   </p>
                 </div>
               )}
@@ -723,31 +696,32 @@ const Careers = () => {
       </section>
 
       {/* Hiring Process */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white">
+        <div className="container mx-auto w-[90%]">
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Hiring Process</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Transparent and efficient - we respect your time and value clear communication
+            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+              Transparent and efficient—we respect your time and value clear communication throughout the journey.
             </p>
           </div>
-
+          
           <div className="relative">
-            {/* Timeline line */}
-            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-0.5 w-4/5 bg-gray-200 top-1/2"></div>
+            <div className="hidden lg:block absolute left-0 right-0 top-1/2 h-0.5 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 -translate-y-1/2" />
             
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
               {processSteps.map((step) => (
-                <div 
-                  key={step.step}
-                  className="relative"
-                >
-                  <div className="bg-white border border-gray-200 rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
-                    <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
-                      {step.step}
+                <div key={step.step} className="relative">
+                  <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 h-full">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-600 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 relative z-10">
+                        {step.step}
+                      </div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">{step.title}</h3>
+                      <p className="text-gray-600 text-sm mb-3">{step.description}</p>
+                      <div className="inline-flex items-center px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">
+                        {step.duration}
+                      </div>
                     </div>
-                    <h3 className="font-semibold text-gray-900 mb-2">{step.title}</h3>
-                    <p className="text-sm text-gray-600">{step.description}</p>
                   </div>
                 </div>
               ))}
@@ -757,31 +731,42 @@ const Careers = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container mx-auto w-[90%]">
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-600">Get answers to common questions about working at GatiMitra</p>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Get answers to common questions about working at GatiMitra
+            </p>
           </div>
-
+          
           <div className="max-w-3xl mx-auto">
             {faqs.map((faq, index) => (
               <div 
                 key={index}
-                className="mb-4 border border-gray-200 rounded-xl overflow-hidden"
+                className="mb-4 last:mb-0"
               >
                 <button
-                  className="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
+                  className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 rounded-xl transition-all duration-300 flex justify-between items-center group"
                   onClick={() => toggleFAQ(index)}
                 >
-                  <span className="font-semibold text-gray-900">{faq.question}</span>
-                  <ChevronDown className={`w-5 h-5 text-gray-500 transition-transform ${activeFAQ === index ? 'transform rotate-180' : ''}`} />
-                </button>
-                {activeFAQ === index && (
-                  <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                    <p className="text-gray-600">{faq.answer}</p>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600">
+                      {faq.question}
+                    </h3>
+                    {activeFAQ === index && (
+                      <motion.p
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        transition={{ duration: 0.3 }}
+                        className="text-gray-600 overflow-hidden"
+                      >
+                        {faq.answer}
+                      </motion.p>
+                    )}
                   </div>
-                )}
+                  <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${activeFAQ === index ? 'transform rotate-180' : ''}`} />
+                </button>
               </div>
             ))}
           </div>
@@ -789,23 +774,31 @@ const Careers = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-700">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to join our mission?</h2>
-            <p className="text-lg mb-8 text-blue-100">
-              Be part of the team that's reshaping local deliveries across communities.
+      <section className="relative overflow-hidden py-16 md:py-24 bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-700">
+        <div className="absolute inset-0 bg-grid-white/10 [mask-image:linear-gradient(0deg,transparent,black)]" />
+        <div className="container mx-auto w-[90%] relative">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm text-white rounded-full text-sm font-semibold mb-6">
+              <Sparkles className="w-4 h-4" />
+              <span>Ready to Make an Impact?</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              Join Our Mission to Transform Local Deliveries
+            </h2>
+            <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+              Be part of a team that's reshaping local deliveries across communities with innovation, 
+              technology, and a people-first approach.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="#positions" 
-                className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-3.5 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl"
               >
                 Browse All Positions
                 <ArrowRight className="w-5 h-5 ml-2" />
               </a>
-              <button className="inline-flex items-center justify-center border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white/10 transition-colors">
-                Contact HR Team
+              <button className="inline-flex items-center justify-center border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white/10 transition-all duration-300">
+                Contact Our Team
               </button>
             </div>
           </div>
@@ -814,18 +807,25 @@ const Careers = () => {
 
       {/* Application Modal */}
       {showApplicationModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="modal-content bg-white rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2 }}
+            className="modal-content bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+          >
+            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900">Apply Now</h2>
-                <p className="text-gray-600 text-sm mt-1">Position: {selectedJob?.role || 'Selected Position'}</p>
+                <p className="text-gray-600 mt-1">
+                  Position: <span className="font-semibold text-blue-600">{selectedJob?.role || 'Selected Position'}</span>
+                </p>
               </div>
               <button 
                 onClick={() => setShowApplicationModal(false)}
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
               >
-                <X className="w-6 h-6 text-gray-500" />
+                <X className="w-5 h-5 text-gray-500" />
               </button>
             </div>
 
@@ -833,37 +833,41 @@ const Careers = () => {
             <div className="px-6 pt-6">
               <div className="flex justify-between mb-8">
                 {steps.map((step) => (
-                  <div key={step.number} className="flex flex-col items-center">
-                    <div className={`
-                      w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm
-                      ${currentStep >= step.number 
-                        ? 'bg-blue-600 text-white' 
-                        : 'bg-gray-200 text-gray-500'
-                      }
-                    `}>
-                      {currentStep > step.number ? (
-                        <Check className="w-5 h-5" />
-                      ) : (
-                        step.number
-                      )}
+                  <React.Fragment key={step.number}>
+                    <div className="flex flex-col items-center flex-1">
+                      <div className={`
+                        w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm
+                        ${currentStep >= step.number 
+                          ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md' 
+                          : 'bg-gray-100 text-gray-500'
+                        } transition-all duration-300
+                      `}>
+                        {currentStep > step.number ? (
+                          <Check className="w-5 h-5" />
+                        ) : (
+                          step.number
+                        )}
+                      </div>
+                      <span className="text-xs mt-2 font-medium text-gray-700">{step.title}</span>
                     </div>
-                    <span className="text-xs mt-2 font-medium">{step.title}</span>
                     {step.number < steps.length && (
-                      <div className={`h-1 w-16 mt-4 ${currentStep > step.number ? 'bg-blue-600' : 'bg-gray-200'}`}></div>
+                      <div className="flex-1 flex items-center px-2">
+                        <div className={`h-1 w-full ${currentStep > step.number ? 'bg-gradient-to-r from-blue-600 to-cyan-600' : 'bg-gray-200'}`}></div>
+                      </div>
                     )}
-                  </div>
+                  </React.Fragment>
                 ))}
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6">
+            <form onSubmit={handleSubmit} className="px-6 pb-6">
               {currentStep === 1 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Basic Information</h3>
+                  <h3 className="text-xl font-bold text-gray-900 mb-6">Basic Information</h3>
                   
                   <div>
-                    <label className="block text-gray-700 font-medium mb-2">
-                      <User className="inline w-4 h-4 mr-1" />
+                    <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                      <User className="w-4 h-4 mr-2" />
                       Full Name *
                     </label>
                     <input 
@@ -871,7 +875,7 @@ const Careers = () => {
                       name="full_name"
                       value={formData.full_name}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                       placeholder="Enter your full name"
                       required
                     />
@@ -879,8 +883,8 @@ const Careers = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <Mail className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <Mail className="w-4 h-4 mr-2" />
                         Email Address *
                       </label>
                       <input 
@@ -888,15 +892,15 @@ const Careers = () => {
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                         placeholder="Enter your email address"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <Phone className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <Phone className="w-4 h-4 mr-2" />
                         Phone Number *
                       </label>
                       <input 
@@ -904,7 +908,7 @@ const Careers = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                         placeholder="Enter your phone number"
                         required
                       />
@@ -913,8 +917,8 @@ const Careers = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <MapPin className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <MapPin className="w-4 h-4 mr-2" />
                         City
                       </label>
                       <input 
@@ -922,14 +926,14 @@ const Careers = () => {
                         name="city"
                         value={formData.city}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                         placeholder="Enter your city"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <MapPin className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <MapPin className="w-4 h-4 mr-2" />
                         State
                       </label>
                       <input 
@@ -937,7 +941,7 @@ const Careers = () => {
                         name="state"
                         value={formData.state}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                         placeholder="Enter your state"
                       />
                     </div>
@@ -947,32 +951,32 @@ const Careers = () => {
 
               {currentStep === 2 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Professional Details</h3>
+                  <h3 className="text-xl font-bold text-gray-900 mb-6">Professional Details</h3>
                   
                   <div>
-                    <label className="block text-gray-700 font-medium mb-2">
-                      <Clock className="inline w-4 h-4 mr-1" />
+                    <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                      <Clock className="w-4 h-4 mr-2" />
                       Years of Experience *
                     </label>
                     <select 
                       name="experience_years"
                       value={formData.experience_years}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
                       required
                     >
-                      <option value="" className="text-gray-500">Select experience</option>
-                      <option value="0-1" className="text-gray-900">0-1 years</option>
-                      <option value="1-3" className="text-gray-900">1-3 years</option>
-                      <option value="3-5" className="text-gray-900">3-5 years</option>
-                      <option value="5-8" className="text-gray-900">5-8 years</option>
-                      <option value="8+" className="text-gray-900">8+ years</option>
+                      <option value="" className="text-gray-500">Select experience level</option>
+                      <option value="0-1">0-1 years</option>
+                      <option value="1-3">1-3 years</option>
+                      <option value="3-5">3-5 years</option>
+                      <option value="5-8">5-8 years</option>
+                      <option value="8+">8+ years</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-gray-700 font-medium mb-2">
-                      <Building className="inline w-4 h-4 mr-1" />
+                    <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                      <Building className="w-4 h-4 mr-2" />
                       Current Company
                     </label>
                     <input 
@@ -980,17 +984,17 @@ const Careers = () => {
                       name="current_company"
                       value={formData.current_company}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                       placeholder="Enter your current company"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-gray-700 font-medium mb-2">
-                      Expected Salary (per year) *
+                    <label className="block text-gray-700 font-medium mb-3">
+                      Expected Annual Salary *
                     </label>
                     <div className="relative">
-                      <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-900">
+                      <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-900 font-medium">
                         ₹
                       </div>
                       <input 
@@ -998,42 +1002,42 @@ const Careers = () => {
                         name="expected_salary"
                         value={formData.expected_salary}
                         onChange={handleSalaryChange}
-                        className="w-full border border-gray-300 rounded-lg pl-8 pr-20 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                        placeholder="Enter amount (e.g., 1,00,000)"
+                        className="w-full border border-gray-300 rounded-xl pl-10 pr-24 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
+                        placeholder="1,00,000"
                         required
                       />
-                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-900 text-sm">
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-900 text-sm">
                         per year
                       </div>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">Enter amount in INR (e.g., 1,00,000 for 1 lakhs)</p>
+                    <p className="text-sm text-gray-500 mt-2">Enter amount in INR (e.g., 1,00,000 for 1 lakh)</p>
                   </div>
 
                   <div>
-                    <label className="block text-gray-700 font-medium mb-2">
-                      <Calendar className="inline w-4 h-4 mr-1" />
+                    <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                      <Calendar className="w-4 h-4 mr-2" />
                       Notice Period *
                     </label>
                     <select 
                       name="notice_period"
                       value={formData.notice_period}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="" className="text-gray-500">Select notice period</option>
-                      <option value="Immediate" className="text-gray-900">Immediate</option>
-                      <option value="15 days" className="text-gray-900">15 days</option>
-                      <option value="30 days" className="text-gray-900">30 days</option>
-                      <option value="60 days" className="text-gray-900">60 days</option>
-                      <option value="90 days" className="text-gray-900">90 days</option>
+                      <option value="Immediate">Immediate</option>
+                      <option value="15 days">15 days</option>
+                      <option value="30 days">30 days</option>
+                      <option value="60 days">60 days</option>
+                      <option value="90 days">90 days</option>
                     </select>
                   </div>
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <Link className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <Link className="w-4 h-4 mr-2" />
                         Portfolio URL
                       </label>
                       <input 
@@ -1041,14 +1045,14 @@ const Careers = () => {
                         name="portfolio_url"
                         value={formData.portfolio_url}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                        placeholder="Enter your portfolio URL"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
+                        placeholder="https://yourportfolio.com"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <Briefcase className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <Briefcase className="w-4 h-4 mr-2" />
                         LinkedIn Profile
                       </label>
                       <input 
@@ -1056,14 +1060,14 @@ const Careers = () => {
                         name="linkedin_url"
                         value={formData.linkedin_url}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                        placeholder="Enter your LinkedIn profile URL"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
+                        placeholder="https://linkedin.com/in/yourprofile"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <Globe className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <Globe className="w-4 h-4 mr-2" />
                         GitHub Profile
                       </label>
                       <input 
@@ -1071,8 +1075,8 @@ const Careers = () => {
                         name="github_url"
                         value={formData.github_url}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                        placeholder="Enter your GitHub profile URL"
+                        className="w-full border border-gray-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
+                        placeholder="https://github.com/yourprofile"
                       />
                     </div>
                   </div>
@@ -1081,117 +1085,146 @@ const Careers = () => {
 
               {currentStep === 3 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Review & Submit</h3>
+                  <h3 className="text-xl font-bold text-gray-900 mb-6">Review & Submit</h3>
                   
-                  <div className="bg-gray-50 rounded-lg p-6 space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-sm text-gray-500 mb-1">Full Name</p>
-                        <p className="font-medium text-gray-900">{formData.full_name || 'Not provided'}</p>
+                  <div className="bg-gray-50 rounded-2xl p-6 space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Full Name</p>
+                          <p className="font-semibold text-gray-900">{formData.full_name || 'Not provided'}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Email</p>
+                          <p className="font-semibold text-gray-900">{formData.email || 'Not provided'}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Phone</p>
+                          <p className="font-semibold text-gray-900">{formData.phone || 'Not provided'}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Location</p>
+                          <p className="font-semibold text-gray-900">
+                            {formData.city && formData.state 
+                              ? `${formData.city}, ${formData.state}` 
+                              : formData.city || formData.state || 'Not provided'
+                            }
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-sm text-gray-500 mb-1">Email</p>
-                        <p className="font-medium text-gray-900">{formData.email || 'Not provided'}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-gray-500 mb-1">Phone</p>
-                        <p className="font-medium text-gray-900">{formData.phone || 'Not provided'}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-gray-500 mb-1">Experience</p>
-                        <p className="font-medium text-gray-900">{formData.experience_years || 'Not provided'}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-gray-500 mb-1">Expected Salary</p>
-                        <p className="font-medium text-gray-900">
-                          {formData.expected_salary ? `₹${formData.expected_salary} per year` : 'Not provided'}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-gray-500 mb-1">Notice Period</p>
-                        <p className="font-medium text-gray-900">{formData.notice_period || 'Not provided'}</p>
+                      
+                      <div className="space-y-4">
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Experience</p>
+                          <p className="font-semibold text-gray-900">{formData.experience_years || 'Not provided'}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Current Company</p>
+                          <p className="font-semibold text-gray-900">{formData.current_company || 'Not provided'}</p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Expected Salary</p>
+                          <p className="font-semibold text-gray-900">
+                            {formData.expected_salary ? `₹${formData.expected_salary} per year` : 'Not provided'}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500 mb-1">Notice Period</p>
+                          <p className="font-semibold text-gray-900">{formData.notice_period || 'Not provided'}</p>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-gray-200">
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <Upload className="inline w-4 h-4 mr-1" />
+                    <div className="pt-6 border-t border-gray-200">
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <Upload className="w-4 h-4 mr-2" />
                         Resume/CV *
                       </label>
-                      <input 
-                        ref={fileInputRef}
-                        type="file" 
-                        name="resume_file"
-                        accept=".pdf,.doc,.docx"
-                        onChange={(e) => {
-                          const file = e.target.files[0];
-                          if (file) {
-                            const allowedMimes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-                            const maxSize = 5 * 1024 * 1024; // 5MB
-                            
-                            if (!allowedMimes.includes(file.type)) {
-                              error('Only PDF and DOC files are allowed');
-                              setResumeFile(null);
-                              setResumeFileName('');
-                              e.target.value = '';
-                              return;
+                      <div className="border-2 border-dashed border-gray-300 rounded-2xl p-6 text-center hover:border-blue-500 transition-colors cursor-pointer"
+                        onClick={() => fileInputRef.current?.click()}
+                      >
+                        <input 
+                          ref={fileInputRef}
+                          type="file" 
+                          name="resume_file"
+                          accept=".pdf,.doc,.docx"
+                          onChange={(e) => {
+                            const file = e.target.files[0];
+                            if (file) {
+                              const allowedMimes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                              const maxSize = 5 * 1024 * 1024;
+                              
+                              if (!allowedMimes.includes(file.type)) {
+                                error('Only PDF and DOC files are allowed');
+                                setResumeFile(null);
+                                setResumeFileName('');
+                                e.target.value = '';
+                                return;
+                              }
+                              
+                              if (file.size > maxSize) {
+                                error('File size must be less than 5MB');
+                                setResumeFile(null);
+                                setResumeFileName('');
+                                e.target.value = '';
+                                return;
+                              }
+                              
+                              setResumeFile(file);
+                              setResumeFileName(file.name);
+                              info(`Resume "${file.name}" selected`);
                             }
-                            
-                            if (file.size > maxSize) {
-                              error('File size must be less than 5MB');
-                              setResumeFile(null);
-                              setResumeFileName('');
-                              e.target.value = '';
-                              return;
-                            }
-                            
-                            setResumeFile(file);
-                            setResumeFileName(file.name);
-                            info(`Resume "${file.name}" selected`);
-                          }
-                        }}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                        required
-                      />
-                      {resumeFileName && (
-                        <p className="text-sm text-green-600 mt-2 flex items-center">
-                          <CheckCircle className="w-4 h-4 mr-1" />
-                          {resumeFileName}
+                          }}
+                          className="hidden"
+                          required
+                        />
+                        <Upload className="w-8 h-8 text-gray-400 mx-auto mb-3" />
+                        <p className="text-gray-700 font-medium mb-1">
+                          {resumeFileName || 'Click to upload your resume'}
                         </p>
+                        <p className="text-sm text-gray-500">
+                          PDF or DOC format, max 5MB
+                        </p>
+                      </div>
+                      {resumeFileName && (
+                        <div className="mt-3 p-3 bg-green-50 rounded-lg flex items-center">
+                          <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
+                          <span className="text-green-700 font-medium">{resumeFileName}</span>
+                        </div>
                       )}
-                      <p className="text-sm text-gray-500 mt-1">Upload your resume in PDF or DOC format (max 5MB)</p>
                     </div>
 
                     <div>
-                      <label className="block text-gray-700 font-medium mb-2">
-                        <FileText className="inline w-4 h-4 mr-1" />
+                      <label className="block text-gray-700 font-medium mb-3 flex items-center">
+                        <FileText className="w-4 h-4 mr-2" />
                         Cover Letter / Why GatiMitra?
                       </label>
                       <textarea 
                         name="cover_letter"
                         value={formData.cover_letter}
                         onChange={handleInputChange}
-                        className="w-full border border-gray-300 rounded-lg px-4 py-3 h-32 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
-                        placeholder="Tell us why you're interested in joining our team..."
+                        className="w-full border border-gray-300 rounded-2xl px-4 py-3.5 h-40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-500 resize-none"
+                        placeholder="Tell us why you're excited to join our team and what you can contribute..."
                       ></textarea>
                     </div>
                   </div>
 
-                  <div className="flex items-center p-4 bg-blue-50 rounded-lg">
-                    <AlertCircle className="w-5 h-5 text-blue-600 mr-3" />
+                  <div className="flex items-start p-4 bg-blue-50 rounded-xl">
+                    <AlertCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-blue-700">
-                      By submitting, you confirm that all information provided is accurate and complete.
+                      By submitting, you confirm that all information provided is accurate and complete. 
+                      We'll review your application and contact you within 3-5 business days.
                     </p>
                   </div>
                 </div>
               )}
 
-              <div className="flex justify-between mt-8 pt-6 border-t border-gray-200">
+              <div className="flex justify-between mt-8 pt-8 border-t border-gray-200">
                 {currentStep > 1 ? (
                   <button
                     type="button"
                     onClick={prevStep}
-                    className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors"
+                    className="px-8 py-3.5 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition-all duration-300"
                   >
                     Back
                   </button>
@@ -1199,7 +1232,7 @@ const Careers = () => {
                   <button
                     type="button"
                     onClick={() => setShowApplicationModal(false)}
-                    className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors"
+                    className="px-8 py-3.5 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition-all duration-300"
                   >
                     Cancel
                   </button>
@@ -1209,108 +1242,115 @@ const Careers = () => {
                   type={currentStep === 3 ? 'submit' : 'button'}
                   onClick={currentStep < 3 ? nextStep : undefined}
                   disabled={isSubmitting}
-                  className={`px-6 py-3 rounded-lg font-medium flex items-center transition-colors ${
+                  className={`px-8 py-3.5 rounded-xl font-semibold flex items-center transition-all duration-300 ${
                     isSubmitting 
                       ? 'bg-gray-400 text-white cursor-not-allowed' 
-                      : 'bg-blue-600 text-white hover:bg-blue-700'
+                      : 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:from-blue-700 hover:to-cyan-700 shadow-lg hover:shadow-xl'
                   }`}
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="animate-spin w-4 h-4 mr-2 border-2 border-white border-t-transparent rounded-full"></div>
+                      <div className="animate-spin w-5 h-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div>
                       Submitting...
                     </>
                   ) : (
                     <>
                       {currentStep === 3 ? 'Submit Application' : 'Continue'}
-                      {currentStep < 3 && <ArrowRight className="w-5 h-5 ml-2" />}
+                      {currentStep < 3 && <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />}
                     </>
                   )}
                 </button>
               </div>
             </form>
-          </div>
+          </motion.div>
         </div>
       )}
 
       {/* Job Details Modal */}
       {showJobDetailsModal && selectedJob && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="modal-content bg-white rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">{selectedJob.role || 'Position Details'}</h2>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <span className="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
-                    <MapPin className="w-3 h-3 mr-1" />
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2 }}
+            className="modal-content bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl"
+          >
+            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
+              <div className="flex-1">
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">{selectedJob.role || 'Position Details'}</h2>
+                <div className="flex flex-wrap gap-2">
+                  <span className="inline-flex items-center px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
+                    <MapPin className="w-4 h-4 mr-1.5" />
                     {selectedJob.location || 'Remote'}
                   </span>
                   <span className="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
-                    <Clock className="w-3 h-3 mr-1" />
-                    {selectedJob.experience || 'Experience not specified'}
+                    <Clock className="w-4 h-4 mr-1.5" />
+                    {selectedJob.experience || 'Exp n/a'}
                   </span>
-                  <span className="inline-flex items-center px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">
-                    <IndianRupee className="w-3 h-3 mr-1" />
-                    {selectedJob.salary || 'Salary not specified'}
+                  <span className="inline-flex items-center px-3 py-1 bg-green-50 text-green-700 rounded-full text-sm">
+                    <IndianRupee className="w-4 h-4 mr-1.5" />
+                    {selectedJob.salary || 'Salary n/a'}
                   </span>
                 </div>
               </div>
               <button 
                 onClick={() => setShowJobDetailsModal(false)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors ml-4"
               >
-                <X className="w-6 h-6 text-gray-500" />
+                <X className="w-5 h-5 text-gray-500" />
               </button>
             </div>
-
-            <div className="p-6 space-y-8">
+            <div className="p-6 space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3">Job Description</h3>
-                <p className="text-gray-600">{selectedJob.description || 'No description available'}</p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">Job Description</h3>
+                <div className="prose prose-gray max-w-none">
+                  <p className="text-gray-600 leading-relaxed">{selectedJob.description || 'No description available'}</p>
+                </div>
               </div>
-
               {selectedJob.requirements && (
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Requirements</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Requirements</h3>
                   <ul className="space-y-2">
                     {selectedJob.requirements.split(',').map((req, index) => (
                       <li key={index} className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
+                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-green-100 flex items-center justify-center mr-3 mt-0.5">
+                          <Check className="w-3 h-3 text-green-600" />
+                        </div>
                         <span className="text-gray-600">{req.trim()}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
-
               {selectedJob.responsibilities && (
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Responsibilities</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Responsibilities</h3>
                   <ul className="space-y-2">
                     {selectedJob.responsibilities.split(',').map((resp, index) => (
                       <li key={index} className="flex items-start">
-                        <CheckCircle className="w-5 h-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0" />
+                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center mr-3 mt-0.5">
+                          <Check className="w-3 h-3 text-blue-600" />
+                        </div>
                         <span className="text-gray-600">{resp.trim()}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
-
               <div className="pt-6 border-t border-gray-200">
                 <button 
                   onClick={() => {
                     setShowJobDetailsModal(false);
                     handleApplyClick(selectedJob);
                   }}
-                  className="w-full bg-blue-600 text-white py-3.5 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center"
+                  className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-3.5 px-6 rounded-xl font-semibold hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center group"
                 >
                   Apply for this Position
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
 

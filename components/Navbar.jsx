@@ -6,15 +6,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
   X,
-  Sun,
-  Moon,
   Home,
   Star,
   Truck,
   MessageCircle,
   Phone,
   Briefcase,
-  ChevronRight
+  ChevronRight,
+  ArrowRight
 } from 'lucide-react';
 import React from 'react';
 
@@ -22,7 +21,6 @@ export default function Navbar({ onBookClick }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isMounted, setIsMounted] = useState(false);
@@ -41,9 +39,8 @@ export default function Navbar({ onBookClick }) {
       setActiveSection('home');
     }
 
-    const isDarkMode = localStorage.getItem('darkMode') === 'true';
-    setIsDark(isDarkMode);
-    document.documentElement.classList.toggle('dark', isDarkMode);
+    // Force dark mode
+    document.documentElement.classList.add('dark');
 
     const handleScroll = () => {
       setHasScrolled(window.scrollY > 20);
@@ -66,21 +63,21 @@ export default function Navbar({ onBookClick }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]);
 
-  const toggleDarkMode = () => {
-    const next = !isDark;
-    setIsDark(next);
-    localStorage.setItem('darkMode', next ? 'true' : 'false');
-    document.documentElement.classList.toggle('dark', next);
+  const handleBecomeRider = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const navItems = [
-    { name: 'Home', icon: <Home size={22} />, id: 'home', href: '/' },
-    { name: 'Why Us?', icon: <Star size={22} />, id: 'features', href: null },
-    { name: 'Services', icon: <Truck size={22} />, id: 'services', href: null },
-    { name: "User's Feedback", icon: <MessageCircle size={22} />, id: 'reviews', href: null },
-    { name: 'About', icon: <Briefcase size={22} />, id: 'about', href: '/about', description: 'Learn about GatiMitra and its CEO & Founder Bhim Pratap' },
-    { name: 'Contact', icon: <Phone size={22} />, id: 'contact', href: null },
-    { name: 'Careers', icon: <Briefcase size={22} />, id: 'careers', href: '/careers' }
+    { name: 'Home', icon: <Home size={18} />, id: 'home', href: '/' },
+    { name: 'Why Us?', icon: <Star size={18} />, id: 'features', href: null },
+    { name: 'Services', icon: <Truck size={18} />, id: 'services', href: null },
+    { name: "User's Feedback", icon: <MessageCircle size={18} />, id: 'reviews', href: null },
+    { name: 'About', icon: <Briefcase size={18} />, id: 'about', href: '/about', description: 'Learn about GatiMitra and its CEO & Founder Bhim Pratap' },
+    { name: 'Contact', icon: <Phone size={18} />, id: 'contact', href: null },
+    { name: 'Careers', icon: <Briefcase size={18} />, id: 'careers', href: '/careers' }
   ];
 
   const scrollToSection = (id, href) => {
@@ -129,23 +126,26 @@ export default function Navbar({ onBookClick }) {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         hasScrolled
           ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg shadow-lg'
           : 'bg-white dark:bg-gray-900'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-
-          {/* LOGO */}
+        <div className="flex justify-between items-center h-16">
+          
+          {/* LOGO - Bigger Size */}
           <div
             onClick={() => scrollToSection('home', '/')}
-            className="flex items-center gap-3 cursor-pointer"
+            className="flex items-center gap-2 cursor-pointer"
           >
-            <img src="/logo.png" alt="GatiMitra Logo" className="h-52 w-44 object-contain" style={{minWidth:'48px',minHeight:'48px'}} />
-            <span className="text-xl font-bold text-gray-900 dark:text-white">
-            </span>
+            <img 
+              src="/logo.png" 
+              alt="GatiMitra Logo" 
+              className="h-24 w-auto object-contain" // Maximum logo height
+              style={{ minWidth: '96px', minHeight: '96px' }} 
+            />
           </div>
 
           {/* DESKTOP NAV */}
@@ -159,9 +159,9 @@ export default function Navbar({ onBookClick }) {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id, item.href)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                     activeSection === item.id
-                      ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-md'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
                   }`}
                 >
@@ -174,47 +174,37 @@ export default function Navbar({ onBookClick }) {
 
           {/* DESKTOP ACTION BUTTONS */}
           <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+            {/* Become a Rider Button */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleBecomeRider}
+              className="px-4 py-2 bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold rounded-lg hover:from-red-700 hover:to-orange-600 transition-all flex items-center gap-2 text-sm shadow-md"
             >
-              {isDark ? <Sun size={20} className="text-yellow-500" /> : <Moon size={20} />}
-            </button>
-
-            <button
-              onClick={onBookClick}
-              className="px-5 py-2.5 bg-gradient-to-r from-red-600 to-orange-500 text-white font-bold rounded-lg shadow-lg"
-            >
-              Book Delivery
-            </button>
-
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-5 py-2.5 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white font-bold rounded-lg"
-            >
-              Become Rider
-            </button>
+              Become a Rider
+              <ArrowRight size={16} />
+            </motion.button>
           </div>
 
           {/* MOBILE TOGGLE */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+            className="md:hidden p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
-        {/* MOBILE MENU (NO BOOK / RIDER BUTTONS) */}
+        {/* MOBILE MENU */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="md:hidden absolute left-0 right-0 top-full mt-2 mx-4 bg-white dark:bg-gray-900 shadow-2xl rounded-2xl overflow-hidden"
+              className="md:hidden absolute left-0 right-0 top-full mt-1 mx-4 bg-white dark:bg-gray-900 shadow-xl rounded-xl overflow-hidden"
             >
-              <div className="p-4 space-y-2">
+              <div className="p-3 space-y-1">
                 {navItems.map((item) => {
                   // Only hide Careers button on home page if mounted
                   if (isMounted && item.id === 'careers' && pathname !== '/careers') {
@@ -224,10 +214,10 @@ export default function Navbar({ onBookClick }) {
                     <button
                       key={item.id}
                       onClick={() => scrollToSection(item.id, item.href)}
-                      className="w-full flex items-center justify-between px-3 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
+                      className="w-full flex items-center justify-between px-2 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+                      <div className="flex items-center gap-2">
+                        <div className="p-1.5 rounded-md bg-gray-100 dark:bg-gray-800">
                           {React.cloneElement(item.icon, {
                             className:
                               activeSection === item.id
@@ -237,10 +227,19 @@ export default function Navbar({ onBookClick }) {
                         </div>
                         <span className="font-medium">{item.name}</span>
                       </div>
-                      <ChevronRight className="text-gray-400" />
+                      <ChevronRight size={16} className="text-gray-400" />
                     </button>
                   );
                 })}
+                
+                {/* Mobile Become a Rider Button */}
+                <button
+                  onClick={handleBecomeRider}
+                  className="w-full mt-2 px-4 py-3 bg-gradient-to-r from-red-600 to-orange-500 text-white font-semibold rounded-lg flex items-center justify-center gap-2 text-sm"
+                >
+                  Become a Rider
+                  <ArrowRight size={16} />
+                </button>
               </div>
             </motion.div>
           )}

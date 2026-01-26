@@ -26,7 +26,7 @@ export default function Hero({ onBookClick }) {
   return (
     <section 
       id="home" 
-      className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-black min-h-[calc(100vh-80px)] flex items-center"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-black min-h-screen flex items-center pt-20 lg:pt-24"
     >
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-16 items-center">
@@ -38,12 +38,12 @@ export default function Hero({ onBookClick }) {
             transition={{ duration: 0.6 }}
             className="space-y-6 max-w-xl"
           >
-            {/* Updated badge with mobile margin-top */}
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 text-orange-400 text-sm font-medium mt-5 sm:mt-0">
+            {/* Badge with proper spacing */}
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 text-orange-400 text-sm font-medium">
               ⚡ Fast & Reliable Delivery
             </span>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mt-2">
               <span className="bg-gradient-to-r from-[#5FE6B9] to-[#F9B233] bg-clip-text text-transparent">
                 GatiMitra —
               </span>{' '}
@@ -74,22 +74,13 @@ export default function Hero({ onBookClick }) {
               )}
             </div>
 
-            <div className="flex gap-4 pt-6 flex-col sm:flex-row">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={onBookClick}
-                className="px-6 py-3.5 bg-gradient-to-r from-red-600 to-orange-500 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
-              >
-                Book Your Delivery
-                <ArrowRight size={18} />
-              </motion.button>
-
+            {/* Single Button Container - Only Become a Rider */}
+            <div className="pt-6">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleBecomeRider}
-                className="px-6 py-3.5 bg-white/10 dark:bg-slate-800/50 border border-white/20 dark:border-slate-700 text-white font-bold rounded-xl hover:bg-white/20 transition-all flex items-center justify-center gap-2"
+                className="px-8 py-3.5 bg-gradient-to-r from-red-600 to-orange-500 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
               >
                 Become a Rider
                 <ArrowRight size={18} />
@@ -129,7 +120,7 @@ export default function Hero({ onBookClick }) {
                 </motion.div>
               </AnimatePresence>
 
-              {/* SECURE BADGE - Improved styling for all screens */}
+              {/* SECURE BADGE */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -142,7 +133,7 @@ export default function Hero({ onBookClick }) {
                 </div>
               </motion.div>
 
-              {/* RATING BADGE - Improved styling for all screens */}
+              {/* RATING BADGE */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

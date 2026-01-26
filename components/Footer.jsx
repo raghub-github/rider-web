@@ -17,19 +17,17 @@ export default function Footer() {
 
   const handleQuickLinkClick = (href, id) => {
     if (href.startsWith('/')) {
-      // External page like /careers
       router.push(href);
     } else {
-      // Section link like #home
       if (pathname !== '/') {
-        // If not on home page, save the section and navigate to home
-        sessionStorage.setItem('scrollToSection', id);
-        router.push('/');
+        router.push('/#' + id);
       } else {
-        // Already on home page, scroll to section
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof window !== 'undefined') {
+          window.location.hash = id;
+          const el = document.getElementById(id);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       }
     }
@@ -42,9 +40,20 @@ export default function Footer() {
       setError("Please enter a valid email address.");
       return;
     }
-    // Here you would send the email to your backend or a service like Mailchimp
+    
+    // Clear previous success message if any
+    setSubscribed(false);
+    
+    // Simulate API call
     setSubscribed(true);
+    
+    // Clear input field
     setEmail("");
+    
+    // Hide success message after 2 seconds
+    setTimeout(() => {
+      setSubscribed(false);
+    }, 2000);
   };
 
   const containerVariants = {
@@ -57,7 +66,6 @@ export default function Footer() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
 
-  // Business solutions based on your image
   const businessSolutions = [
     { name: "Food Delivery", icon: "fa-utensils", desc: "Hot meals delivered fast" },
     { name: "Parcel Delivery", icon: "fa-box", desc: "Secure package delivery" },
@@ -112,13 +120,10 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-gradient-to-br from-gray-900 via-blue-900 to-indigo-950 text-white">
-      {/* Top Gradient Bar */}
       <div className="h-1 w-full bg-gradient-to-r from-red-600 via-yellow-500 to-teal-500"></div>
       
-      {/* Balanced margins on both sides */}
       <div className="mx-8 lg:mx-16 px-6 sm:px-8 lg:px-10 py-8">
         <div className="w-full">
-          {/* Grid layout: 1-2-1-1-1 for responsive design */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 mb-8">
             
             {/* Column 1: Company Info */}
@@ -161,7 +166,6 @@ export default function Footer() {
               </h3>
               <ul className="space-y-1.5">
                 {quickLinks.map((link, index) => {
-                  // Hide Careers link when on careers page if mounted
                   if (isMounted && link.id === 'careers' && pathname === '/careers') {
                     return null;
                   }
@@ -203,7 +207,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Column 4: Social Media */}
+            {/* Column 4: Social Media & Newsletter - UPDATED */}
             <div className="lg:col-span-1 ml-4">
               <h3 className="text-lg font-bold mb-3 pb-1 border-b border-gray-700">
                 Connect With Us
@@ -228,29 +232,40 @@ export default function Footer() {
                 </div>
               </div>
 
-              {/* Newsletter */}
+              {/* Newsletter - UPDATED */}
               <div>
                 <h4 className="font-semibold mb-2 text-sm">Newsletter</h4>
                 <div className="space-y-1.5">
                   <p className="text-xs text-gray-300">
                     Subscribe for updates and offers
                   </p>
-                  {subscribed ? (
-                    <div className="text-green-400 text-xs">Thank you for subscribing!</div>
-                  ) : (
-                    <form className="flex" onSubmit={handleSubscribe}>
-                      <input
-                        type="email"
-                        placeholder="Your email"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        className="flex-1 bg-gray-800 text-white px-2.5 py-1.5 rounded-l-lg focus:outline-none text-sm min-w-0"
-                      />
-                      <button type="submit" className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm cursor-pointer">
-                        <i className="fas fa-paper-plane text-xs"></i>
-                      </button>
-                    </form>
+                  
+                  {/* Subscription Form - ALWAYS VISIBLE */}
+                  <form className="flex" onSubmit={handleSubscribe}>
+                    <input
+                      type="email"
+                      placeholder="Your email"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      className="flex-1 bg-gray-800 text-white px-2.5 py-1.5 rounded-l-lg focus:outline-none text-sm min-w-0"
+                    />
+                    <button
+                      type="submit"
+                      className="bg-gradient-to-r from-red-600 to-yellow-500 px-2.5 py-1.5 rounded-r-lg hover:opacity-90 transition-opacity text-sm cursor-pointer"
+                    >
+                      <i className="fas fa-paper-plane text-xs"></i>
+                    </button>
+                  </form>
+                  
+                  {/* Success Message - Shows for 2 seconds then hides */}
+                  {subscribed && (
+                    <div className="text-green-400 text-xs animate-pulse transition-opacity duration-300">
+                      <i className="fas fa-check-circle mr-1"></i>
+                      Thank you for subscribing!
+                    </div>
                   )}
+                  
+                  {/* Error Message */}
                   {error && <div className="text-red-400 text-xs mt-1">{error}</div>}
                 </div>
               </div>
@@ -265,9 +280,7 @@ export default function Footer() {
                   Copyright © 2025-26 
                   <span className="font-bold" style={{color:'#F9B233'}}>Gati</span>
                   <span className="font-bold" style={{color:'#5FE6B9', marginLeft:'2px'}}>Mitra</span>
-                  <span className="text-white"> Technologies Private Limited .
-
-</span> | All Rights Reserved
+                  <span className="text-white"> Technologies Private Limited .</span> | All Rights Reserved
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
                   Lowest Commission • 24/7 Support • Flexible Delivery • Secure Platform
