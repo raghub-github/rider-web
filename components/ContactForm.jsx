@@ -221,30 +221,30 @@ export default function ContactFAQSection() {
             </form>
           </div>
 
-          {/* FAQ SECTION */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-white mb-4">FAQs</h3>
+          {/* FAQ SECTION - compact to avoid overlap */}
+          <div className="space-y-2">
+            <h3 className="text-lg font-bold text-white mb-2">FAQs</h3>
 
             {faqs.map((faq, i) => (
               <div
                 key={i}
                 onClick={() => setExpanded(expanded === i ? -1 : i)}
-                className="cursor-pointer bg-slate-900/70 border border-slate-800 rounded-xl p-4"
+                className="cursor-pointer bg-slate-900/70 border border-slate-800 rounded-lg p-2.5"
               >
-                <div className="flex justify-between items-start gap-3">
-                  <div className="flex items-start gap-3">
-                    <div className="text-orange-400 mt-0.5">
+                <div className="flex justify-between items-start gap-2">
+                  <div className="flex items-start gap-2 min-w-0">
+                    <div className="text-orange-400 mt-0.5 flex-shrink-0 [&>svg]:w-4 [&>svg]:h-4">
                       {faq.icon}
                     </div>
-                    <div>
-                      <h4 className="text-white font-semibold">{faq.question}</h4>
+                    <div className="min-w-0">
+                      <h4 className="text-white font-semibold text-sm leading-snug">{faq.question}</h4>
                       {expanded === i && (
-                        <p className="text-slate-400 mt-2 text-sm">{faq.answer}</p>
+                        <p className="text-slate-400 mt-1 text-xs leading-snug">{faq.answer}</p>
                       )}
                     </div>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-orange-400 transition ${
+                    className={`w-4 h-4 text-orange-400 flex-shrink-0 transition ${
                       expanded === i ? 'rotate-180' : ''
                     }`}
                   />

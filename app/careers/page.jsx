@@ -51,6 +51,7 @@ const Careers = () => {
   const [showJobDetailsModal, setShowJobDetailsModal] = useState(false);
   const [selectedJob, setSelectedJob] = useState(null);
   const [categories, setCategories] = useState(['All']);
+  const [showAllFilters, setShowAllFilters] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);
@@ -428,6 +429,17 @@ const Careers = () => {
       <div className="sticky top-0 z-50">
         <Navbar />
       </div>
+
+      {/* Mobile-only: Sticky "We're Hiring" bar below navbar */}
+      <div className="md:hidden sticky top-16 z-40 bg-white border-b border-gray-100 shadow-sm">
+        <div className="container mx-auto w-[90%] py-3 flex justify-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
+            <Sparkles className="w-4 h-4 flex-shrink-0" />
+            <span>We're Hiring Exciting Roles</span>
+          </div>
+        </div>
+      </div>
+
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Hero Section */}
@@ -435,7 +447,7 @@ const Careers = () => {
         <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="container mx-auto w-[90%] relative">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6">
+            <div className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6">
               <Sparkles className="w-4 h-4" />
               <span>We're Hiring Exciting Roles</span>
             </div>
@@ -552,8 +564,8 @@ const Careers = () => {
                 <Filter className="w-5 h-5 text-gray-500" />
                 <span className="text-gray-700 font-medium">Filter by:</span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {categories.map(category => (
+              <div className="flex flex-wrap gap-2 items-center">
+                {(showAllFilters ? categories : categories.slice(0, 5)).map(category => (
                   <button
                     key={category}
                     className={`px-4 py-2 rounded-lg font-medium transition-all ${
@@ -566,6 +578,15 @@ const Careers = () => {
                     {category}
                   </button>
                 ))}
+                {categories.length > 5 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFilters(!showAllFilters)}
+                    className="px-4 py-2 rounded-lg font-medium border border-gray-300 bg-white text-gray-700 hover:border-blue-600 hover:text-blue-600 transition-all"
+                  >
+                    {showAllFilters ? 'Show less' : `View All (${categories.length})`}
+                  </button>
+                )}
               </div>
             </div>
 

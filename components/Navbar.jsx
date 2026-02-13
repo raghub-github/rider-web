@@ -64,9 +64,15 @@ export default function Navbar({ onBookClick }) {
   }, [pathname]);
 
   const handleBecomeRider = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setIsOpen(false);
+    if (pathname === '/') {
+      const el = document.getElementById('contact');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      sessionStorage.setItem('scrollToSection', 'contact');
+      setTimeout(() => router?.push('/'), 150);
     }
   };
 
@@ -85,16 +91,19 @@ export default function Navbar({ onBookClick }) {
     
     // If there's a href (like for Home or Careers), navigate to it
     if (href) {
-      router && router.push(href);
+      // Small delay so mobile menu closes before navigation
+      setTimeout(() => {
+        router?.push(href);
+      }, 150);
       return;
     }
     
     // If not on homepage, navigate to home and scroll after navigation
     if (pathname !== '/') {
-      // Save target section in sessionStorage
       sessionStorage.setItem('scrollToSection', id);
-      // Navigate to home page
-      router && router.push('/');
+      setTimeout(() => {
+        router?.push('/');
+      }, 150);
     } else {
       const el = document.getElementById(id);
       if (el) {
@@ -202,7 +211,7 @@ export default function Navbar({ onBookClick }) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="md:hidden absolute left-0 right-0 top-full mt-1 mx-4 bg-white dark:bg-gray-900 shadow-xl rounded-xl overflow-hidden"
+              className="md:hidden absolute left-0 right-0 top-full mt-1 mx-4 bg-white dark:bg-gray-900 shadow-xl rounded-xl overflow-hidden z-[60]"
             >
               <div className="p-3 space-y-1">
                 {navItems.map((item) => {

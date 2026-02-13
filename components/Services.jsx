@@ -133,7 +133,7 @@ const services = [
       'Live delivery partner tracking'
     ],
     features: ['Fast Delivery', 'Live Tracking', 'Multiple Cuisines'],
-    bookNowUrl: 'https://pratapbite.com/'
+    bookNowUrl: 'https://gatimitra.com/order'
   },
   {
     id: 'parcel',
@@ -150,7 +150,8 @@ const services = [
       'Secure handling of fragile items',
       'Pickup from your doorstep'
     ],
-    features: ['Same Day', 'Insured', 'Door Pickup']
+    features: ['Same Day', 'Insured', 'Door Pickup'],
+    bookNowUrl: 'https://gatimitra.com/courier'
   },
   {
     id: 'cab-economy',
@@ -167,7 +168,8 @@ const services = [
       'Multiple payment methods',
       'Ride sharing options'
     ],
-    features: ['Affordable', '24/7', 'Verified Drivers']
+    features: ['Affordable', '24/7', 'Verified Drivers'],
+    bookNowUrl: 'https://gatimitra.com/ride'
   },
   {
     id: 'cab-premium',
@@ -184,7 +186,8 @@ const services = [
       'Priority booking advantage',
       'Executive class service'
     ],
-    features: ['Luxury Cars', 'Wi-Fi', 'Priority Service']
+    features: ['Luxury Cars', 'Wi-Fi', 'Priority Service'],
+    bookNowUrl: 'https://gatimitra.com/ride'
   },
   {
     id: 'bike',
@@ -201,7 +204,8 @@ const services = [
       'Quick pickup time',
       'Traffic-optimized routes'
     ],
-    features: ['Fastest', 'Economical', 'Helmet Provided']
+    features: ['Fastest', 'Economical', 'Helmet Provided'],
+    bookNowUrl: 'https://gatimitra.com/ride'
   },
   {
     id: 'auto',
@@ -218,7 +222,8 @@ const services = [
       'Shared ride options',
       'Local language support'
     ],
-    features: ['Traditional', 'Metered', 'Local Routes']
+    features: ['Traditional', 'Metered', 'Local Routes'],
+    bookNowUrl: 'https://gatimitra.com/ride'
   },
   {
     id: 'auto-share',
@@ -235,7 +240,8 @@ const services = [
       'Pre-booked seats option',
       'Regular commuter discounts'
     ],
-    features: ['Cost Saving', 'Fixed Routes', 'Eco Friendly']
+    features: ['Cost Saving', 'Fixed Routes', 'Eco Friendly'],
+    bookNowUrl: 'https://gatimitra.com/ride'
   }
 ];
 
@@ -280,7 +286,7 @@ function ServiceCard({ service, onClick }) {
       whileHover={{ y: -5, scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onClick={onClick}
-      className="group relative overflow-hidden rounded-xl cursor-pointer h-36"
+      className="group relative overflow-hidden rounded-lg sm:rounded-xl cursor-pointer h-32 sm:h-36 min-h-[128px]"
     >
       {/* Image Background */}
       {shouldShowImage && (
@@ -341,36 +347,31 @@ function ServiceCard({ service, onClick }) {
       <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
       {/* Card Content */}
-      <div className="relative z-10 p-3 h-full flex flex-col justify-between">
-        {/* Top: Icon and Name */}
+      <div className="relative z-10 p-2 sm:p-3 h-full flex flex-col justify-between min-w-0">
         <div>
-          <div className="flex items-center justify-between mb-2">
-            {/* Small icon always visible on top */}
-            <div className={`w-8 h-8 rounded-lg ${
+          <div className="flex items-center justify-between gap-1 mb-1 sm:mb-2">
+            <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-md sm:rounded-lg flex-shrink-0 ${
               shouldShowImage ? 'bg-white/20 backdrop-blur-sm' : 'bg-white/30'
             } flex items-center justify-center text-white shadow-lg`}>
               {service.icon}
             </div>
-            <span className="text-2xl">{service.emoji}</span>
+            <span className="text-lg sm:text-2xl flex-shrink-0" aria-hidden>{service.emoji}</span>
           </div>
-          <h4 className="text-base font-bold text-white leading-tight">
+          <h4 className="text-sm sm:text-base font-bold text-white leading-tight truncate">
             {service.name}
           </h4>
         </div>
-
-        {/* Bottom: Description and CTA */}
-        <div>
-          <p className="text-xs text-slate-200 mb-2 line-clamp-2">
+        <div className="min-w-0">
+          <p className="text-[10px] sm:text-xs text-slate-200 mb-1 sm:mb-2 line-clamp-2">
             {service.description}
           </p>
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-orange-300 font-medium group-hover:text-orange-400 transition-colors">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-xs text-orange-300 font-medium group-hover:text-orange-400 transition-colors truncate">
               Learn More →
             </span>
-            {/* Loop indicator */}
-            <div className="flex items-center gap-1">
-              <div className={`w-1.5 h-1.5 rounded-full ${shouldShowImage ? 'bg-green-400' : 'bg-orange-400'}`}></div>
-              <div className={`w-1.5 h-1.5 rounded-full ${!shouldShowImage ? 'bg-green-400' : 'bg-orange-400'}`}></div>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <div className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${shouldShowImage ? 'bg-green-400' : 'bg-orange-400'}`} />
+              <div className={`w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${!shouldShowImage ? 'bg-green-400' : 'bg-orange-400'}`} />
             </div>
           </div>
         </div>
@@ -382,6 +383,17 @@ function ServiceCard({ service, onClick }) {
 /* -------------------- MODAL COMPONENT -------------------- */
 
 function ServiceModal({ service, isOpen, onClose }) {
+  const imagePath = service ? IMAGE_PATHS[service.id] : null;
+
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   if (!isOpen || !service) return null;
 
   const handleBookNow = () => {
@@ -394,99 +406,106 @@ function ServiceModal({ service, isOpen, onClose }) {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
+          {/* Backdrop - responsive padding */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
           >
-            {/* Modal */}
+            {/* Modal - no scroll, compact content */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-700/50"
+              className="relative w-full max-w-[95vw] sm:max-w-md rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border border-slate-700/50 flex flex-col my-auto"
             >
-              {/* Modal Header with Gradient */}
-              <div className={`relative h-48 bg-gradient-to-br ${service.gradient}`}>
-                {/* Large Icon in Background */}
+              {/* Modal Header - compact height */}
+              <div className={`relative h-28 sm:h-36 flex-shrink-0 overflow-hidden bg-gradient-to-br ${service.gradient}`}>
+                {imagePath && (
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
+                    style={{ backgroundImage: `url(${imagePath})` }} 
+                  />
+                )}
+                <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} ${imagePath ? 'opacity-75' : 'opacity-90'}`} />
                 <div className="absolute inset-0 flex items-center justify-center opacity-20">
-                  <div className="text-white text-8xl">
+                  <div className="text-white text-5xl sm:text-6xl">
                     {service.icon}
                   </div>
                 </div>
-                
-                {/* Service Name and Emoji */}
-                <div className="absolute bottom-4 left-4">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center`}>
+                <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
                       {service.icon}
                     </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">{service.name}</h3>
-                      <span className="text-3xl">{service.emoji}</span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg sm:text-xl font-bold text-white truncate leading-tight">{service.name}</h3>
+                      <span className="text-xl sm:text-2xl leading-none" aria-hidden>{service.emoji}</span>
                     </div>
                   </div>
                 </div>
-                
-                {/* Close Button */}
                 <button
                   onClick={onClose}
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/70 transition-colors z-10"
+                  className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/70 transition-colors z-10 flex-shrink-0"
+                  aria-label="Close"
                 >
-                  <X size={24} />
+                  <X size={18} className="sm:w-5 sm:h-5" />
                 </button>
               </div>
 
-              {/* Modal Content */}
-              <div className="bg-gradient-to-b from-slate-900 to-slate-950 p-6">
-                {/* Description */}
-                <p className="text-slate-300 text-lg mb-6">
+              {/* Modal Content - compact, no scroll */}
+              <div className="bg-gradient-to-b from-slate-900 to-slate-950 p-3 sm:p-4 overflow-hidden">
+                <p className="text-slate-300 text-sm sm:text-base mb-2 leading-snug">
                   {service.description}
                 </p>
 
-                {/* Features */}
-                <div className="flex flex-wrap gap-2 mb-6">
+                {/* Tags - compact */}
+                <div className="flex flex-wrap gap-x-1.5 gap-y-1 mb-2">
                   {service.features.map((feature, index) => (
                     <span
                       key={index}
-                      className="px-3 py-1 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 text-orange-300 text-sm font-medium border border-orange-500/30"
+                      className="inline-flex items-center px-2 py-0.5 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 text-orange-300 text-xs font-medium border border-orange-500/30 whitespace-nowrap"
                     >
                       {feature}
                     </span>
                   ))}
                 </div>
 
-                {/* Service Details */}
-                <div className="space-y-4">
-                  <h4 className="text-white font-semibold text-lg flex items-center gap-2">
-                    <CheckCircle size={20} className="text-green-400" />
+                <div className="space-y-1">
+                  <h4 className="text-white font-semibold text-sm flex items-center gap-1.5">
+                    <CheckCircle size={14} className="text-green-400 flex-shrink-0" />
                     Service Features
                   </h4>
-                  <ul className="space-y-3">
+                  <ul className="space-y-0.5">
                     {service.details.map((detail, index) => (
                       <motion.li
                         key={index}
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className="flex items-start gap-3 text-slate-300"
+                        transition={{ delay: index * 0.03 }}
+                        className="flex items-start gap-2 text-slate-300 text-xs sm:text-sm leading-tight"
                       >
-                        <div className="w-2 h-2 rounded-full bg-gradient-to-r from-orange-400 to-red-500 mt-2 flex-shrink-0"></div>
+                        <div className="w-1 h-1 rounded-full bg-gradient-to-r from-orange-400 to-red-500 mt-1.5 flex-shrink-0" />
                         <span>{detail}</span>
                       </motion.li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex gap-3 mt-8">
+                {/* Action Buttons - compact */}
+                <div className="flex flex-col-reverse sm:flex-row gap-1.5 sm:gap-2 mt-4">
+                  <button
+                    onClick={onClose}
+                    className="w-full sm:w-auto px-3 sm:px-4 py-2 rounded-lg border border-slate-600 text-slate-300 font-semibold hover:bg-slate-800/50 transition-colors text-xs sm:text-sm"
+                  >
+                    Close
+                  </button>
                   <button 
                     onClick={handleBookNow}
-                    className={`flex-1 py-3 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
+                    className={`w-full sm:flex-1 py-2 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 text-xs sm:text-sm ${
                       service.bookNowUrl
                         ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white hover:opacity-90'
                         : 'bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:opacity-90'
@@ -495,23 +514,16 @@ function ServiceModal({ service, isOpen, onClose }) {
                     {service.bookNowUrl ? (
                       <>
                         Book Now
-                        <ExternalLink size={18} />
+                        <ExternalLink size={14} className="sm:w-4 sm:h-4" />
                       </>
                     ) : (
                       'Book Now'
                     )}
                   </button>
-                  <button
-                    onClick={onClose}
-                    className="px-6 py-3 rounded-xl border border-slate-600 text-slate-300 font-semibold hover:bg-slate-800/50 transition-colors"
-                  >
-                    Close
-                  </button>
                 </div>
-                
-                {/* Show external link notice for food service */}
+
                 {service.bookNowUrl && (
-                  <p className="text-xs text-slate-400 mt-3 text-center">
+                  <p className="text-[10px] sm:text-xs text-slate-400 mt-1 text-center">
                     This will redirect you to our partner site
                   </p>
                 )}
@@ -605,8 +617,8 @@ export default function Services() { // Changed component name to Services
             </p>
           </div>
 
-          {/* Services Grid - Using ServiceCard component */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          {/* Services Grid - responsive columns and gap */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3">
             {services.map((service, index) => (
               <ServiceCard
                 key={service.id}
@@ -771,6 +783,7 @@ export default function Services() { // Changed component name to Services
                   gradient="from-orange-400 to-red-500"
                   city={selectedCity}
                   cityData={cityData}
+                  bookNowPath="/order"
                 />
 
                 {/* Parcel */}
@@ -782,6 +795,7 @@ export default function Services() { // Changed component name to Services
                   gradient="from-yellow-400 to-orange-500"
                   city={selectedCity}
                   cityData={cityData}
+                  bookNowPath="/courier"
                 />
 
                 {/* Ride */}
@@ -793,6 +807,7 @@ export default function Services() { // Changed component name to Services
                   gradient="from-red-400 to-pink-500"
                   city={selectedCity}
                   cityData={cityData}
+                  bookNowPath="/ride"
                 />
               </div>
 
@@ -828,7 +843,7 @@ export default function Services() { // Changed component name to Services
 
 /* -------------------- COMPACT PRICING CARD WITH CITY INFO -------------------- */
 
-function CompactPricingCard({ title, icon, emoji, data, gradient, city, cityData }) {
+function CompactPricingCard({ title, icon, emoji, data, gradient, city, cityData, bookNowPath = '' }) {
   const isPanipat = city === 'Panipat';
   const isTier1 = ['Delhi', 'Mumbai', 'Bangalore'].includes(city);
   const isTier2 = ['Chennai', 'Hyderabad', 'Kolkata', 'Ahmedabad', 'Pune'].includes(city);
@@ -927,10 +942,11 @@ function CompactPricingCard({ title, icon, emoji, data, gradient, city, cityData
           </div>
         </div>
 
-        {/* CTA Button - City Specific */}
+        {/* CTA Button - City Specific - links to order/ride/courier */}
         <motion.button
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
+          onClick={() => window.open(`https://gatimitra.com${bookNowPath || ''}`, '_blank')}
           className={`w-full mt-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 ${
             isPanipat
               ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-md hover:shadow-lg'

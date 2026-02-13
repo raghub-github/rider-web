@@ -10,9 +10,18 @@ export default function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState("");
+  const [copyrightYear, setCopyrightYear] = useState('2025-26');
+  const [lastUpdated, setLastUpdated] = useState('13-02-2026 • Fri');
 
   useEffect(() => {
     setIsMounted(true);
+    const d = new Date();
+    setCopyrightYear(`2025-${String(d.getFullYear()).slice(-2)}`);
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    setLastUpdated(`${day}-${month}-${year} • ${days[d.getDay()]}`);
   }, []);
 
   const handleQuickLinkClick = (href, id) => {
@@ -67,21 +76,22 @@ export default function Footer() {
   };
 
   const businessSolutions = [
-    { name: "Food Delivery", icon: "fa-utensils", desc: "Hot meals delivered fast" },
-    { name: "Parcel Delivery", icon: "fa-box", desc: "Secure package delivery" },
-    { name: "Cab Economy", icon: "fa-car", desc: "Affordable rides for everyone" },
-    { name: "Cab Premium", icon: "fa-car-side", desc: "Luxury rides with comfort" },
-    { name: "Bike Taxi", icon: "fa-motorcycle", desc: "Quick rides through traffic" },
-    { name: "Auto Rides", icon: "fa-rickshaw", desc: "Traditional auto rides" },
-    { name: "Share Auto", icon: "fa-van-shuttle", desc: "Shared rides, lower cost" },
-    { name: "Grocery Delivery", icon: "fa-shopping-basket", desc: "Daily essentials at doorstep" },
+    { name: "Food Delivery", icon: "fa-utensils", desc: "Hot meals delivered fast", comingSoon: false, url: "https://gatimitra.com/order" },
+    { name: "Parcel Delivery", icon: "fa-box", desc: "Secure package delivery", comingSoon: false, url: "https://gatimitra.com/courier" },
+    { name: "Cab Economy", icon: "fa-car", desc: "Affordable rides for everyone", comingSoon: false, url: "https://gatimitra.com/ride" },
+    { name: "Cab Premium", icon: "fa-car-side", desc: "Luxury rides with comfort", comingSoon: false, url: "https://gatimitra.com/ride" },
+    { name: "Bike Taxi", icon: "fa-motorcycle", desc: "Quick rides through traffic", comingSoon: false, url: "https://gatimitra.com/ride" },
+    { name: "Auto Rides", icon: "fa-rickshaw", desc: "Traditional auto rides", comingSoon: false, url: "https://gatimitra.com/ride" },
+    { name: "Share Auto", icon: "fa-van-shuttle", desc: "Shared rides, lower cost", comingSoon: false, url: "https://gatimitra.com/ride" },
+    { name: "Grocery Delivery", icon: "fa-shopping-basket", desc: "Daily essentials at doorstep", comingSoon: true, url: null },
   ];
 
   const quickLinks = [
-    { name: "Home", href: "#home", id: "home", icon: "fa-home" },
+    { name: "Home", href: "/", id: "home", icon: "fa-home" },
     { name: "Benefits", href: "#features", id: "features", icon: "fa-star" },
     { name: "Services", href: "#services", id: "services", icon: "fa-shipping-fast" },
     { name: "Contact", href: "#contact", id: "contact", icon: "fa-phone" },
+    { name: "About", href: "/about", id: "about", icon: "fa-info-circle" },
     { name: "Careers", href: "/careers", id: "careers", icon: "fa-briefcase" }
   ];
 
@@ -135,7 +145,7 @@ export default function Footer() {
                     <span style={{color:'#F9B233'}}>Gati</span>
                     <span style={{color:'#5FE6B9', marginLeft:'4px'}}>Mitra</span>
                   </h2>
-                  <p className="text-xs text-gray-300">GatiMitra Technologies Private Limited .</p>
+                  <p className="text-xs text-gray-300">GatiMitra On-Demand Services Pvt. Ltd.</p>
                 </div>
               </div>
               
@@ -145,8 +155,15 @@ export default function Footer() {
               
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
-                  <i className="fas fa-map-marker-alt text-red-400 text-sm"></i>
-                  <span className="text-sm">Kolkata, West Bengal, India</span>
+                  <i className="fas fa-map-marker-alt text-red-400 text-sm flex-shrink-0"></i>
+                  <span className="text-sm">Nawada, Bihar</span>
+                </div>
+                <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                  <i className="fas fa-map-marker-alt text-gray-500 text-sm flex-shrink-0"></i>
+                  <span className="text-sm text-gray-400">Kolkata, West Bengal, India</span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                    Coming Soon
+                  </span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <i className="fas fa-phone text-yellow-400 text-sm"></i>
@@ -191,18 +208,41 @@ export default function Footer() {
               </h3>
               <div className="grid grid-cols-2 gap-1.5 max-w-md">
                 {businessSolutions.map((service, index) => (
-                  <div 
-                    key={index} 
-                    className="bg-gray-800/50 rounded p-1.5 hover:bg-gray-700/50 transition-colors cursor-pointer"
-                  >
-                    <div className="flex items-start space-x-1">
-                      <i className={`fas ${service.icon} text-yellow-400 text-xs mt-0.5`}></i>
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-xs leading-tight">{service.name}</h4>
-                        <p className="text-[10px] text-gray-400 leading-tight mt-0.5">{service.desc}</p>
+                  service.url ? (
+                    <a
+                      key={index}
+                      href={service.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded p-1.5 transition-colors bg-gray-800/50 hover:bg-gray-700/50 cursor-pointer"
+                    >
+                      <div className="flex items-start space-x-1">
+                        <i className={`fas ${service.icon} text-xs mt-0.5 text-yellow-400`}></i>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-xs leading-tight">{service.name}</h4>
+                          <p className="text-[10px] text-gray-400 leading-tight mt-0.5">{service.desc}</p>
+                        </div>
+                      </div>
+                    </a>
+                  ) : (
+                    <div
+                      key={index}
+                      className="rounded p-1.5 transition-colors bg-gray-800/30 cursor-not-allowed opacity-80"
+                    >
+                      <div className="flex items-start space-x-1">
+                        <i className={`fas ${service.icon} text-xs mt-0.5 text-gray-500`}></i>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1 flex-wrap">
+                            <h4 className="font-semibold text-xs leading-tight text-gray-500">{service.name}</h4>
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">
+                              Coming Soon
+                            </span>
+                          </div>
+                          <p className="text-[10px] text-gray-400 leading-tight mt-0.5">{service.desc}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )
                 ))}
               </div>
             </div>
@@ -277,29 +317,23 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
               <div className="text-center md:text-left">
                 <p className="text-sm text-gray-300">
-                  Copyright © 2025-26 
+                  Copyright © {copyrightYear}{' '}
                   <span className="font-bold" style={{color:'#F9B233'}}>Gati</span>
                   <span className="font-bold" style={{color:'#5FE6B9', marginLeft:'2px'}}>Mitra</span>
-                  <span className="text-white"> Technologies Private Limited .</span> | All Rights Reserved
+                  <span className="text-white"> On-Demand Services Pvt. Ltd.</span> | All Rights Reserved
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
                   Lowest Commission • 24/7 Support • Flexible Delivery • Secure Platform
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
-                  Last-Updated • 23-01-2026 • Tue 
+                  Last-Updated • {lastUpdated}
                 </p>
               </div>
               
-              <div className="flex space-x-3 ml-16">
-                <a
-                  href="/terms"
-                  className="text-gray-400 hover:text-white text-sm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Terms
-                </a>
-                <a href="#" className="text-gray-400 hover:text-white text-sm">Cookies</a>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 ml-16">
+                <a href="/terms" className="text-gray-400 hover:text-white text-sm" target="_blank" rel="noopener noreferrer">Terms</a>
+                <a href="/privacy" className="text-gray-400 hover:text-white text-sm">Privacy</a>
+                <a href="/cookies" className="text-gray-400 hover:text-white text-sm">Cookies</a>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Zap, Shield, Wallet, Gift, Clock, TrendingUp, Star, Heart, Sparkles } from 'lucide-react';
 
@@ -62,6 +63,8 @@ const stats = [
 ];
 
 export default function Features() { // Changed from RiderBenefits to Features
+  const router = useRouter();
+
   const handleBecomeRider = () => {
     const el = document.getElementById('contact');
     if (el) {
@@ -70,8 +73,7 @@ export default function Features() { // Changed from RiderBenefits to Features
   };
 
   const handleLearnMore = () => {
-    // You can add scroll to another section or open modal
-    console.log('Learn more clicked');
+    router.push('/about');
   };
 
   return (
@@ -222,9 +224,10 @@ export default function Features() { // Changed from RiderBenefits to Features
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleLearnMore}
-                  className="px-8 py-3 rounded-full bg-gray-900 border border-gray-700 text-gray-300 font-semibold hover:bg-gray-800 transition-colors"
+                  className="px-8 py-3 rounded-full bg-gray-900 border border-gray-700 text-gray-300 font-semibold hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
                 >
                   Learn More
+                  <span className="text-xs opacity-80">→ About Us</span>
                 </motion.button>
               </div>
               

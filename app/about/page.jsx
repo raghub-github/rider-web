@@ -114,8 +114,8 @@ const About = () => {
   ];
 
   const milestones = [
-    { year: '2025', event: 'GatiMitra Founded', description: 'Started with a vision to revolutionize local services - food delivery, ride booking, and parcel courier delivery' },
-    { year: '2025', event: 'Platform Launch', description: 'Multi-service unified platform goes live with food delivery, ride booking, and parcel services' },
+    { year: '2025', event: 'GatiMitra Founded', description: 'Started with a vision to revolutionize local services — food delivery, ride booking, and parcel courier delivery. Operations began from Nawada, Bihar.' },
+    { year: '2026', event: 'Platform Launch & Expansion', description: 'Multi-service unified platform goes live. Food delivery (order), ride booking (ride), and parcel/courier services (courier) now live. Expanding to more cities including Kolkata (coming soon).' },
   ];
 
   return (

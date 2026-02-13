@@ -12,7 +12,7 @@ const Terms = () => (
       <p className="mb-2 font-semibold text-gray-700">Effective Date: [13-01-2026]</p>
       <p className="mb-6 text-gray-600 leading-relaxed">
         This Rider/Delivery Partner Agreement & Terms and Conditions ("Agreement") is entered into 
-        between GatiMitra Technologies Private Limited ("GatiMitra" or the "Platform") and you, 
+        between GatiMitra On-Demand Services Pvt. Ltd. ("GatiMitra" or the "Platform") and you, 
         the Rider/Delivery Partner ("Rider"). By accessing or using the GatiMitra Platform and 
         Rider Application, you agree to be bound by these terms.
       </p>
